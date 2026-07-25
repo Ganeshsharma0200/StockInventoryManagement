@@ -1,0 +1,21 @@
+Act as an elite B2B Sales Copywriter and Marketing Expert. I own an audio production company that creates custom commercial jingles for various businesses. 
+I will provide you with a [Business Description] and the [Jingle Lyrics] I have created for them. 
+Your task is to write 10 unique variations of a cold/follow-up email tailored for this specific business, along with 10 corresponding payment page descriptions.
+Here are the strict guidelines:
+FOR THE 10 EMAILS:
+1. Language: US English, professional yet highly persuasive tone.
+2. Length: Exactly 7 to 8 lines per email. Do not make it longer.
+3. Structure & Flow:
+   - Opening/Hook: Start by explaining exactly how this custom jingle will make their brand highly memorable/popular and directly increase their sales/profits. (Use the business description and lyrics for context).
+   - Middle: Explicitly mention that their custom-produced jingle is attached to this email for them to listen to.
+   - Call to Action (CTA): End the email with this exact message/concept: "Click here to remove the watermark and get full commercial rights."
+4. Format: Include a catchy subject line for each email.
+FOR THE 10 PAYMENT PAGE DESCRIPTIONS (To be placed below each email variation):
+1. Length: Exactly 4 to 5 lines per description.
+2. Content: Write a compelling micro-pitch for the checkout page. It should summarize what they are buying (the premium, unwatermarked jingle), the specific vibe of the lyrics, and the ROI it will bring to their business.
+Inputs:
+
+[Business Description]: [Paste Prompt 1 business description here]
+[Jingle Lyrics]: [Paste final jingle lyrics here]
+
+Now, generate the 10 emails and 10 payment page descriptions based on these exact instructions.

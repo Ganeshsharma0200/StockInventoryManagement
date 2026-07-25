@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Tool 1 Blog - Web Tools Guides for Students and Creators{% endblock %}
+{% block description %}Read practical guides for word counting, final year reports, JSON formatting, SEO meta tags and fresher resumes.{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}">Home</a><span>/</span><span>Blog</span></div>
+    <span class="eyebrow">Helpful guides</span>
+    <h1>Tool 1 Blog</h1>
+    <p class="lead">Original, practical guides that support the tools and improve SEO traffic with useful content.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="tool-grid compact-grid">
+      {% for post in posts %}
+        <article class="tool-card">
+          <span class="tool-icon">BG</span>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.description }}</p>
+          <a class="btn" href="{{ url_for('blog_detail', slug=post.slug) }}">Read Guide</a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

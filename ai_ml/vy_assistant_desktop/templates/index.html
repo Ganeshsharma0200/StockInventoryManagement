@@ -1,0 +1,1099 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Desktop Assistant</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .chat-container {
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            height: 500px;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+        .input-container {
+            display: flex;
+            margin-top: 10px;
+        }
+        input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4285f4;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            margin-left: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #3b78e7;
+        }
+        .message {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .user-message {
+            background-color: #e6f2ff;
+            text-align: right;
+            margin-left: 20%;
+        }
+        .assistant-message {
+            background-color: #f1f1f1;
+            margin-right: 20%;
+        }
+        .system-message {
+            background-color: #ffffe0;
+            margin-right: 10%;
+            margin-left: 10%;
+            text-align: center;
+            font-style: italic;
+        }
+        h1 {
+            color: #4285f4;
+            text-align: center;
+        }
+        .loading {
+            text-align: center;
+            margin: 20px 0;
+            color: #666;
+            font-style: italic;
+        }
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            background-color: #f8f8f8;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.4);
+        }
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 600px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: black;
+        }
+        .tab {
+            display: inline-block;
+            padding: 10px 15px;
+            cursor: pointer;
+            background-color: #f1f1f1;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+        }
+        .tab.active {
+            background-color: #4285f4;
+            color: white;
+        }
+        .tab-content {
+            display: none;
+            padding: 15px;
+            background-color: white;
+            border-radius: 0 5px 5px 5px;
+            margin-top: -1px;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .preview-image {
+            max-width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .clarification {
+            background-color: #fffacd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .clarification-option {
+            display: inline-block;
+            margin: 5px;
+            padding: 5px 10px;
+            background-color: #f1f1f1;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .clarification-option:hover {
+            background-color: #e1e1e1;
+        }
+        .feedback-buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 5px;
+        }
+        .feedback-button {
+            background: none;
+            border: none;
+            font-size: 14px;
+            color: #777;
+            cursor: pointer;
+            margin-left: 10px;
+            padding: 2px 5px;
+        }
+        .feedback-button:hover {
+            color: #333;
+            background-color: #f1f1f1;
+            border-radius: 3px;
+        }
+        .language-indicator {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 5px;
+        }
+        .settings-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 25px;
+            background-color: #4285f4;
+            color: white;
+            font-size: 20px;
+            line-height: 50px;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .settings-button:hover {
+            background-color: #3b78e7;
+        }
+        .settings-panel {
+            display: none;
+            position: fixed;
+            right: 20px;
+            bottom: 80px;
+            width: 300px;
+            background-color: white;
+            border-radius: 5px;
+            padding: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .settings-section {
+            margin-bottom: 15px;
+        }
+        .settings-section h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 24px;
+        }
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .toggle-slider {
+            background-color: #4285f4;
+        }
+        input:checked + .toggle-slider:before {
+            transform: translateX(16px);
+        }
+    </style>
+</head>
+<body>
+    <h1>AI Desktop Assistant</h1>
+    <p>Type commands like "Tell me about Python programming" or "What's the weather in New York?"</p>
+    
+    <div class="chat-container" id="chat-container">
+        <div class="message assistant-message">
+            Hello! I'm your AI Assistant with enhanced understanding capabilities. How can I help you today?
+        </div>
+        <div class="message system-message">
+            Available features: Multi-language support, Command ambiguity detection, Custom trigger phrases, Command learning, Visual diff preview
+        </div>
+    </div>
+    
+    <div class="input-container">
+        <input type="text" id="command-input" placeholder="Type your command here..." autocomplete="off">
+        <button id="send-button">Send</button>
+    </div>
+
+    <div id="loading" class="loading" style="display: none;">Processing your request...</div>
+    
+    <!-- Clarification Modal -->
+    <div id="clarification-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-clarification">&times;</span>
+            <h2>I need clarification</h2>
+            <div id="clarification-content"></div>
+            <div id="clarification-options"></div>
+            <div style="margin-top: 15px;">
+                <input type="text" id="clarification-input" placeholder="Type your response..." style="width: 80%;">
+                <button id="submit-clarification">Submit</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Preview Modal -->
+    <div id="preview-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-preview">&times;</span>
+            <h2>Action Preview</h2>
+            <p id="preview-description"></p>
+            <img id="preview-image" class="preview-image" src="" alt="Action Preview">
+            <div style="margin-top: 15px; text-align: right;">
+                <button id="cancel-action">Cancel</button>
+                <button id="confirm-action">Proceed</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Feedback Modal -->
+    <div id="feedback-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-feedback">&times;</span>
+            <h2>Provide Feedback</h2>
+            <p>How did the assistant perform on the last command?</p>
+            <div>
+                <input type="radio" id="feedback-positive" name="feedback-type" value="positive" checked>
+                <label for="feedback-positive">Good - It did what I wanted</label>
+            </div>
+            <div>
+                <input type="radio" id="feedback-negative" name="feedback-type" value="negative">
+                <label for="feedback-negative">Bad - It didn't understand me</label>
+            </div>
+            <div>
+                <input type="radio" id="feedback-correction" name="feedback-type" value="correction">
+                <label for="feedback-correction">Correction - Here's what it should have done</label>
+            </div>
+            <div style="margin-top: 10px;">
+                <textarea id="feedback-text" placeholder="Additional comments or correction..." style="width: 100%; height: 100px;"></textarea>
+            </div>
+            <div style="margin-top: 15px; text-align: right;">
+                <button id="submit-feedback">Submit Feedback</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Settings button and panel -->
+    <div class="settings-button" id="settings-button">⚙️</div>
+    <div class="settings-panel" id="settings-panel">
+        <h2>Settings</h2>
+        
+        <div class="settings-section">
+            <h3>Language</h3>
+            <select id="language-selector">
+                <option value="en">English</option>
+                <!-- Other languages will be loaded dynamically -->
+            </select>
+        </div>
+        
+        <div class="settings-section">
+            <h3>Trigger Phrases</h3>
+            <div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="trigger-enabled" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+                <span>Require trigger phrase</span>
+            </div>
+            <div style="margin-top: 10px;">
+                <input type="text" id="new-trigger" placeholder="Add new trigger phrase">
+                <button id="add-trigger">Add</button>
+            </div>
+            <div id="trigger-list" style="margin-top: 10px;">
+                <!-- Trigger phrases will be listed here -->
+            </div>
+        </div>
+        
+        <div class="settings-section">
+            <h3>Smart Features</h3>
+            <div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="ambiguity-enabled" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+                <span>Ambiguity detection</span>
+            </div>
+            <div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="learning-enabled" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+                <span>Learn from feedback</span>
+            </div>
+            <div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="visual-diff-enabled" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+                <span>Visual diff preview</span>
+            </div>
+        </div>
+        
+        <button id="close-settings">Close</button>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatContainer = document.getElementById('chat-container');
+            const commandInput = document.getElementById('command-input');
+            const sendButton = document.getElementById('send-button');
+            const loadingIndicator = document.getElementById('loading');
+            
+            // Modals
+            const clarificationModal = document.getElementById('clarification-modal');
+            const closeClarification = document.getElementById('close-clarification');
+            const clarificationContent = document.getElementById('clarification-content');
+            const clarificationOptions = document.getElementById('clarification-options');
+            const clarificationInput = document.getElementById('clarification-input');
+            const submitClarification = document.getElementById('submit-clarification');
+            
+            const previewModal = document.getElementById('preview-modal');
+            const closePreview = document.getElementById('close-preview');
+            const previewDescription = document.getElementById('preview-description');
+            const previewImage = document.getElementById('preview-image');
+            const cancelAction = document.getElementById('cancel-action');
+            const confirmAction = document.getElementById('confirm-action');
+            
+            const feedbackModal = document.getElementById('feedback-modal');
+            const closeFeedback = document.getElementById('close-feedback');
+            const feedbackText = document.getElementById('feedback-text');
+            const submitFeedback = document.getElementById('submit-feedback');
+            
+            // Settings
+            const settingsButton = document.getElementById('settings-button');
+            const settingsPanel = document.getElementById('settings-panel');
+            const closeSettings = document.getElementById('close-settings');
+            const languageSelector = document.getElementById('language-selector');
+            const triggerEnabled = document.getElementById('trigger-enabled');
+            const newTrigger = document.getElementById('new-trigger');
+            const addTrigger = document.getElementById('add-trigger');
+            const triggerList = document.getElementById('trigger-list');
+            const ambiguityEnabled = document.getElementById('ambiguity-enabled');
+            const learningEnabled = document.getElementById('learning-enabled');
+            const visualDiffEnabled = document.getElementById('visual-diff-enabled');
+            
+            // Global variables
+            let currentCommand = '';
+            let currentClarificationId = '';
+            let pendingPreviewCommand = '';
+            let lastCommandMessage = null;
+            
+            // Load conversation history
+            fetch('/get_history')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.history) {
+                        data.history.forEach(item => {
+                            if (item.command) {
+                                addMessageToChat(item.command, 'user');
+                                if (item.result_summary) {
+                                    addMessageToChat(item.result_summary, 'assistant');
+                                }
+                            }
+                        });
+                        chatContainer.scrollTop = chatContainer.scrollHeight;
+                    }
+                })
+                .catch(error => console.error('Error loading history:', error));
+            
+            // Load language options
+            fetch('/get_supported_languages')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.languages) {
+                        // Clear existing options except English
+                        while (languageSelector.options.length > 1) {
+                            languageSelector.remove(1);
+                        }
+                        
+                        // Add language options
+                        data.languages.forEach(lang => {
+                            if (lang.code !== 'en') {
+                                const option = document.createElement('option');
+                                option.value = lang.code;
+                                option.textContent = `${lang.name} (${lang.native_name})`;
+                                languageSelector.appendChild(option);
+                            }
+                        });
+                    }
+                })
+                .catch(error => console.error('Error loading languages:', error));
+            
+            // Load preferences
+            fetch('/get_preferences')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.preferences) {
+                        const prefs = data.preferences;
+                        
+                        // Set language
+                        if (prefs.language && prefs.language.language_code) {
+                            languageSelector.value = prefs.language.language_code;
+                        }
+                        
+                        // Set trigger settings
+                        if (prefs.trigger_phrases) {
+                            triggerEnabled.checked = prefs.trigger_phrases.is_active;
+                            updateTriggerList(prefs.trigger_phrases.trigger_phrases || []);
+                        }
+                        
+                        // Set smart features
+                        if (prefs.ambiguity_threshold !== undefined) {
+                            ambiguityEnabled.checked = true;
+                        }
+                        
+                        if (prefs.feedback_learning_enabled !== undefined) {
+                            learningEnabled.checked = prefs.feedback_learning_enabled;
+                        }
+                        
+                        if (prefs.visual_diff_enabled !== undefined) {
+                            visualDiffEnabled.checked = prefs.visual_diff_enabled;
+                        }
+                    }
+                })
+                .catch(error => console.error('Error loading preferences:', error));
+            
+            // Modal close events
+            closeClarification.onclick = () => { clarificationModal.style.display = 'none'; };
+            closePreview.onclick = () => { previewModal.style.display = 'none'; };
+            closeFeedback.onclick = () => { feedbackModal.style.display = 'none'; };
+            
+            // Settings panel toggle
+            settingsButton.onclick = () => {
+                if (settingsPanel.style.display === 'block') {
+                    settingsPanel.style.display = 'none';
+                } else {
+                    settingsPanel.style.display = 'block';
+                }
+            };
+            
+            closeSettings.onclick = () => {
+                settingsPanel.style.display = 'none';
+            };
+            
+            // Settings change events
+            languageSelector.addEventListener('change', function() {
+                const langCode = this.value;
+                fetch('/set_preference', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        preference_type: 'language',
+                        preference_value: langCode
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        addMessageToChat(`Language set to: ${data.language_name}`, 'system');
+                    }
+                })
+                .catch(error => console.error('Error setting language:', error));
+            });
+            
+            triggerEnabled.addEventListener('change', function() {
+                fetch('/set_preference', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        preference_type: 'trigger_phrase',
+                        preference_value: this.checked,
+                        action: 'set_active'
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        addMessageToChat(data.message, 'system');
+                    }
+                })
+                .catch(error => console.error('Error setting trigger state:', error));
+            });
+            
+            addTrigger.addEventListener('click', function() {
+                const phrase = newTrigger.value.trim();
+                if (phrase) {
+                    fetch('/set_preference', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            preference_type: 'trigger_phrase',
+                            preference_value: phrase,
+                            action: 'add'
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            newTrigger.value = '';
+                            updateTriggerList(data.trigger_phrases);
+                            addMessageToChat(`Added trigger phrase: "${phrase}"`, 'system');
+                        }
+                    })
+                    .catch(error => console.error('Error adding trigger phrase:', error));
+                }
+            });
+            
+            ambiguityEnabled.addEventListener('change', function() {
+                fetch('/set_preference', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        preference_type: 'ambiguity_threshold',
+                        preference_value: this.checked ? 0.5 : 0.9 // High threshold = less likely to ask
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        addMessageToChat(`Ambiguity detection ${this.checked ? 'enabled' : 'disabled'}`, 'system');
+                    }
+                })
+                .catch(error => console.error('Error setting ambiguity detection:', error));
+            });
+            
+            learningEnabled.addEventListener('change', function() {
+                fetch('/set_preference', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        preference_type: 'feedback_learning_enabled',
+                        preference_value: this.checked
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        addMessageToChat(`Learning from feedback ${this.checked ? 'enabled' : 'disabled'}`, 'system');
+                    }
+                })
+                .catch(error => console.error('Error setting learning state:', error));
+            });
+            
+            visualDiffEnabled.addEventListener('change', function() {
+                fetch('/set_preference', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        preference_type: 'visual_diff_enabled',
+                        preference_value: this.checked
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        addMessageToChat(`Visual diff preview ${this.checked ? 'enabled' : 'disabled'}`, 'system');
+                    }
+                })
+                .catch(error => console.error('Error setting visual diff state:', error));
+            });
+            
+            function updateTriggerList(triggers) {
+                triggerList.innerHTML = '';
+                triggers.forEach(trigger => {
+                    const triggerItem = document.createElement('div');
+                    triggerItem.textContent = trigger;
+                    triggerItem.style.margin = '5px 0';
+                    
+                    const removeButton = document.createElement('button');
+                    removeButton.textContent = 'X';
+                    removeButton.style.marginLeft = '10px';
+                    removeButton.addEventListener('click', function() {
+                        removeTriggerPhrase(trigger);
+                    });
+                    
+                    triggerItem.appendChild(removeButton);
+                    triggerList.appendChild(triggerItem);
+                });
+            }
+            
+            function removeTriggerPhrase(phrase) {
+                fetch('/set_preference', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        preference_type: 'trigger_phrase',
+                        preference_value: phrase,
+                        action: 'remove'
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        updateTriggerList(data.trigger_phrases);
+                        addMessageToChat(`Removed trigger phrase: "${phrase}"`, 'system');
+                    } else {
+                        addMessageToChat(`Could not remove trigger phrase: ${data.message}`, 'system');
+                    }
+                })
+                .catch(error => console.error('Error removing trigger phrase:', error));
+            }
+            
+            // Handle clarification submission
+            submitClarification.addEventListener('click', function() {
+                const response = clarificationInput.value.trim();
+                if (response && currentClarificationId) {
+                    // Send clarification response to server
+                    fetch('/process_clarification', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            clarification_id: currentClarificationId,
+                            response: response
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        // Hide the clarification modal
+                        clarificationModal.style.display = 'none';
+                        
+                        if (data.success && data.resolved_command) {
+                            // Add user clarification to chat
+                            addMessageToChat(`Clarification: ${response}`, 'user');
+                            
+                            // Add system explanation
+                            if (data.explanation) {
+                                addMessageToChat(data.explanation, 'system');
+                            }
+                            
+                            // Process the resolved command
+                            processCommand(data.resolved_command);
+                        } else {
+                            // Handle failed clarification
+                            addMessageToChat(`I couldn't understand your clarification. ${data.message || 'Please try a different command.'}`, 'assistant');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error processing clarification:', error);
+                        clarificationModal.style.display = 'none';
+                        addMessageToChat('Error processing your clarification. Please try again.', 'assistant');
+                    });
+                }
+            });
+            
+            // Handle preview action confirmation
+            confirmAction.addEventListener('click', function() {
+                if (pendingPreviewCommand) {
+                    // Hide the preview modal
+                    previewModal.style.display = 'none';
+                    
+                    // Process the command with preview confirmed
+                    processCommand(pendingPreviewCommand, true);
+                    pendingPreviewCommand = '';
+                }
+            });
+            
+            // Handle preview action cancellation
+            cancelAction.addEventListener('click', function() {
+                previewModal.style.display = 'none';
+                pendingPreviewCommand = '';
+                addMessageToChat('Command cancelled by user.', 'system');
+            });
+            
+            // Handle feedback submission
+            submitFeedback.addEventListener('click', function() {
+                const feedbackType = document.querySelector('input[name="feedback-type"]:checked').value;
+                const text = feedbackText.value.trim();
+                
+                if (currentCommand && (feedbackType || text)) {
+                    fetch('/record_feedback', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            command: currentCommand,
+                            feedback_type: feedbackType,
+                            feedback_text: text
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        feedbackModal.style.display = 'none';
+                        feedbackText.value = '';
+                        
+                        if (data.success) {
+                            addMessageToChat('Thank you for your feedback!', 'system');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error submitting feedback:', error);
+                        feedbackModal.style.display = 'none';
+                    });
+                } else {
+                    feedbackModal.style.display = 'none';
+                }
+            });
+            
+            // Send command on button click
+            sendButton.addEventListener('click', sendCommand);
+            
+            // Send command on Enter key
+            commandInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendCommand();
+                }
+            });
+            
+            function sendCommand() {
+                const command = commandInput.value.trim();
+                
+                if (!command) return;
+                
+                // Save the current command
+                currentCommand = command;
+                
+                // Add user message to chat
+                addMessageToChat(command, 'user');
+                
+                // Clear input
+                commandInput.value = '';
+                
+                // Process the command
+                processCommand(command);
+            }
+            
+            function processCommand(command, previewConfirmed = false) {
+                // Scroll to bottom
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+                
+                // Show loading indicator
+                loadingIndicator.style.display = 'block';
+                
+                // Disable input during processing
+                commandInput.disabled = true;
+                sendButton.disabled = true;
+                
+                // Send command to server
+                fetch('/process_command', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ 
+                        command: command,
+                        preview_confirmed: previewConfirmed
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    // Hide loading indicator
+                    loadingIndicator.style.display = 'none';
+                    
+                    // Re-enable input
+                    commandInput.disabled = false;
+                    sendButton.disabled = false;
+                    
+                    // Focus on input
+                    commandInput.focus();
+                    
+                    // Check if needs clarification
+                    if (data.needs_clarification) {
+                        handleClarificationRequest(data);
+                        return;
+                    }
+                    
+                    // Check if has visual preview
+                    if (data.preview_available && !previewConfirmed) {
+                        handlePreviewDisplay(data);
+                        return;
+                    }
+                    
+                    if (data.success) {
+                        // Add language indicator if translated
+                        let messageContent = '';
+                        
+                        if (data.was_translated) {
+                            messageContent += `<div class="language-indicator">Detected language: ${data.detected_language}</div>`;
+                        }
+                        
+                        messageContent += data.message;
+                        
+                        // Add assistant response to chat
+                        lastCommandMessage = addMessageToChat(messageContent, 'assistant', true);
+                        
+                        // Add feedback buttons
+                        addFeedbackButtons(lastCommandMessage);
+                    } else {
+                        // Check if trigger phrase required
+                        if (data.trigger_required) {
+                            const triggers = data.available_triggers || [];
+                            let triggerMessage = data.message + '<br><br>Available triggers: ';
+                            triggerMessage += triggers.map(t => `"${t}"`).join(', ');
+                            
+                            // Add error as system message
+                            addMessageToChat(triggerMessage, 'system', true);
+                        } else {
+                            // Add error message to chat
+                            addMessageToChat('Error: ' + data.message, 'assistant');
+                        }
+                    }
+                    
+                    // Scroll to bottom
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    
+                    // Hide loading indicator
+                    loadingIndicator.style.display = 'none';
+                    
+                    // Re-enable input
+                    commandInput.disabled = false;
+                    sendButton.disabled = false;
+                    
+                    // Add error message to chat
+                    addMessageToChat('Error communicating with server. Please try again.', 'assistant');
+                    
+                    // Scroll to bottom
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                });
+            }
+            
+            function handleClarificationRequest(data) {
+                // Store the clarification ID
+                currentClarificationId = data.clarification_id;
+                
+                // Set up the clarification content
+                clarificationContent.textContent = data.clarification_question;
+                
+                // Set up options if available
+                clarificationOptions.innerHTML = '';
+                if (data.clarification_options && data.clarification_options.length > 0) {
+                    data.clarification_options.forEach(option => {
+                        const optionElement = document.createElement('div');
+                        optionElement.className = 'clarification-option';
+                        optionElement.textContent = option;
+                        optionElement.addEventListener('click', function() {
+                            clarificationInput.value = option;
+                        });
+                        clarificationOptions.appendChild(optionElement);
+                    });
+                }
+                
+                // Clear previous input
+                clarificationInput.value = '';
+                
+                // Show the modal
+                clarificationModal.style.display = 'block';
+                
+                // Focus on the input
+                clarificationInput.focus();
+                
+                // Also add to chat for context
+                addMessageToChat(data.clarification_question, 'assistant');
+            }
+            
+            function handlePreviewDisplay(data) {
+                // Store the command for later execution
+                pendingPreviewCommand = data.command;
+                
+                // Set up the preview content
+                previewDescription.textContent = data.preview_description || 'Preview of action';
+                
+                // Set up the preview image if available
+                if (data.preview_path) {
+                    previewImage.src = '/get_preview_image/' + data.preview_path.split('/').pop();
+                    previewImage.style.display = 'block';
+                } else {
+                    previewImage.style.display = 'none';
+                }
+                
+                // Show the modal
+                previewModal.style.display = 'block';
+            }
+            
+            function addFeedbackButtons(messageElement) {
+                const feedbackDiv = document.createElement('div');
+                feedbackDiv.className = 'feedback-buttons';
+                
+                const thumbsUpButton = document.createElement('button');
+                thumbsUpButton.className = 'feedback-button';
+                thumbsUpButton.innerHTML = '👍 Helpful';
+                thumbsUpButton.addEventListener('click', function() {
+                    feedbackText.value = '';
+                    document.getElementById('feedback-positive').checked = true;
+                    feedbackModal.style.display = 'block';
+                });
+                
+                const thumbsDownButton = document.createElement('button');
+                thumbsDownButton.className = 'feedback-button';
+                thumbsDownButton.innerHTML = '👎 Not Helpful';
+                thumbsDownButton.addEventListener('click', function() {
+                    feedbackText.value = '';
+                    document.getElementById('feedback-negative').checked = true;
+                    feedbackModal.style.display = 'block';
+                });
+                
+                const correctButton = document.createElement('button');
+                correctButton.className = 'feedback-button';
+                correctButton.innerHTML = '✏️ Correct It';
+                correctButton.addEventListener('click', function() {
+                    feedbackText.value = '';
+                    document.getElementById('feedback-correction').checked = true;
+                    feedbackModal.style.display = 'block';
+                });
+                
+                feedbackDiv.appendChild(thumbsUpButton);
+                feedbackDiv.appendChild(thumbsDownButton);
+                feedbackDiv.appendChild(correctButton);
+                
+                messageElement.appendChild(feedbackDiv);
+            }
+            
+            function addMessageToChat(text, role, allowHTML = false) {
+                const messageDiv = document.createElement('div');
+                messageDiv.classList.add('message');
+                
+                if (role === 'user') {
+                    messageDiv.classList.add('user-message');
+                    messageDiv.textContent = text;
+                } else if (role === 'system') {
+                    messageDiv.classList.add('system-message');
+                    if (allowHTML) {
+                        messageDiv.innerHTML = text;
+                    } else {
+                        messageDiv.textContent = text;
+                    }
+                } else {
+                    messageDiv.classList.add('assistant-message');
+                    
+                    if (allowHTML) {
+                        // Process for code blocks first
+                        if (text.includes('```')) {
+                            // Split by code blocks
+                            const parts = text.split(/```([^`]+)```/g);
+                            for (let i = 0; i < parts.length; i++) {
+                                if (i % 2 === 0) {
+                                    // Regular text (might contain HTML)
+                                    if (parts[i].trim()) {
+                                        const textDiv = document.createElement('div');
+                                        textDiv.innerHTML = parts[i];
+                                        messageDiv.appendChild(textDiv);
+                                    }
+                                } else {
+                                    // Code block
+                                    const codeBlock = document.createElement('pre');
+                                    codeBlock.textContent = parts[i];
+                                    messageDiv.appendChild(codeBlock);
+                                }
+                            }
+                        } else {
+                            // Just HTML
+                            messageDiv.innerHTML = text;
+                        }
+                    } else {
+                        // Check if the text contains code blocks
+                        if (text.includes('```')) {
+                            // Process code blocks
+                            const parts = text.split(/```([^`]+)```/g);
+                            for (let i = 0; i < parts.length; i++) {
+                                if (i % 2 === 0) {
+                                    // Regular text
+                                    if (parts[i].trim()) {
+                                        const textSpan = document.createElement('div');
+                                        textSpan.textContent = parts[i];
+                                        messageDiv.appendChild(textSpan);
+                                    }
+                                } else {
+                                    // Code block
+                                    const codeBlock = document.createElement('pre');
+                                    codeBlock.textContent = parts[i];
+                                    messageDiv.appendChild(codeBlock);
+                                }
+                            }
+                        } else {
+                            messageDiv.textContent = text;
+                        }
+                    }
+                }
+                
+                chatContainer.appendChild(messageDiv);
+                return messageDiv;
+            }
+            
+            // Focus on input when page loads
+            commandInput.focus();
+        });
+    </script>
+</body>
+</html>

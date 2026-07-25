@@ -1,0 +1,91 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  clerkId   String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  accounts  Account[]
+  budgets   Budget[]
+  insights  FinancialInsight[]
+
+  @@index([clerkId])
+}
+
+model Account {
+  id        String   @id @default(cuid())
+  name      String
+  balance   Float    @default(0)
+  isDefault Boolean  @default(false)
+  isHidden  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId       String
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transactions Transaction[]
+
+  @@index([userId])
+}
+
+model Transaction {
+  id        String   @id @default(cuid())
+  amount    Float
+  type      String   // "income" or "expense"
+  category  String
+  description String?
+  date      DateTime
+  isRecurring Boolean  @default(false)
+  recurringFrequency String? // "daily", "weekly", "monthly", "yearly"
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  accountId String
+  account   Account @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId])
+  @@index([date])
+}
+
+model Budget {
+  id        String   @id @default(cuid())
+  category  String   // e.g., "Food & Dining", "Shopping", etc.
+  limit     Float    // Budget limit for this category
+  spent     Float    @default(0) // Amount spent in this category
+  month     DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([month])
+  @@unique([userId, category, month])
+}
+
+model FinancialInsight {
+  id        String   @id @default(cuid())
+  insight   String   @db.Text
+  month     DateTime
+  createdAt DateTime @default(now())
+
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@unique([userId, month])
+}

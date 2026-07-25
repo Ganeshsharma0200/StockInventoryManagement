@@ -1,0 +1,250 @@
+{
+  "name": "AI Architecture Assistant",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "1",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "functionCode": "return [{\n  json: {\n    mode: \"MVP\",\n    preferences: {\n      language: \"Rust\",\n      platform: \"API\",\n      mustUse: [\"Postgres\", \"Docker\"]\n    }\n  }\n}];"
+      },
+      "id": "2",
+      "name": "Set Inputs",
+      "type": "n8n-nodes-base.function",
+      "typeVersion": 1,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "instructions": "You are an AI assistant helping to decide what kind of engine or application to build. Use the provided mode and preferences to choose.",
+        "model": "default"
+      },
+      "id": "3",
+      "name": "Decide Engine Type",
+      "type": "n8n-nodes-base.openai",
+      "typeVersion": 1,
+      "position": [
+        640,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "propertyName": "json.engineType",
+        "rules": [
+          {
+            "value": "API",
+            "output": 0
+          },
+          {
+            "value": "CLI",
+            "output": 1
+          }
+        ],
+        "fallbackOutput": 2
+      },
+      "id": "4",
+      "name": "Switch by Engine Type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 1,
+      "position": [
+        840,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "instructions": "Based on engine type, mode, and preferences, what are the core components?",
+        "model": "default"
+      },
+      "id": "5",
+      "name": "Pick Core Components",
+      "type": "n8n-nodes-base.openai",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "instructions": "Suggest languages and frameworks that fit the architecture style, mode (MVP), and user preferences.",
+        "model": "default"
+      },
+      "id": "6",
+      "name": "Choose Languages/Frameworks",
+      "type": "n8n-nodes-base.openai",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "instructions": "Propose a modular architecture design for this project considering the selected mode and preferences.",
+        "model": "default"
+      },
+      "id": "7",
+      "name": "Suggest Architecture",
+      "type": "n8n-nodes-base.openai",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "page",
+        "operation": "create",
+        "databaseId": "YOUR_NOTION_DATABASE_ID",
+        "properties": {
+          "Name": "={{$json[\"engineType\"] || \"AI Architecture\"}}",
+          "Mode": "={{$json[\"mode\"]}}",
+          "Language": "={{$json[\"preferences\"].language}}",
+          "Components": "={{$node[\"Pick Core Components\"].json[\"text\"]}}",
+          "Frameworks": "={{$node[\"Choose Languages/Frameworks\"].json[\"text\"]}}",
+          "Architecture": "={{$node[\"Suggest Architecture\"].json[\"text\"]}}"
+        }
+      },
+      "id": "8",
+      "name": "Save to Notion",
+      "typeVersion": 1,
+      "position": [
+        1240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "responseMode": "lastNode",
+        "responseData": "allEntries"
+      },
+      "id": "9",
+      "name": "Return to User",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        1440,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Set Inputs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Inputs": {
+      "main": [
+        [
+          {
+            "node": "Decide Engine Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decide Engine Type": {
+      "main": [
+        [
+          {
+            "node": "Switch by Engine Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch by Engine Type": {
+      "main": [
+        [
+          {
+            "node": "Pick Core Components",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Choose Languages/Frameworks",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Suggest Architecture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Core Components": {
+      "main": [
+        [
+          {
+            "node": "Save to Notion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose Languages/Frameworks": {
+      "main": [
+        [
+          {
+            "node": "Save to Notion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suggest Architecture": {
+      "main": [
+        [
+          {
+            "node": "Save to Notion",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save to Notion": {
+      "main": [
+        [
+          {
+            "node": "Return to User",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false
+}

@@ -1,0 +1,11 @@
+{
+  "mouthCues": [
+    { "start": 0.00, "end": 0.14, "value": "A" },
+    { "start": 0.14, "end": 0.28, "value": "E" },
+    { "start": 0.28, "end": 0.42, "value": "O" },
+    { "start": 0.42, "end": 0.56, "value": "M" },
+    { "start": 0.56, "end": 0.78, "value": "A" },
+    { "start": 0.78, "end": 1.00, "value": "I" },
+    { "start": 1.00, "end": 1.18, "value": "O" }
+  ]
+}

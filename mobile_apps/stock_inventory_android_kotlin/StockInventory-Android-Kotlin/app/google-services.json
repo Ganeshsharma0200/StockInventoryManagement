@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "90258577214",
+    "project_id": "stock-management-58f04",
+    "storage_bucket": "stock-management-58f04.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:90258577214:android:618c9c444fe00bf680be6f",
+        "android_client_info": {
+          "package_name": "com.gokukumar.stockmanagement"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "90258577214-vtdhv09kkc5jfd31r0dqjolt31uet36r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyACoRK8HQvaeWw_hjipiJtSXHri_WAu2jU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "90258577214-vtdhv09kkc5jfd31r0dqjolt31uet36r.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

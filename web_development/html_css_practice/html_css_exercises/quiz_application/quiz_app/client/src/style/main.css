@@ -1,0 +1,27 @@
+.rules {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-left: 20px;
+    color: white;
+    list-style: none;
+}
+
+.rules li {
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+
+.username-input {
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.username-input:focus {
+    border-color: #007bff;
+}

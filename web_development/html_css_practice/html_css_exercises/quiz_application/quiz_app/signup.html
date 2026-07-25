@@ -1,0 +1,130 @@
+<html>
+
+<head>
+    <style>
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url(https://c4.wallpaperflare.com/wallpaper/317/630/437/artwork-simple-background-blue-stars-wallpaper-preview.jpg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+       
+        form {
+            background-image: url(https://images.pexels.com/photos/3222255/pexels-photo-3222255.jpeg?cs=srgb&dl=pexels-adi-k-182036-3222255.jpg&fm=jpg);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.1);
+            width: 350px;
+            text-align: left;
+        }
+
+        
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        
+        label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+
+        
+        input[type="checkbox"] {
+            margin-right: 8px;
+        }
+
+        .terms {
+            font-size: 14px;
+            color: #666;
+        }
+
+        
+        input[type="button"] {
+            width: 100%;
+            background-color: rgb(120, 76, 192);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+      
+        input[type="button"]:hover {
+            background-color: rgb(102, 67, 158);
+        }
+
+        .footer-text {
+            text-align: center;
+            font-size: 14px;
+            color: #999;
+            margin-top: 10px;
+        }
+
+        .footer-text a {
+            color: #e33939;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer-text a:hover {
+            text-decoration: underline;
+        }
+    </style>
+    <title>signup page</title>
+</head>
+
+<body>
+
+    <form>
+        <h1>Registration</h1>
+
+        <input type="text" id="fname" placeholder="Enter your name">
+        <input type="email" id="Email" placeholder="Enter your email">
+        <input type="password" id="password" placeholder="Create password">
+        <input type="password" id="confirm_password" placeholder="Confirm password">
+
+        <label class="terms">
+            <input type="checkbox"> I accept all terms & conditions
+        </label>
+
+        <input type="button" value="Register Now">
+
+        <div class="footer-text">
+            Already have an account? <a href="login.html">Login now</a>
+        </div>
+    </form>
+<script src="javascript.js"></script>
+   
+</body>
+<html>

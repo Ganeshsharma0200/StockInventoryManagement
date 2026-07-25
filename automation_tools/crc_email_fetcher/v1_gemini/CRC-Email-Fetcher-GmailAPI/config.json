@@ -1,0 +1,20 @@
+{
+    "imap_host": "imap.gmail.com",
+    "imap_port": 993,
+    "email": "ganeshsharma01200@gmail.com",
+    "password": "wvtq grqk yipg lnry",
+    "mailbox": "INBOX",
+    "crc_sender_domain": "rkgit.edu.in",
+    "search_subject_keywords": [
+        "Recruitment",
+        "Drive",
+        "Internship",
+        "Application",
+        "CRC"
+    ],
+    "download_folder": "fetched_emails",
+    "log_file": "fetcher.log",
+    "sheet_id": "1MGVfOEQb0-Iz80QyfLpX7UIwAyEtXltimt8hWvJT2O4",
+    "gemini_api_key": "AIzaSyBTpTZDa4eoQiHXUBvRDKnc6QxjJEW1hYQ",
+    "llm_provider": "gemini"
+}

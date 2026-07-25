@@ -1,0 +1,92 @@
+Here are 30 key features of Vercept’s AI desktop assistant Vy, distilled from its product descriptions:
+
+Native macOS application running entirely on your machine for low latency and privacy 
+vercept.com
+
+No extra logins required—Vy can control any app you’re already signed into 
+vercept.com
+
+Seamless integration with every application—no additional licenses or setup needed 
+vercept.com
+Future Tools
+
+Natural-language interface, accepting text (and soon voice) commands to drive actions 
+vercept.com
+
+Vision–language–action model that “sees” your screen and knows what elements to interact with 
+vercept.com
+
+Pixel-level UI interaction, simulating human clicks, drags, and keystrokes with precision 
+vercept.com
+
+Repetitive task automation, freeing you from tedious workflows 
+vercept.com
+
+Expert-level automation in professional tools—e.g., merging shapes in Figma or batch-processing receipts in financial apps 
+ProductCool
+
+Opt-in memory module that retains user data only when you explicitly allow it, stored locally 
+ProductCool
+
+Auto-fill forms using stored credentials while preserving complete data isolation on your device 
+ProductCool
+
+Temporal awareness, enabling commands like “Upload yesterday’s receipts” without manual sorting 
+ProductCool
+
+Conditional logic & error recovery built in—Vy adapts if a step fails, no hard-coded scripts needed 
+ProductCool
+
+Modular execution engine that breaks complex tasks into sequenced, discrete steps 
+vercept.com
+
+Real-time feedback loop, observing on-screen results and adjusting actions dynamically 
+vercept.com
+
+Lightweight on-device memory for session context and personalization when permitted 
+vercept.com
+
+Shortcut-free operation, eliminating the need to memorize complex keyboard shortcuts 
+vercept.com
+
+Design tool mastery, like automatically merging layers or resizing elements in graphic apps 
+vercept.com
+
+Batch file operations, such as uploading or renaming hundreds of files in one command 
+vercept.com
+
+Intelligent error handling, prompting follow-up questions when it encounters uncertainty 
+vercept.com
+
+Technology preview with upcoming APIs—developers will soon be able to build on Vy’s platform 
+vercept.com
+
+Privacy-first architecture, performing all inference locally by default 
+vercept.com
+
+Plugin ecosystem roadmap, allowing community-driven extensions in future releases 
+vercept.com
+
+Broad user support, from nontechnical users to developers and power users 
+vercept.com
+
+Automated window management, resizing and repositioning windows based on your instructions 
+vercept.com
+
+Cross-app data handoff, copying from one app and pasting into another seamlessly 
+vercept.com
+
+Dynamic workflow adjustment, altering the plan mid-execution if the context changes 
+vercept.com
+
+Usage analytics & insights, helping you optimize and refine your automations over time 
+vercept.com
+
+Voice interaction support on the horizon, with speech-to-text and text-to-speech integration 
+vercept.com
+
+Scheduled task triggering, acting like a local cron scheduler for automated routines 
+vercept.com
+
+Highly extensible architecture, enabling users and developers to define and share custom skills 
+vercept.com

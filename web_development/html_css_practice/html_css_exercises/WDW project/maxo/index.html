@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Form Validation</title>
+</head>
+<body>
+
+    <form name="myform" onsubmit="return validateForm()">
+        <fieldset>
+            <legend>REGISTRATION PAGE</legend>
+            <p>
+                <label for="Name" class="user">NAME:</label>
+                <input type="text" name="name" id="name">
+                <span class="formerror" id="nameError"></span>
+            </p>
+            <p>
+                <label for="PASSWORD" class="pass">PASSWORD:</label>
+                <input type="password" name="fpass" id="pass">
+                <span class="formerror" id="passError"><b>Password should not be less than 6 characters length</b></span>
+            </p>
+            <p>
+                <label for="E-MAIL" class="user">E-MAIL ID:</label>
+                <input type="text" name="femail" id="email">
+                <span class="formerror" id="emailError"><b>Should not contain any invalid and must follow the standard pattern (name@domain.com)</b></span>
+            </p>
+            <p>
+                <label for="PHONE NUMBER" class="user">PHONE NUMBER:</label>
+                <input type="text" name="fphone" id="phone">
+                <span class="formerror" id="phoneError"><b>Phone number should contain 10 digits only.</b></span>
+            </p>
+            <p>
+                <label for="SEX" class="user">SEX:-</label>
+                <label for="Male">Male</label>
+                <input type="radio" name="sex" id="male">
+                <label for="Female">Female</label>
+                <input type="radio" name="sex" id="female">
+            </p>
+            <p>
+                <label for="Date of birth" class="user">DATE OF BIRTH:</label>
+                <input type="date" id="dob">
+            </p>
+            <p>
+                <label for="Languages" class="user">LANGUAGES KNOWN:</label>
+                <br> <br>
+                <label for="HINDI" class="user space">HINDI</label>
+                <input type="checkbox" name="language" value="Hindi">
+                <label for="ENGLISH">ENGLISH</label>
+                <input type="checkbox" name="language" value="English">
+                <label for="TAMIL">TAMIL</label>
+                <input type="checkbox" name="language" value="Tamil">
+                <label for="TELGUE">TELGUE</label>
+                <input type="checkbox" name="language" value="Telgue">
+            </p>
+            <p>
+                <label for="Address" class="user">ADDRESS:</label>
+                <input type="text" id="address">
+            </p>
+            <input type="Submit" value="SUBMIT" class="center_button">
+            <input type="reset" value="RESET" class="center_button">
+        </fieldset>
+    </form>
+
+    <script src="javascript.js"></script>
+</body>
+</html>

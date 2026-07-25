@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found - Tool 1{% endblock %}
+{% block description %}The requested Tool 1 page was not found.{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">404</span>
+    <h1>Page not found</h1>
+    <p class="lead">The page you opened does not exist yet.</p>
+    <p><a class="btn primary" href="{{ url_for('home') }}">Go Home</a></p>
+  </div>
+</section>
+{% endblock %}

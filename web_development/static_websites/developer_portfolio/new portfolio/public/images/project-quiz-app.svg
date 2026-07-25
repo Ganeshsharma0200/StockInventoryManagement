@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="Quiz web application preview">
+  <rect width="900" height="520" fill="#090b12"/>
+  <rect x="70" y="58" width="760" height="404" rx="10" fill="#ffffff" fill-opacity=".055" stroke="#ffffff" stroke-opacity=".12"/>
+  <rect x="106" y="94" width="688" height="54" rx="8" fill="#5de1ff" fill-opacity=".13" stroke="#5de1ff" stroke-opacity=".38"/>
+  <text x="132" y="130" fill="#ffffff" font-family="Inter, Arial" font-size="24" font-weight="800">JavaScript Quiz Flow</text>
+  <text x="132" y="198" fill="#f8d36b" font-family="Inter, Arial" font-size="18" font-weight="800">Question 07</text>
+  <text x="132" y="232" fill="#ffffff" font-family="Inter, Arial" font-size="26" font-weight="800">Which method converts JSON text into an object?</text>
+  <rect x="132" y="278" width="296" height="62" rx="8" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".14"/>
+  <rect x="472" y="278" width="296" height="62" rx="8" fill="#5de1ff" fill-opacity=".18" stroke="#5de1ff" stroke-opacity=".65"/>
+  <rect x="132" y="362" width="296" height="62" rx="8" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".14"/>
+  <rect x="472" y="362" width="296" height="62" rx="8" fill="#ffffff" fill-opacity=".07" stroke="#ffffff" stroke-opacity=".14"/>
+  <text x="160" y="317" fill="#ffffff" font-family="Inter, Arial" font-size="19" font-weight="700">JSON.stringify()</text>
+  <text x="500" y="317" fill="#ffffff" font-family="Inter, Arial" font-size="19" font-weight="700">JSON.parse()</text>
+  <text x="160" y="401" fill="#ffffff" font-family="Inter, Arial" font-size="19" font-weight="700">Object.map()</text>
+  <text x="500" y="401" fill="#ffffff" font-family="Inter, Arial" font-size="19" font-weight="700">Array.from()</text>
+  <path d="M610 202h150" stroke="#ff5f8f" stroke-width="8" stroke-linecap="round"/>
+  <path d="M610 202h92" stroke="#f8d36b" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,8 @@
+{
+  "schema": "kilnheart.modpack.v1",
+  "id": "example-pack",
+  "name": "Example Pack",
+  "version": "0.1.0",
+  "author": "Kilnheart Team",
+  "content": ["heroes", "events", "cosmetics"]
+}

@@ -1,0 +1,30 @@
+{
+  "options": [
+    {
+      "name": "Energetic & Catchy",
+      "hook": "Bright smiles start today!",
+      "voice": "Male Voice",
+      "why": "Projects confidence and a can-do attitude."
+    },
+    {
+      "name": "Emotional & Trust-building",
+      "hook": "Your comfort, our care.",
+      "voice": "Female Voice",
+      "why": "Conveys warmth, empathy, and reassurance."
+    },
+    {
+      "name": "Rhythmic & Fun",
+      "hook": "Healthy teeth, happy you!",
+      "voice": "Female Voice",
+      "why": "Sounds friendly and memorable for all ages."
+    }
+  ],
+  "selected_option": "Emotional & Trust-building",
+  "voice_type": "Female Voice",
+  "vocal_style": "Warm, reassuring, and friendly",
+  "instrumental_genre_cues": "Acoustic guitar, light piano, gentle percussion",
+  "final_lyrics": "Worried about your smile?\nNeed a dental friend?\nDr. Kay, Dr. Kay,\nComfort that won't end.\nGentle care, bright future,\nFor all of your family.\nKay Dental, Kay Dental,\nSmile with confidence, happily!",
+  "outro": "Kay Dental. Your smile, our priority.",
+  "best_10_15_second_trim_section": "Dr. Kay, Dr. Kay,\nComfort that won't end.\nGentle care, bright future,\nFor all of your family.\nKay Dental, Kay Dental,\nSmile with confidence, happily!",
+  "music_generation_prompt": "Create a warm, gentle, and reassuring jingle with a light acoustic guitar melody and soft piano chords. The tempo should be moderate and inviting, with a focus on clear, heartfelt female vocals. The mood should evoke trust and comfort, perfect for a dental practice that prioritizes patient well-being and smiles."
+}

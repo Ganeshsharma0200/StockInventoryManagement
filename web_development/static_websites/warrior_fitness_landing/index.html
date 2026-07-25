@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Warrior Fitness — The #1 Premium Gym in Nandgram, Ghaziabad. World-class equipment, expert trainers, and an unbeatable atmosphere. Transform your body and mind.">
+  <meta name="keywords" content="gym, fitness, warrior fitness, Ghaziabad, Nandgram, personal training, workout, bodybuilding">
+  <meta name="author" content="Warrior Fitness">
+  <title>Warrior Fitness | Premium Gym in Ghaziabad – Transform Your Body</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="images/logo.png">
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-logo">WARRIOR FITNESS</div>
+    <div class="preloader-bar">
+      <div class="preloader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor" id="customCursor"></div>
+
+  <!-- Particles Background -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="nav-logo">
+        <img src="images/logo.png" alt="Warrior Fitness Logo">
+        <span>WARRIOR<span class="logo-accent">FIT</span></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="nav-cta">Join Now</a>
+      </div>
+      <div class="nav-mobile-toggle" id="navToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="images/hero-bg.png" alt="Warrior Fitness Gym Interior">
+    </div>
+    <div class="hero-glow"></div>
+    <div class="hero-glow-2"></div>
+    <div class="container hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Open Now · Nandgram, Ghaziabad
+      </div>
+      <h1 class="hero-title">
+        <span class="line">FORGE YOUR</span>
+        <span class="line accent-line">WARRIOR BODY</span>
+      </h1>
+      <p class="hero-description">
+        Step into Ghaziabad's most elite fitness destination. Premium equipment, expert trainers, and an atmosphere that pushes your limits — every single day.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">
+          Start Your Journey
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#programs" class="btn-secondary">
+          Explore Programs
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-value" data-count="194">0</div>
+          <div class="hero-stat-label">5-Star Reviews</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value" data-count="500">0</div>
+          <div class="hero-stat-label">Active Members</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value" data-count="8">0</div>
+          <div class="hero-stat-label">Expert Trainers</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-value" data-count="4">0</div>
+          <div class="hero-stat-label">Years of Trust</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scrolling Banner -->
+  <div class="scroll-banner">
+    <div class="scroll-banner-track">
+      <div class="scroll-banner-item"><span class="dot"></span> Strength Training</div>
+      <div class="scroll-banner-item"><span class="dot"></span> Weight Loss</div>
+      <div class="scroll-banner-item"><span class="dot"></span> Cardio Zone</div>
+      <div class="scroll-banner-item"><span class="dot"></span> Personal Training</div>
+      <div class="scroll-banner-item"><span class="dot"></span> CrossFit</div>
+      <div class="scroll-banner-item"><span class="dot"></span> Functional Training</div>
+      <div class="scroll-banner-item"><span class="dot"></span> Body Building</div>
+      <div class="scroll-banner-item"><span class="dot"></span> Yoga & Flexibility</div>
+      <!-- Duplicated for seamless loop -->
+      <div class="scroll-banner-item"><span class="dot"></span> Strength Training</div>
+      <div class="scroll-banner-item"><span class="dot"></span> Weight Loss</div>
+      <div class="scroll-banner-item"><span class="dot"></span> Cardio Zone</div>
+      <div class="scroll-banner-item"><span class="dot"></span> Personal Training</div>
+      <div class="scroll-banner-item"><span class="dot"></span> CrossFit</div>
+      <div class="scroll-banner-item"><span class="dot"></span> Functional Training</div>
+      <div class="scroll-banner-item"><span class="dot"></span> Body Building</div>
+      <div class="scroll-banner-item"><span class="dot"></span> Yoga & Flexibility</div>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrapper reveal-left">
+          <div class="about-image">
+            <img src="images/equipment.png" alt="Premium Gym Equipment">
+            <div class="about-image-badge">
+              <div class="rating">4.9</div>
+              <div>
+                <div class="stars">
+                  <span class="star">★</span>
+                  <span class="star">★</span>
+                  <span class="star">★</span>
+                  <span class="star">★</span>
+                  <span class="star">★</span>
+                </div>
+                <div class="review-count">194 Google Reviews</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal-right">
+          <span class="section-label">About Us</span>
+          <h2 class="section-title">More Than <span class="highlight">Just A Gym</span></h2>
+          <p class="section-subtitle">
+            At Warrior Fitness, we're not just building bodies — we're forging warriors. Our state-of-the-art facility in Nandgram, Ghaziabad is equipped with world-class machines, expert trainers, and an atmosphere that inspires greatness.
+          </p>
+          <p class="section-subtitle" style="margin-top: 16px;">
+            Whether you're a beginner starting your fitness journey or an advanced athlete pushing limits, our supportive community and professional guidance ensure you reach your goals.
+          </p>
+          <div class="about-features">
+            <div class="about-feature">
+              <div class="about-feature-icon">🏋️</div>
+              <div class="about-feature-title">Premium Equipment</div>
+              <div class="about-feature-desc">Latest machines and free weights for every workout style</div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">👨‍🏫</div>
+              <div class="about-feature-title">Expert Trainers</div>
+              <div class="about-feature-desc">Certified professionals for beginners & advanced athletes</div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">❄️</div>
+              <div class="about-feature-title">AC Environment</div>
+              <div class="about-feature-desc">Fully air-conditioned for comfortable training year-round</div>
+            </div>
+            <div class="about-feature">
+              <div class="about-feature-icon">💪</div>
+              <div class="about-feature-title">Affordable Plans</div>
+              <div class="about-feature-desc">Premium fitness experience at budget-friendly prices</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs Section -->
+  <section class="programs" id="programs">
+    <div class="container">
+      <div class="reveal" style="text-align: center;">
+        <span class="section-label">Our Programs</span>
+        <h2 class="section-title">Train Like A <span class="highlight">Warrior</span></h2>
+        <p class="section-subtitle" style="margin: 0 auto;">Choose from our diverse range of programs designed to challenge, transform, and empower you at every fitness level.</p>
+      </div>
+      <div class="programs-grid">
+        <div class="program-card reveal">
+          <div class="program-card-bg">
+            <img src="images/equipment.png" alt="Strength Training">
+          </div>
+          <div class="program-card-overlay"></div>
+          <div class="program-card-content">
+            <span class="program-card-tag">Popular</span>
+            <h3 class="program-card-title">Strength & Power</h3>
+            <p class="program-card-desc">Build raw strength with our comprehensive weight training program. Free weights, machines, and guided routines.</p>
+            <div class="program-card-arrow">→</div>
+          </div>
+        </div>
+        <div class="program-card reveal">
+          <div class="program-card-bg">
+            <img src="images/cardio.png" alt="Cardio Zone">
+          </div>
+          <div class="program-card-overlay"></div>
+          <div class="program-card-content">
+            <span class="program-card-tag">Fat Burn</span>
+            <h3 class="program-card-title">Cardio & Endurance</h3>
+            <p class="program-card-desc">Torch calories and boost stamina with our modern cardio zone featuring treadmills, bikes, and HIIT circuits.</p>
+            <div class="program-card-arrow">→</div>
+          </div>
+        </div>
+        <div class="program-card reveal">
+          <div class="program-card-bg">
+            <img src="images/class.png" alt="Group Training">
+          </div>
+          <div class="program-card-overlay"></div>
+          <div class="program-card-content">
+            <span class="program-card-tag">Community</span>
+            <h3 class="program-card-title">Group Training</h3>
+            <p class="program-card-desc">High-energy group sessions that combine functional movements, teamwork, and intense motivation.</p>
+            <div class="program-card-arrow">→</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats" id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-value" data-count="500">0+</div>
+          <div class="stat-label">Happy Members</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-value" data-count="8">0+</div>
+          <div class="stat-label">Expert Trainers</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-value" data-count="50">0+</div>
+          <div class="stat-label">Equipment Pieces</div>
+        </div>
+        <div class="stat-item reveal">
+          <div class="stat-value" data-count="194">0</div>
+          <div class="stat-label">5-Star Reviews</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trainers Section -->
+  <section class="trainers" id="trainers">
+    <div class="container">
+      <div class="trainers-header">
+        <div>
+          <span class="section-label">Meet The Team</span>
+          <h2 class="section-title">Our Expert <span class="highlight">Trainers</span></h2>
+          <p class="section-subtitle">Certified professionals who are passionate about your transformation and committed to your success.</p>
+        </div>
+      </div>
+      <div class="trainers-grid">
+        <div class="trainer-card reveal">
+          <div class="trainer-card-image">
+            <img src="images/trainer.png" alt="Head Trainer">
+          </div>
+          <div class="trainer-card-info">
+            <div class="trainer-card-name">Vikram Singh</div>
+            <div class="trainer-card-role">Head Trainer & Founder</div>
+            <div class="trainer-card-desc">10+ years experience in bodybuilding, strength training, and sports nutrition. ISSA Certified.</div>
+          </div>
+        </div>
+        <div class="trainer-card reveal">
+          <div class="trainer-card-image">
+            <img src="images/trainer.png" alt="Fitness Coach">
+          </div>
+          <div class="trainer-card-info">
+            <div class="trainer-card-name">Rahul Sharma</div>
+            <div class="trainer-card-role">Fitness Coach</div>
+            <div class="trainer-card-desc">Specializes in weight loss, functional training, and HIIT workouts. ACE Certified Personal Trainer.</div>
+          </div>
+        </div>
+        <div class="trainer-card reveal">
+          <div class="trainer-card-image">
+            <img src="images/trainer.png" alt="CrossFit Specialist">
+          </div>
+          <div class="trainer-card-info">
+            <div class="trainer-card-name">Amit Kumar</div>
+            <div class="trainer-card-role">CrossFit Specialist</div>
+            <div class="trainer-card-desc">CrossFit Level 2 trainer with expertise in Olympic lifting, mobility, and competitive fitness.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="testimonials-header reveal">
+        <span class="section-label">Testimonials</span>
+        <h2 class="section-title">What Our <span class="highlight">Warriors Say</span></h2>
+        <p class="section-subtitle">Real reviews from real members who've transformed their lives at Warrior Fitness.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+          <p class="testimonial-text">"Best gym in Nand Gram! Staff behaviour is very good. I recently joined this gym and even at such affordable fees, all ACs are working perfectly. Highly recommend!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SK</div>
+            <div>
+              <div class="testimonial-author-name">Shashank Kulshrestha</div>
+              <div class="testimonial-author-info">Local Guide · 20 reviews</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+          <p class="testimonial-text">"I like Warrior Fitness because of the trainers and their equipment. In my area, I feel that Warrior Fitness is the best gym with affordable price. Absolutely the best!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">US</div>
+            <div>
+              <div class="testimonial-author-name">Ujjwal Sharma</div>
+              <div class="testimonial-author-info">Verified Member</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+            <span class="star">★</span>
+          </div>
+          <p class="testimonial-text">"Warrior Fitness is a tremendous gym — by far the best facility around. This location is mint from the staff, to the trainer, to the equipment. AMAZING GYM, AMAZING WORKOUTS!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">G4</div>
+            <div>
+              <div class="testimonial-author-name">Gaurav</div>
+              <div class="testimonial-author-info">11 reviews · 3 photos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <div class="pricing-header reveal">
+        <span class="section-label">Membership</span>
+        <h2 class="section-title">Choose Your <span class="highlight">Battle Plan</span></h2>
+        <p class="section-subtitle">Affordable plans with premium facilities. Start your warrior journey today.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card reveal">
+          <div class="pricing-card-name">Starter</div>
+          <div class="pricing-card-price"><span class="currency">₹</span>999</div>
+          <div class="pricing-card-period">per month</div>
+          <ul class="pricing-card-features">
+            <li><span class="check">✓</span> Full Gym Access</li>
+            <li><span class="check">✓</span> Locker & Changing Room</li>
+            <li><span class="check">✓</span> Cardio Zone Access</li>
+            <li><span class="check">✓</span> Free WiFi</li>
+            <li><span class="check" style="opacity:0.3">✗</span> Personal Trainer</li>
+            <li><span class="check" style="opacity:0.3">✗</span> Diet Plan</li>
+          </ul>
+          <a href="#contact" class="btn-price btn-price-outline">Get Started</a>
+        </div>
+        <div class="pricing-card popular reveal">
+          <div class="pricing-card-name">Warrior</div>
+          <div class="pricing-card-price"><span class="currency">₹</span>1,999</div>
+          <div class="pricing-card-period">per month</div>
+          <ul class="pricing-card-features">
+            <li><span class="check">✓</span> Full Gym Access</li>
+            <li><span class="check">✓</span> Locker & Changing Room</li>
+            <li><span class="check">✓</span> Cardio Zone Access</li>
+            <li><span class="check">✓</span> Personal Trainer</li>
+            <li><span class="check">✓</span> Diet & Nutrition Plan</li>
+            <li><span class="check">✓</span> Group Classes</li>
+          </ul>
+          <a href="#contact" class="btn-price btn-price-primary">Join Now</a>
+        </div>
+        <div class="pricing-card reveal">
+          <div class="pricing-card-name">Elite</div>
+          <div class="pricing-card-price"><span class="currency">₹</span>2,999</div>
+          <div class="pricing-card-period">per month</div>
+          <ul class="pricing-card-features">
+            <li><span class="check">✓</span> Full Gym Access 24/7</li>
+            <li><span class="check">✓</span> Premium Locker</li>
+            <li><span class="check">✓</span> Dedicated Trainer</li>
+            <li><span class="check">✓</span> Custom Diet Plan</li>
+            <li><span class="check">✓</span> All Group Classes</li>
+            <li><span class="check">✓</span> Body Composition Analysis</li>
+          </ul>
+          <a href="#contact" class="btn-price btn-price-outline">Go Elite</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="gallery-header reveal">
+        <span class="section-label">Gallery</span>
+        <h2 class="section-title">Inside <span class="highlight">Warrior Fitness</span></h2>
+        <p class="section-subtitle">Take a virtual tour of our world-class facility and see what makes us different.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="images/hero-bg.png" alt="Gym Interior Wide View">
+          <div class="gallery-item-overlay"><span>🔍</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/equipment.png" alt="Premium Equipment">
+          <div class="gallery-item-overlay"><span>🔍</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/cardio.png" alt="Cardio Zone">
+          <div class="gallery-item-overlay"><span>🔍</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/class.png" alt="Group Training">
+          <div class="gallery-item-overlay"><span>🔍</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="images/trainer.png" alt="Our Trainers">
+          <div class="gallery-item-overlay"><span>🔍</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule Section -->
+  <section class="schedule" id="schedule">
+    <div class="container">
+      <div class="schedule-header reveal">
+        <span class="section-label">Class Schedule</span>
+        <h2 class="section-title">Weekly <span class="highlight">Training Plan</span></h2>
+        <p class="section-subtitle">Structured classes throughout the week to keep you on track with your fitness goals.</p>
+      </div>
+      <div class="schedule-days" id="scheduleDays">
+        <button class="schedule-day-btn active" data-day="mon">Monday</button>
+        <button class="schedule-day-btn" data-day="tue">Tuesday</button>
+        <button class="schedule-day-btn" data-day="wed">Wednesday</button>
+        <button class="schedule-day-btn" data-day="thu">Thursday</button>
+        <button class="schedule-day-btn" data-day="fri">Friday</button>
+        <button class="schedule-day-btn" data-day="sat">Saturday</button>
+      </div>
+      <table class="schedule-table" id="scheduleTable">
+        <thead>
+          <tr>
+            <th>Class</th>
+            <th>Time</th>
+            <th>Trainer</th>
+            <th>Duration</th>
+            <th>Availability</th>
+          </tr>
+        </thead>
+        <tbody id="scheduleBody">
+          <!-- Filled by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-glow"></div>
+      <div style="text-align: center; margin-bottom: 56px;" class="reveal">
+        <span class="section-label">Contact Us</span>
+        <h2 class="section-title">Start Your <span class="highlight">Transformation</span></h2>
+        <p class="section-subtitle" style="margin: 0 auto;">Ready to join the warrior family? Fill out the form or reach out to us directly.</p>
+      </div>
+      <div class="contact-grid">
+        <form class="contact-form reveal-left" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" placeholder="Your first name" required>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" placeholder="Your last name" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="plan">Interested Plan</label>
+            <select id="plan" name="plan">
+              <option value="">Select a plan</option>
+              <option value="starter">Starter — ₹999/mo</option>
+              <option value="warrior">Warrior — ₹1,999/mo</option>
+              <option value="elite">Elite — ₹2,999/mo</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us about your fitness goals..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="justify-content: center;">
+            Send Message
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </button>
+        </form>
+        <div class="contact-info-cards reveal-right">
+          <div class="contact-info-card">
+            <div class="contact-info-icon">📍</div>
+            <div>
+              <div class="contact-info-label">Location</div>
+              <div class="contact-info-value">358, Nandgram Rd, Marium Nagar,<br>Ghukna, Ghaziabad, UP 201003</div>
+            </div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-info-icon">📞</div>
+            <div>
+              <div class="contact-info-label">Phone</div>
+              <div class="contact-info-value"><a href="tel:+919310858642">+91 93108 58642</a></div>
+            </div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-info-icon">🕐</div>
+            <div>
+              <div class="contact-info-label">Working Hours</div>
+              <div class="contact-info-value">Mon — Sat: 5:00 AM – 11:00 PM<br>Sunday: 6:00 AM – 10:00 PM</div>
+            </div>
+          </div>
+          <div class="contact-info-card">
+            <div class="contact-info-icon">📸</div>
+            <div>
+              <div class="contact-info-label">Follow Us</div>
+              <div class="contact-info-value">
+                <a href="https://www.instagram.com/warrior_fitness.01" target="_blank" rel="noopener">@warrior_fitness.01</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.0!2d77.47!3d28.67!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDQwJzEyLjAiTiA3N8KwMjgnMTIuMCJF!5e0!3m2!1sen!2sin!4v1600000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Warrior Fitness Location"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#" class="nav-logo" style="margin-bottom: 4px; display: inline-flex;">
+            <img src="images/logo.png" alt="Warrior Fitness Logo">
+            <span>WARRIOR<span class="logo-accent">FIT</span></span>
+          </a>
+          <p class="footer-brand-desc">Ghaziabad's premier fitness destination. Building warriors since 2020. Premium equipment, expert guidance, unstoppable results.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/warrior_fitness.01" target="_blank" rel="noopener" aria-label="Instagram">📸</a>
+            <a href="tel:+919310858642" aria-label="Phone">📞</a>
+            <a href="https://maps.google.com/?q=Warrior+Fitness+Ghaziabad" target="_blank" rel="noopener" aria-label="Google Maps">📍</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-col-title">Quick Links</div>
+          <ul class="footer-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#programs">Programs</a></li>
+            <li><a href="#trainers">Trainers</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Programs</div>
+          <ul class="footer-links">
+            <li><a href="#programs">Strength Training</a></li>
+            <li><a href="#programs">Cardio & HIIT</a></li>
+            <li><a href="#programs">Group Classes</a></li>
+            <li><a href="#programs">Personal Training</a></li>
+            <li><a href="#programs">CrossFit</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Contact</div>
+          <ul class="footer-links">
+            <li><a href="tel:+919310858642">+91 93108 58642</a></li>
+            <li><a href="https://www.instagram.com/warrior_fitness.01" target="_blank">@warrior_fitness.01</a></li>
+            <li><a href="#">Nandgram, Ghaziabad</a></li>
+            <li><a href="#">UP 201003, India</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-text">© 2024 Warrior Fitness. All rights reserved. Forged with 🔥</div>
+        <div class="footer-bottom-text">Designed for Warriors, by Warriors</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jingle Lead Extractor</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="app-header">
+        <div class="brand-mark" aria-hidden="true">JL</div>
+        <div class="brand-copy">
+          <div class="header-row">
+            <h1>Jingle Lead Extractor</h1>
+            <span id="readyBadge" class="status-pill status-ready">Ready</span>
+          </div>
+          <p>Find local businesses and emails for custom jingle outreach.</p>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Lead Setup</h2>
+          <span class="mini-label">TXT/CSV</span>
+        </div>
+
+        <div class="upload-grid">
+          <label class="upload-button" for="nicheFileInput">
+            <span>Upload Niches TXT/CSV</span>
+            <small id="nicheCount">Niches loaded: 0</small>
+          </label>
+          <input id="nicheFileInput" class="sr-only" type="file" accept=".txt,.csv,text/plain,text/csv">
+
+          <label class="upload-button" for="marketFileInput">
+            <span>Upload Markets TXT/CSV</span>
+            <small id="marketCount">Markets loaded: 0</small>
+          </label>
+          <input id="marketFileInput" class="sr-only" type="file" accept=".txt,.csv,text/plain,text/csv">
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Today's Target</h2>
+          <button id="autoSelectBtn" class="text-button" type="button">Auto Select Today</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field" for="nicheSelect">
+            <span>Niche</span>
+            <select id="nicheSelect">
+              <option value="">Upload niches first</option>
+            </select>
+          </label>
+
+          <label class="field" for="marketSelect">
+            <span>Market</span>
+            <select id="marketSelect">
+              <option value="">Upload markets first</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="query-preview">
+          <span>Search Query</span>
+          <strong id="selectedQueryPreview">Select a niche and market to preview the query.</strong>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Lead Source</h2>
+        </div>
+
+        <label class="field" for="leadSourceSelect">
+          <span>Source</span>
+          <select id="leadSourceSelect">
+            <option value="overpass">Overpass API Free</option>
+            <option value="geoapify">Geoapify API</option>
+            <option value="yelp">Yelp API</option>
+            <option value="foursquare">Foursquare API</option>
+            <option value="googleMapsManual">Manual Google Maps Capture</option>
+          </select>
+        </label>
+
+        <label class="field compact-field" for="dailyLeadLimitInput">
+          <span>Daily lead limit</span>
+          <input id="dailyLeadLimitInput" type="number" min="1" max="250" step="1">
+        </label>
+
+        <p class="helper-text">Use API sources for stable automation. Manual Google Maps mode only captures visible results.</p>
+        <p class="maps-safety-note">Manual mode only captures visible results. It does not bypass captcha, auto-scroll, or scrape hidden data. For stable automation, use API sources.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Actions</h2>
+        </div>
+
+        <div class="actions-grid">
+          <button id="startSearchBtn" class="btn btn-primary span-full" type="button">Start Search</button>
+          <button id="extractCurrentWebsiteBtn" class="btn btn-secondary" type="button">Extract Emails From Current Website</button>
+          <button id="extractAllEmailsBtn" class="btn btn-secondary" type="button">Extract Emails For Saved Leads</button>
+          <button id="captureMapsBtn" class="btn btn-secondary" type="button">Capture Visible Google Maps Results</button>
+          <button id="validateGeminiBtn" class="btn btn-secondary" type="button">Validate With Gemini</button>
+          <button id="exportCsvBtn" class="btn btn-secondary" type="button">Export CSV</button>
+          <button id="clearDataBtn" class="btn btn-danger-outline" type="button">Clear Data</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Stats</h2>
+        </div>
+
+        <div class="stats-grid" aria-label="Lead counters">
+          <div class="stat-box">
+            <strong id="totalLeadsCount">0</strong>
+            <span>Total Leads</span>
+          </div>
+          <div class="stat-box">
+            <strong id="websitesFoundCount">0</strong>
+            <span>Websites Found</span>
+          </div>
+          <div class="stat-box">
+            <strong id="emailsFoundCount">0</strong>
+            <span>Emails Found</span>
+          </div>
+          <div class="stat-box">
+            <strong id="duplicatesRemovedCount">0</strong>
+            <span>Duplicates Removed</span>
+          </div>
+        </div>
+      </section>
+
+      <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+
+      <section class="card workflow-card">
+        <div class="card-header">
+          <h2>Jingle Workflow</h2>
+          <span id="jingleWorkflowStatus" class="status-pill badge-new">Not Started</span>
+        </div>
+
+        <label class="field" for="leadWorkflowSelect">
+          <span>Lead</span>
+          <select id="leadWorkflowSelect">
+            <option value="">No leads yet</option>
+          </select>
+        </label>
+
+        <div class="workflow-actions">
+          <button id="generateDescriptionBtn" class="btn btn-primary" type="button">Generate Business Description</button>
+          <button id="copyDescriptionBtn" class="btn btn-secondary" type="button">Copy Description</button>
+          <button id="generateDescriptionsBtn" class="btn btn-secondary" type="button">Generate Descriptions</button>
+        </div>
+
+        <label class="field" for="manualWebsiteNotes">
+          <span>Manual Website Notes</span>
+          <textarea id="manualWebsiteNotes" rows="3" placeholder="Optional: paste website text here if browser fetch is blocked."></textarea>
+        </label>
+
+        <label class="field output-field" for="businessDescriptionOutput">
+          <span>Business Description Output</span>
+          <textarea id="businessDescriptionOutput" rows="7" readonly placeholder="Select a lead and generate a business description."></textarea>
+        </label>
+
+        <div class="workflow-actions jingle-actions">
+          <button id="generateJingleLyricsBtn" class="btn btn-primary" type="button">Generate Jingle Lyrics</button>
+          <button id="copyJingleLyricsBtn" class="btn btn-secondary" type="button">Copy Jingle Lyrics</button>
+          <button id="generateAllJingleLyricsBtn" class="btn btn-secondary" type="button">Generate Jingles For All Ready Leads</button>
+        </div>
+
+        <label class="field" for="jingleLyricsOutput">
+          <span>Jingle Lyrics Output</span>
+          <textarea id="jingleLyricsOutput" rows="6" readonly placeholder="Generate business description first, then create jingle lyrics."></textarea>
+        </label>
+
+        <div class="jingle-meta-grid" aria-label="Jingle music direction">
+          <div class="meta-box">
+            <span>Voice Type</span>
+            <strong id="jingleVoiceType">-</strong>
+          </div>
+          <div class="meta-box">
+            <span>Vocal Style</span>
+            <strong id="jingleVocalStyle">-</strong>
+          </div>
+          <div class="meta-box span-full">
+            <span>Instrumental Cues</span>
+            <strong id="jingleInstrumentalCues">-</strong>
+          </div>
+          <div class="meta-box">
+            <span>Outro</span>
+            <strong id="jingleOutro">-</strong>
+          </div>
+          <div class="meta-box">
+            <span>Best 10-15s Trim</span>
+            <strong id="jingleTrimSection">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card audio-workflow-card">
+        <div class="card-header">
+          <h2>Audio Workflow</h2>
+          <span id="audioWorkflowStatus" class="status-pill badge-new">Not Started</span>
+        </div>
+
+        <p class="workflow-note">Audio generation, MP3/WAV conversion, and watermarking are manual or semi-manual steps unless official APIs are connected. This tool tracks the workflow and stores file links/notes.</p>
+
+        <label class="field" for="audioJingleLyricsPreview">
+          <span>Jingle Lyrics Preview</span>
+          <textarea id="audioJingleLyricsPreview" rows="5" readonly placeholder="Generate jingle lyrics first."></textarea>
+        </label>
+
+        <div class="workflow-actions audio-tool-actions">
+          <button id="audioCopyLyricsBtn" class="btn btn-secondary" type="button">Copy Lyrics</button>
+          <button id="openAiStudioBtn" class="btn btn-secondary" type="button">Open AI Studio Prompts</button>
+          <button id="openMp3ToWavBtn" class="btn btn-secondary" type="button">Open MP3 to WAV Converter</button>
+          <button id="openWatermarkToolBtn" class="btn btn-secondary" type="button">Open Audio Watermark Tool</button>
+        </div>
+
+        <label class="field" for="audioStatusSelect">
+          <span>Audio Status</span>
+          <select id="audioStatusSelect">
+            <option>Not Started</option>
+            <option>Lyrics Ready</option>
+            <option>MP3 Created</option>
+            <option>WAV Converted</option>
+            <option>Watermark Added</option>
+            <option>Final Audio Ready</option>
+            <option>Audio Workflow Failed</option>
+          </select>
+        </label>
+
+        <div class="form-grid">
+          <label class="field" for="mp3FileNote">
+            <span>MP3 file/link/note</span>
+            <input id="mp3FileNote" type="text" placeholder="Paste MP3 link or local note">
+          </label>
+
+          <label class="field" for="wavFileNote">
+            <span>WAV file/link/note</span>
+            <input id="wavFileNote" type="text" placeholder="Paste WAV link or local note">
+          </label>
+        </div>
+
+        <label class="field" for="watermarkedPreviewNote">
+          <span>Watermarked preview file/link/note</span>
+          <input id="watermarkedPreviewNote" type="text" placeholder="Paste watermarked preview link or local note">
+        </label>
+
+        <label class="field" for="finalAudioNote">
+          <span>Final unwatermarked audio file/link/note</span>
+          <input id="finalAudioNote" type="text" placeholder="Paste final audio link or local note">
+        </label>
+
+        <div class="form-grid">
+          <label class="field" for="watermarkText">
+            <span>Watermark text</span>
+            <input id="watermarkText" type="text" value="Made by Ganesh Sharma">
+          </label>
+
+          <label class="field" for="watermarkRepeatSeconds">
+            <span>Watermark repeat seconds</span>
+            <input id="watermarkRepeatSeconds" type="number" min="1" max="60" step="1" value="5">
+          </label>
+        </div>
+
+        <label class="field" for="audioWorkflowNotes">
+          <span>Audio workflow notes</span>
+          <textarea id="audioWorkflowNotes" rows="3" placeholder="Track manual generation, conversion, watermarking, and file locations."></textarea>
+        </label>
+
+        <div class="workflow-actions audio-mark-actions">
+          <button id="saveAudioWorkflowBtn" class="btn btn-primary" type="button">Save Audio Workflow</button>
+          <button id="markMp3CreatedBtn" class="btn btn-secondary" type="button">Mark MP3 Created</button>
+          <button id="markWavConvertedBtn" class="btn btn-secondary" type="button">Mark WAV Converted</button>
+          <button id="markWatermarkAddedBtn" class="btn btn-secondary" type="button">Mark Watermark Added</button>
+          <button id="markFinalAudioReadyBtn" class="btn btn-secondary span-full" type="button">Mark Final Audio Ready</button>
+        </div>
+      </section>
+
+      <section class="card payment-workflow-card">
+        <div class="card-header">
+          <h2>Payment Workflow</h2>
+          <span id="paymentWorkflowStatus" class="status-pill badge-new">Not Started</span>
+        </div>
+
+        <p class="workflow-note">Gumroad/payment page creation is manual unless an official API is connected. This tool prepares and tracks the product title, description, price, and payment link.</p>
+
+        <div class="workflow-actions">
+          <button id="generatePaymentDraftBtn" class="btn btn-primary" type="button">Generate Payment Draft</button>
+          <button id="copyPaymentTitleBtn" class="btn btn-secondary" type="button">Copy Product Title</button>
+          <button id="copyPaymentDescriptionBtn" class="btn btn-secondary" type="button">Copy Payment Description</button>
+          <button id="openGumroadBtn" class="btn btn-secondary" type="button">Open Gumroad</button>
+        </div>
+
+        <label class="field" for="paymentProductTitle">
+          <span>Product title</span>
+          <input id="paymentProductTitle" type="text" placeholder="Custom Jingle for Business Name">
+        </label>
+
+        <label class="field" for="paymentPageDescription">
+          <span>Payment page description</span>
+          <textarea id="paymentPageDescription" rows="5" placeholder="Generate or write the Gumroad/payment page description."></textarea>
+        </label>
+
+        <div class="form-grid">
+          <label class="field" for="paymentPrice">
+            <span>Product price</span>
+            <input id="paymentPrice" type="number" min="1" step="1" value="49">
+          </label>
+
+          <label class="field" for="paymentCurrency">
+            <span>Currency</span>
+            <select id="paymentCurrency">
+              <option>USD</option>
+              <option>INR</option>
+              <option>GBP</option>
+              <option>CAD</option>
+              <option>AUD</option>
+              <option>NZD</option>
+              <option>EUR</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field" for="gumroadUrl">
+          <span>Gumroad URL</span>
+          <input id="gumroadUrl" type="url" value="https://gumroad.com/">
+        </label>
+
+        <label class="field" for="paymentLink">
+          <span>Payment link</span>
+          <input id="paymentLink" type="url" placeholder="Paste Gumroad/payment link after creating product">
+        </label>
+
+        <label class="field" for="paymentNotes">
+          <span>Payment notes</span>
+          <textarea id="paymentNotes" rows="3" placeholder="Track product setup, upload notes, price changes, or platform notes."></textarea>
+        </label>
+
+        <label class="field" for="paymentStatusSelect">
+          <span>Payment status</span>
+          <select id="paymentStatusSelect">
+            <option>Not Started</option>
+            <option>Payment Draft Ready</option>
+            <option>Gumroad Product Created</option>
+            <option>Payment Link Ready</option>
+            <option>Payment Failed</option>
+          </select>
+        </label>
+
+        <div class="workflow-actions payment-actions">
+          <button id="savePaymentWorkflowBtn" class="btn btn-primary" type="button">Save Payment Workflow</button>
+          <button id="markGumroadCreatedBtn" class="btn btn-secondary" type="button">Mark Gumroad Product Created</button>
+          <button id="markPaymentLinkReadyBtn" class="btn btn-secondary span-full" type="button">Mark Payment Link Ready</button>
+        </div>
+      </section>
+
+      <section class="card results-card">
+        <div class="card-header">
+          <h2>Results</h2>
+          <span id="resultCountLabel" class="mini-label">0 leads</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Business Name</th>
+                <th>Website</th>
+                <th>Emails</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTableBody">
+              <tr>
+                <td id="emptyState" colspan="4" class="empty-state">No leads yet. Upload files and start your first search.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="popup-footer">
+        <button id="openSettingsBtn" class="footer-link" type="button">Open Settings</button>
+        <button id="footerClearBtn" class="footer-link danger-link" type="button">Clear Data</button>
+        <span>Version: v1.0.0</span>
+      </footer>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

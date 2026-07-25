@@ -1,0 +1,134 @@
+table,
+tr,
+th,
+td {
+    border: 2px solid black;
+    padding: 5px 5px 5px 5px;
+}
+
+.icon{
+    max-width: 10em;
+}
+
+.name {
+    text-align: center;
+    font-size: 30px;
+    font-style: italic;
+    text-decoration: underline;
+
+}
+
+.r0 {
+    background-color: rgb(240, 81, 70);
+}
+
+.r1 {
+    text-align: center;
+    background-color: #e16d6d;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+a:hover {
+    color: rgb(255, 247, 0);
+    background-color: #ee9595;
+   
+}
+
+h1 {
+    text-decoration: underline;
+    margin-left: 20px;
+}
+
+h3 {
+    margin-left: 150px;
+}
+
+.user {
+    margin-left: 130px;
+    
+}
+.user input{
+    border: 2px solid black;
+    margin: 10px;
+    padding: 2px 3px;
+}
+.error{
+    color: red;
+}
+
+.center_button:hover {
+    color: red;
+}
+
+.center_button {
+    margin-left: 17rem;
+    background-color: rgb(242, 188, 188);
+}
+
+.branch {
+  
+    padding: 83px 0px 83px 50px;
+    margin: 0;
+}
+
+.book_pic{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    height: 175px;
+   
+}
+
+.book_details {
+    font-size: 16px;
+    white-space: pre-line;
+    padding: 45px 0px 68px 20px;
+    margin: 0;
+
+}
+
+.price {
+    text-align: center;
+    line-height: 1100%;
+
+}
+
+legend {
+    text-align: center;
+    font-weight: bold;
+}
+.space{
+    padding-left: 20px;
+}
+li{
+    list-style: none;
+    text-align: center;
+   margin-left: -30px;
+}
+.noline{
+    border-right: none;
+    border-left: none;
+    
+
+}
+h4{
+    text-align: center;
+}
+.Atc{
+    display: block;
+    width: 150px;
+    cursor: pointer;
+   padding: 60px 0px 60px 0px;
+   margin-left: auto;
+   margin-right: auto;
+    
+    
+    
+}
+.formerror{
+    color: red;
+}

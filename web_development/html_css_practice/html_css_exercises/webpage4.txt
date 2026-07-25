@@ -1,0 +1,12 @@
+<!doctype html>
+<html>
+<head>
+<title>Chemical formula</title></head>
+<body background="1.jpg"><font color="green" size="7px">
+<h1><u><i><b>Formula name</b></i></u></h1>
+H + O<SUB>2</SUB> → H<SUB>2</SUB>O <br>
+Na<SUB>2</SUB>+ HCl = NaCl + H<SUB>2</SUB><br>
+2  H<SUB>2</SUB>O → 2 H<sub>2</sub> + O<sub>2</sub> <br>
+HBr + NaOH → NaBr +  H<SUB>2</SUB>O
+</font>
+</body></html>

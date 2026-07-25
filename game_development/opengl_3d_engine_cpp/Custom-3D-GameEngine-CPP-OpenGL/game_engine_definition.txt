@@ -1,0 +1,200 @@
+Contents
+
+7.3
+7.4
+7.5
+7.6
+7.7
+
+8
+
+9
+
+ix
+
+Game Loop Architectural Styles
+Abstract Timelines
+Measuring and Dealing with Time
+Multiprocessor Game Loops
+Networked Multiplayer Game Loops
+
+307
+310
+312
+324
+333
+
+Human Interface Devices (HID)
+
+339
+
+8.1
+8.2
+8.3
+8.4
+8.5
+8.6
+
+Types of Human Interface Devices
+Interfacing with a HID
+Types of Inputs
+Types of Outputs
+Game Engine HID Systems
+Human Interface Devices in Practice
+
+339
+341
+343
+348
+349
+366
+
+Tools for Debugging and Development
+
+367
+
+9.1
+9.2
+9.3
+9.4
+9.5
+9.6
+9.7
+9.8
+
+367
+372
+379
+382
+383
+384
+384
+385
+
+Logging and Tracing
+Debug Drawing Facilities
+In-Game Menus
+In-Game Console
+Debug Cameras and Pausing the Game
+Cheats
+Screen Shots and Movie Capture
+In-Game Proﬁling
+
+III Graphics and Motion
+
+397
+
+10
+
+399
+
+The Rendering Engine
+10.1
+10.2
+10.3
+10.4
+
+11
+
+Foundations of Depth-Buffered
+Triangle Rasterization
+The Rendering Pipeline
+Advanced Lighting and Global Illumination
+Visual Effects and Overlays
+
+400
+444
+469
+481
+
+Animation Systems
+
+491
+
+11.1
+11.2
+
+491
+496
+
+Types of Character Animation
+Skeletons
+
+x
+
+Contents
+
+11.3
+11.4
+11.5
+11.6
+11.7
+11.8
+11.9
+11.10
+11.11
+11.12
+
+12
+
+Poses
+Clips
+Skinning and Matrix Palette Generation
+Animation Blending
+Post-Processing
+Compression Techniques
+Animation System Architecture
+The Animation Pipeline
+Action State Machines
+Animation Controllers
+
+499
+504
+518
+523
+542
+545
+552
+553
+568
+593
+
+Collision and Rigid Body Dynamics
+
+595
+
+12.1
+12.2
+12.3
+12.4
+12.5
+12.6
+
+596
+601
+603
+630
+666
+684
+
+Do You Want Physics in Your Game?
+Collision/Physics Middleware
+The Collision Detection System
+Rigid Body Dynamics
+Integrating a Physics Engine into Your Game
+A Look Ahead: Advanced Physics Features
+
+IV Gameplay
+
+687
+
+13
+
+Introduction to Gameplay Systems
+
+689
+
+13.1
+13.2
+13.3
+13.4

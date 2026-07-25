@@ -1,0 +1,291 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f8fb;
+  --panel: #ffffff;
+  --text: #18202f;
+  --muted: #667085;
+  --line: #d9e0ea;
+  --focus: #2563eb;
+  --primary: #2563eb;
+  --success: #0f9f6e;
+  --warning: #e86427;
+  --purple: #7c3aed;
+  --teal: #0f766e;
+  --neutral: #4b5563;
+  --danger: #b42318;
+  --soft-blue: #e8f0ff;
+  --soft-orange: #fff2e8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 390px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+
+.popup-shell {
+  padding: 14px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.topbar p {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.model-pill {
+  flex: 0 0 auto;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: var(--soft-blue);
+  color: #174ea6;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.section {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  margin-bottom: 8px;
+  color: #344054;
+  font-size: 13px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 9px 10px;
+  background: #ffffff;
+  color: var(--text);
+  font: inherit;
+  outline: none;
+}
+
+textarea {
+  grid-column: 1 / -1;
+  min-height: 68px;
+  resize: vertical;
+  line-height: 1.35;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+::placeholder {
+  color: #8a95a6;
+}
+
+.file-input {
+  margin-bottom: 8px;
+  background: #f9fafb;
+}
+
+.file-status {
+  min-height: 18px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+  margin: -2px 0 8px;
+}
+
+.inline-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.mini-button {
+  min-height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #ffffff;
+  color: #344054;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.mini-button.confirm {
+  border-color: #b7e4cf;
+  background: #ecfdf3;
+  color: #067647;
+}
+
+#resumeText {
+  min-height: 116px;
+}
+
+#customAnswers,
+#jobPreferences {
+  min-height: 84px;
+  margin-top: 8px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.button {
+  width: 100%;
+  min-height: 38px;
+  border: 0;
+  border-radius: 7px;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.68;
+}
+
+.primary {
+  background: var(--primary);
+}
+
+.success {
+  background: var(--success);
+}
+
+.warning {
+  background: var(--warning);
+}
+
+.purple {
+  background: var(--purple);
+}
+
+.teal {
+  background: var(--teal);
+}
+
+.neutral {
+  background: var(--neutral);
+}
+
+.danger {
+  background: var(--danger);
+}
+
+.preview-panel {
+  display: none;
+}
+
+.preview-list {
+  display: grid;
+  gap: 8px;
+  max-height: 180px;
+  overflow: auto;
+  margin-bottom: 8px;
+}
+
+.preview-item {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: #f9fafb;
+}
+
+.preview-item input {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  padding: 0;
+}
+
+.preview-label {
+  color: #344054;
+  font-weight: 700;
+}
+
+.preview-value {
+  margin-top: 3px;
+  color: var(--muted);
+  word-break: break-word;
+}
+
+.status,
+.report,
+.note {
+  margin-top: 9px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.status {
+  min-height: 18px;
+  color: #243b5a;
+  font-weight: 700;
+}
+
+.report {
+  display: none;
+  max-height: 120px;
+  overflow: auto;
+  border: 1px solid #f3d4bf;
+  border-radius: 7px;
+  padding: 8px;
+  background: var(--soft-orange);
+  color: #61402c;
+}
+
+.report div + div {
+  margin-top: 6px;
+}
+
+.note {
+  color: var(--muted);
+}

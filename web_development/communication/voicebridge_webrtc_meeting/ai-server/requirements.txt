@@ -1,0 +1,10 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.8.0
+requests>=2.32.0
+python-multipart>=0.0.9
+coqui-tts>=0.26.0
+torchcodec>=0.11.0
+# Coqui TTS 0.27.x imports transformers.pytorch_utils.isin_mps_friendly,
+# which was removed in transformers 5.x.
+transformers>=4.57,<5.0

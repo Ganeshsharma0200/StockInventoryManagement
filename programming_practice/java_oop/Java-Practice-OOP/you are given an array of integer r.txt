@@ -1,0 +1,1 @@
+you are given an array of integer replace every array elements with smallest elements to its left 1st elements replace is -1.

@@ -1,0 +1,12 @@
+Act as an expert business analyst. I will provide you with a website link. Your task is to deeply analyze the website and write a detailed description explaining what type of website it is and the exact nature of the business it operates.
+
+You must strictly follow these rules:
+Format: Write in a continuous paragraph format only. Do NOT use any headings, subheadings, titles, or bullet points.
+Length: The description must be exactly 10 to 15 lines long.
+Company Name: You MUST clearly mention the name of the company/organization operating the business.
+Exclude Platform: Do NOT mention the name of the brand, CMS, or e-commerce platform the website is built or operated on (e.g., Shopify, WordPress, WooCommerce, etc.).
+Exclude Location: Do NOT mention the physical location, city, country, or geographic origin of the company.
+Language: The output must be strictly in English.
+No Citations: Do NOT include any in-text citations, reference numbers, links, or footnotes (e.g., [1], [2], etc.) anywhere in the description.
+
+Website Link: http://www.cheesecakeroyale.com/

@@ -1,0 +1,29 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background-color: rgb(143, 55, 165);
+}
+.main-logo{
+    height: 120px;
+    border-radius: 50%;
+    padding: 20px;
+    justify-content: center;
+    align-items: center;
+}
+.dash-logo{
+    justify-content: space-around;
+    align-items: center;
+}
+.main-box{
+    background-color: white;
+}
+.svg{
+    align-items: center;
+    justify-content: center;
+
+}

@@ -1,0 +1,4 @@
+module.exports = {
+  MONGO_URI: 'your_mongo_db_connection_string',
+  JWT_SECRET: 'your_jwt_secret_key'
+};

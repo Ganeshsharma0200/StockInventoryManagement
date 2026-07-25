@@ -1,0 +1,5 @@
+{"instruction": "A dragon with red scales and blue eyes", "output": "{\"mesh_type\": \"dragon\", \"scale\": 1.0, \"color\": \"red\", \"eye_color\": \"blue\", \"pose\": \"flying\", \"score\": 0.35}"}
+{"instruction": "A small tree with green leaves", "output": "{\"mesh_type\": \"tree\", \"scale\": 0.5, \"color\": \"green\", \"eye_color\": null, \"pose\": \"standing\", \"score\": 0.13}"}
+{"instruction": "A flying robot with silver wings", "output": "{\"mesh_type\": \"robot\", \"scale\": 0.8, \"color\": \"silver\", \"eye_color\": null, \"pose\": \"flying\", \"score\": 0.4}"}
+{"instruction": "A medieval castle on a hill", "output": "{\"mesh_type\": \"castle\", \"scale\": 1.2, \"color\": \"stone\", \"eye_color\": null, \"pose\": \"standing\", \"score\": 0.17}"}
+{"instruction": "A futuristic car with neon lights", "output": "{\"mesh_type\": \"car\", \"scale\": 0.9, \"color\": \"neon\", \"eye_color\": null, \"pose\": \"parked\", \"score\": 0.92}"}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ category.name }} - Tool 1{% endblock %}
+{% block description %}{{ category.description }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}">Home</a><span>/</span><span>{{ category.name }}</span></div>
+    <span class="eyebrow">{{ category.icon }}</span>
+    <h1>{{ category.name }}</h1>
+    <p class="lead">{{ category.description }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="tool-grid">
+      {% for tool in tools %}
+        <article class="tool-card">
+          <span class="tool-icon">{{ tool.icon }}</span>
+          <h3>{{ tool.name }}</h3>
+          <p>{{ tool.description }}</p>
+          <a class="btn" href="{{ url_for('tool_page', slug=tool.slug) }}">Open Tool</a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

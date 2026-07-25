@@ -1,0 +1,9 @@
+{
+  "schema": "kilnheart.enemy.v1",
+  "id": "ashling",
+  "name": "Cinder Nib",
+  "speed": 125,
+  "health": 18,
+  "damage": 10,
+  "radius": 38
+}

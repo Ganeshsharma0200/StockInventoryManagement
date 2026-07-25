@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bills History - VoltFlow Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#191c1d",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "on-primary-fixed": "#0f0069",
+                        "on-background": "#191c1d",
+                        "on-tertiary-fixed": "#351000",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#005321",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-secondary-fixed": "#002109",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#dad7ff",
+                        "primary-fixed": "#e2dfff",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-fixed": "#6bff8f",
+                        "on-tertiary-container": "#ffd2be",
+                        "secondary-container": "#6bff8f",
+                        "primary-container": "#4f46e5",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-secondary-container": "#007432",
+                        "tertiary-container": "#a44100",
+                        "on-surface-variant": "#464555",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c7c4d8",
+                        "secondary": "#006e2f",
+                        "surface-tint": "#4d44e3",
+                        "background": "#f8f9fa",
+                        "primary": "#3525cd",
+                        "inverse-on-surface": "#f0f1f2",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-bright": "#f8f9fa",
+                        "surface-container-high": "#e7e8e9",
+                        "tertiary-fixed": "#ffdbcc",
+                        "surface": "#f8f9fa",
+                        "outline": "#777587",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary": "#7e3000",
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed-dim": "#4ae176"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .headline-font {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl">
+<div class="flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<button class="text-indigo-700 dark:text-indigo-400 hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<h1 class="font-manrope font-extrabold text-xl tracking-tighter text-indigo-700 dark:text-indigo-400">VoltFlow Pro</h1>
+</div>
+<div class="flex items-center">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container">
+<img alt="User Profile" data-alt="close-up portrait of a professional businessman with a friendly smile, clean studio background, professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNx2GRpK5G8uoF588luKq3HCH6pzFSHkn7TjpxAHpv9URmYHAerIvIHIpHsk1dJ6hZWEtz8uvQJgFGMRhfBNZorMc2zi9gvgYAAoXl5SclHJU_WlI2fnTE5ArGod12pU3N7fC-pA1dcx_lj4EPjkp0QcW-NIJUHxi9xC2cjRekXi-5WgG6Af_mRZVQfrimtBcAJuGQlifU2HBeQMNnUyiAsVcyYTd5y8dGPbrSkOZlRljJuFinjt3PvPGSgauaBp1j6Hwt8CjmJPA"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-5xl mx-auto">
+<!-- Hero Header Section -->
+<div class="mb-10">
+<h2 class="headline-font font-bold text-4xl tracking-tight text-on-surface mb-2">Reports</h2>
+<p class="text-on-surface-variant font-medium text-lg">Transaction history and billing ledger.</p>
+</div>
+<!-- Quick Summary Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-all duration-200">
+<span class="text-on-surface-variant font-label text-[11px] font-semibold tracking-wide uppercase mb-4 block">Total Consumption</span>
+<div class="flex items-baseline gap-2">
+<span class="headline-font font-extrabold text-3xl text-primary">1,248</span>
+<span class="text-on-surface-variant font-medium">kWh</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl transition-all duration-200">
+<span class="text-on-surface-variant font-label text-[11px] font-semibold tracking-wide uppercase mb-4 block">Outstanding Balance</span>
+<div class="flex items-baseline gap-2">
+<span class="headline-font font-extrabold text-3xl text-on-surface">$245.50</span>
+</div>
+</div>
+<div class="bg-primary-container p-6 rounded-xl transition-all duration-200 text-on-primary-container">
+<span class="text-primary-fixed font-label text-[11px] font-semibold tracking-wide uppercase mb-4 block">Efficiency Rating</span>
+<div class="flex items-baseline gap-2">
+<span class="headline-font font-extrabold text-3xl">Grade A+</span>
+</div>
+</div>
+</div>
+<!-- Billing Ledger -->
+<section class="bg-surface-container-low rounded-xl overflow-hidden">
+<!-- Table Header (Editorial Style) -->
+<div class="grid grid-cols-12 px-6 py-4 bg-surface-container text-on-surface-variant">
+<div class="col-span-4 md:col-span-3 text-[11px] font-bold tracking-widest uppercase">Name</div>
+<div class="col-span-2 hidden md:block text-[11px] font-bold tracking-widest uppercase">Tent No.</div>
+<div class="col-span-3 md:col-span-2 text-[11px] font-bold tracking-widest uppercase">Bill Amount</div>
+<div class="col-span-2 text-[11px] font-bold tracking-widest uppercase">Date</div>
+<div class="col-span-3 md:col-span-3 text-[11px] font-bold tracking-widest uppercase text-right">Actions</div>
+</div>
+<!-- Table Rows -->
+<div class="flex flex-col">
+<!-- Entry 1 -->
+<div class="grid grid-cols-12 px-6 py-6 items-center hover:bg-surface-container-lowest transition-colors duration-200 group">
+<div class="col-span-4 md:col-span-3">
+<span class="block font-semibold text-on-surface">Alex Rivera</span>
+<span class="md:hidden block text-xs text-on-surface-variant">T-102</span>
+</div>
+<div class="col-span-2 hidden md:block font-medium text-on-surface-variant">T-102</div>
+<div class="col-span-3 md:col-span-2">
+<span class="headline-font font-bold text-on-primary-fixed">$142.00</span>
+</div>
+<div class="col-span-2 text-sm text-on-surface-variant">Oct 12, 2023</div>
+<div class="col-span-3 md:col-span-3 flex justify-end gap-3">
+<button class="p-2 rounded-full text-primary hover:bg-primary/10 transition-colors" title="View PDF">
+<span class="material-symbols-outlined text-lg">picture_as_pdf</span>
+</button>
+<button class="p-2 rounded-full text-secondary hover:bg-secondary/10 transition-colors" title="Send WhatsApp">
+<span class="material-symbols-outlined text-lg">chat</span>
+</button>
+</div>
+</div>
+<!-- Entry 2 -->
+<div class="grid grid-cols-12 px-6 py-6 items-center bg-white/40 hover:bg-surface-container-lowest transition-colors duration-200 group">
+<div class="col-span-4 md:col-span-3">
+<span class="block font-semibold text-on-surface">Samantha Chen</span>
+<span class="md:hidden block text-xs text-on-surface-variant">T-204</span>
+</div>
+<div class="col-span-2 hidden md:block font-medium text-on-surface-variant">T-204</div>
+<div class="col-span-3 md:col-span-2">
+<span class="headline-font font-bold text-on-primary-fixed">$89.45</span>
+</div>
+<div class="col-span-2 text-sm text-on-surface-variant">Oct 10, 2023</div>
+<div class="col-span-3 md:col-span-3 flex justify-end gap-3">
+<button class="p-2 rounded-full text-primary hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-lg">picture_as_pdf</span>
+</button>
+<button class="p-2 rounded-full text-secondary hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined text-lg">chat</span>
+</button>
+</div>
+</div>
+<!-- Entry 3 -->
+<div class="grid grid-cols-12 px-6 py-6 items-center hover:bg-surface-container-lowest transition-colors duration-200 group">
+<div class="col-span-4 md:col-span-3">
+<span class="block font-semibold text-on-surface">Jordan Smyth</span>
+<span class="md:hidden block text-xs text-on-surface-variant">T-088</span>
+</div>
+<div class="col-span-2 hidden md:block font-medium text-on-surface-variant">T-088</div>
+<div class="col-span-3 md:col-span-2">
+<span class="headline-font font-bold text-on-primary-fixed">$210.12</span>
+</div>
+<div class="col-span-2 text-sm text-on-surface-variant">Oct 05, 2023</div>
+<div class="col-span-3 md:col-span-3 flex justify-end gap-3">
+<button class="p-2 rounded-full text-primary hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-lg">picture_as_pdf</span>
+</button>
+<button class="p-2 rounded-full text-secondary hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined text-lg">chat</span>
+</button>
+</div>
+</div>
+<!-- Entry 4 -->
+<div class="grid grid-cols-12 px-6 py-6 items-center bg-white/40 hover:bg-surface-container-lowest transition-colors duration-200 group">
+<div class="col-span-4 md:col-span-3">
+<span class="block font-semibold text-on-surface">Elena Rodriguez</span>
+<span class="md:hidden block text-xs text-on-surface-variant">T-115</span>
+</div>
+<div class="col-span-2 hidden md:block font-medium text-on-surface-variant">T-115</div>
+<div class="col-span-3 md:col-span-2">
+<span class="headline-font font-bold text-on-primary-fixed">$56.20</span>
+</div>
+<div class="col-span-2 text-sm text-on-surface-variant">Sep 28, 2023</div>
+<div class="col-span-3 md:col-span-3 flex justify-end gap-3">
+<button class="p-2 rounded-full text-primary hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-lg">picture_as_pdf</span>
+</button>
+<button class="p-2 rounded-full text-secondary hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined text-lg">chat</span>
+</button>
+</div>
+</div>
+<!-- Entry 5 -->
+<div class="grid grid-cols-12 px-6 py-6 items-center hover:bg-surface-container-lowest transition-colors duration-200 group">
+<div class="col-span-4 md:col-span-3">
+<span class="block font-semibold text-on-surface">Marcus Thorne</span>
+<span class="md:hidden block text-xs text-on-surface-variant">T-230</span>
+</div>
+<div class="col-span-2 hidden md:block font-medium text-on-surface-variant">T-230</div>
+<div class="col-span-3 md:col-span-2">
+<span class="headline-font font-bold text-on-primary-fixed">$324.99</span>
+</div>
+<div class="col-span-2 text-sm text-on-surface-variant">Sep 20, 2023</div>
+<div class="col-span-3 md:col-span-3 flex justify-end gap-3">
+<button class="p-2 rounded-full text-primary hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-lg">picture_as_pdf</span>
+</button>
+<button class="p-2 rounded-full text-secondary hover:bg-secondary/10 transition-colors">
+<span class="material-symbols-outlined text-lg">chat</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Load More / Pagination Simulation -->
+<div class="mt-8 flex justify-center">
+<button class="bg-surface-container-high px-8 py-3 rounded-full text-on-surface font-semibold text-sm hover:bg-surface-container-highest transition-all active:scale-95">
+                View All Transactions
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-2 pb-6 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-[0_-4px_24px_rgba(0,0,0,0.04)] z-50 rounded-t-3xl md:hidden">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 hover:text-indigo-500 transition-all" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-inter text-[11px] font-semibold tracking-wide uppercase">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 hover:text-indigo-500 transition-all" href="#">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-inter text-[11px] font-semibold tracking-wide uppercase">Usage</span>
+</a>
+<a class="flex flex-col items-center justify-center text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl px-3 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-inter text-[11px] font-semibold tracking-wide uppercase">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 hover:text-indigo-500 transition-all" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-inter text-[11px] font-semibold tracking-wide uppercase">Messages</span>
+</a>
+</nav>
+<!-- Web Navigation Pivot (Hidden on mobile) -->
+<div class="hidden md:flex fixed left-0 top-16 h-full w-20 flex-col items-center py-10 bg-surface border-r-0 z-40 bg-white/80 backdrop-blur-xl">
+<div class="flex flex-col gap-10">
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">dashboard</span>
+</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">bolt</span>
+</a>
+<a class="text-primary bg-indigo-50 p-3 rounded-2xl transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</a>
+<a class="text-slate-400 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl">chat_bubble</span>
+</a>
+</div>
+</div>
+</body></html>

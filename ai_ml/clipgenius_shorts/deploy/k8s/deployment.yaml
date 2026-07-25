@@ -1,0 +1,326 @@
+# ============================================
+# Kubernetes Deployment — ClipGenius
+# ============================================
+# Apply: kubectl apply -f deploy/k8s/
+# ============================================
+
+# ── Namespace ────────────────────────────────
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: clipgenius
+
+---
+
+# ── Backend Deployment ───────────────────────
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-api
+  namespace: clipgenius
+  labels:
+    app: backend-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend-api
+  template:
+    metadata:
+      labels:
+        app: backend-api
+    spec:
+      containers:
+        - name: backend-api
+          image: clipgenius/backend:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: clipgenius-secrets
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "1000m"
+              memory: "512Mi"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 5
+
+---
+
+# ── Backend Service ──────────────────────────
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-api
+  namespace: clipgenius
+spec:
+  selector:
+    app: backend-api
+  ports:
+    - port: 8000
+      targetPort: 8000
+  type: ClusterIP
+
+---
+
+# ── Celery Worker Deployment ─────────────────
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: celery-worker
+  namespace: clipgenius
+  labels:
+    app: celery-worker
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: celery-worker
+  template:
+    metadata:
+      labels:
+        app: celery-worker
+    spec:
+      containers:
+        - name: celery-worker
+          image: clipgenius/backend:latest
+          command:
+            - celery
+            - -A
+            - app.infrastructure.worker.celery_app
+            - worker
+            - --loglevel=info
+            - --concurrency=2
+            - --max-tasks-per-child=50
+          envFrom:
+            - secretRef:
+                name: clipgenius-secrets
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "2000m"
+              memory: "4Gi"
+
+---
+
+# ── Celery Beat (Scheduler) ──────────────────
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: celery-beat
+  namespace: clipgenius
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: celery-beat
+  template:
+    metadata:
+      labels:
+        app: celery-beat
+    spec:
+      containers:
+        - name: celery-beat
+          image: clipgenius/backend:latest
+          command:
+            - celery
+            - -A
+            - app.infrastructure.worker.celery_app
+            - beat
+            - --loglevel=info
+          envFrom:
+            - secretRef:
+                name: clipgenius-secrets
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+
+---
+
+# ── Redis Deployment ─────────────────────────
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+  namespace: clipgenius
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: redis
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+        - name: redis
+          image: redis:7-alpine
+          ports:
+            - containerPort: 6379
+          command: ["redis-server", "--appendonly", "yes", "--maxmemory", "512mb"]
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          volumeMounts:
+            - name: redis-data
+              mountPath: /data
+      volumes:
+        - name: redis-data
+          persistentVolumeClaim:
+            claimName: redis-pvc
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis
+  namespace: clipgenius
+spec:
+  selector:
+    app: redis
+  ports:
+    - port: 6379
+      targetPort: 6379
+  type: ClusterIP
+
+---
+
+# ── Redis PVC ────────────────────────────────
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: redis-pvc
+  namespace: clipgenius
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+
+---
+
+# ── Ingress (HTTPS) ──────────────────────────
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: backend-ingress
+  namespace: clipgenius
+  annotations:
+    kubernetes.io/ingress.class: nginx
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/proxy-body-size: "2g"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
+spec:
+  tls:
+    - hosts:
+        - api.clipgenius.com
+      secretName: clipgenius-tls
+  rules:
+    - host: api.clipgenius.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: backend-api
+                port:
+                  number: 8000
+
+---
+
+# ── HPA — Auto Scaling ──────────────────────
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: backend-api-hpa
+  namespace: clipgenius
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: backend-api
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
+
+---
+
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: celery-worker-hpa
+  namespace: clipgenius
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: celery-worker
+  minReplicas: 2
+  maxReplicas: 20
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 60
+
+---
+
+# ── Secrets Template ─────────────────────────
+# Create with: kubectl create secret generic clipgenius-secrets --from-env-file=backend/.env -n clipgenius
+apiVersion: v1
+kind: Secret
+metadata:
+  name: clipgenius-secrets
+  namespace: clipgenius
+type: Opaque
+stringData:
+  SECRET_KEY: "change-me"
+  DB_HOST: "your-rds-endpoint.amazonaws.com"
+  DB_USER: "postgres"
+  DB_PASSWORD: "change-me"
+  DB_NAME: "ai_shorts"
+  REDIS_URL: "redis://redis:6379/0"
+  AWS_ACCESS_KEY_ID: ""
+  AWS_SECRET_ACCESS_KEY: ""
+  S3_BUCKET_NAME: "clipgenius-uploads"
+  GOOGLE_CLIENT_ID: ""
+  GOOGLE_CLIENT_SECRET: ""
+  OPENAI_API_KEY: ""
+  STRIPE_SECRET_KEY: ""
+  STRIPE_WEBHOOK_SECRET: ""
+  FRONTEND_URL: "https://clipgenius.com"

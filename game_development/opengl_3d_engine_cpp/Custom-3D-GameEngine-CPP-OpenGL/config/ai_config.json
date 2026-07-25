@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "models": {
+    "starcoder-2": {
+      "path": "models/starcoder-2",
+      "type": "code",
+      "parameters": {
+        "temperature": 0.7,
+        "max_tokens": 2048,
+        "top_p": 0.95,
+        "frequency_penalty": 0.0,
+        "presence_penalty": 0.0
+      }
+    },
+    "stable-diffusion-3": {
+      "path": "models/stable-diffusion-3",
+      "type": "image",
+      "parameters": {
+        "guidance_scale": 7.5,
+        "steps": 50,
+        "width": 1024,
+        "height": 1024,
+        "seed": -1
+      }
+    },
+    "llama-3": {
+      "path": "models/llama-3",
+      "type": "text",
+      "parameters": {
+        "temperature": 0.8,
+        "max_tokens": 1024,
+        "top_k": 40,
+        "repetition_penalty": 1.1
+      }
+    }
+  },
+  "gpu_settings": {
+    "use_gpu": true,
+    "gpu_memory_limit": 8192,
+    "precision": "float16",
+    "batch_size": 1
+  }
+}

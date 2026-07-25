@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Application Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>Placement Application Tracker</h1>
+        <p>Manage your job applications and interview progress</p>
+    </header>
+
+    <main>
+        <section class="dashboard">
+            <div class="stat-card">
+                <h2>Total Applications</h2>
+                <p id="total-applications">0</p>
+            </div>
+            <div class="stat-card">
+                <h2>Total Interview</h2>
+                <p id="total-interviews">0</p>
+            </div>
+            <div class="stat-card">
+                <h2>Selected</h2>
+                <p id="total-selected">0</p>
+            </div>
+            <div class="stat-card">
+                <h2>Rejected</h2>
+                <p id="total-rejected">0</p>
+            </div>
+        </section>
+        <section class="form-section">
+            <h2>Add New Application</h2>
+            <form id="applicationForm">
+                <div class="form-group">
+                    <label for="companyName">Company Name:</label>
+                    <input type="text" id="companyName" name="companyName" required>
+
+                    <button type="submit">Add Application</button>
+
+        </section>
+
+    </main>
+
+    <script src="scripts.js"></script>
+</body>
+
+</html>

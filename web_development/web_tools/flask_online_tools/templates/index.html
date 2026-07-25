@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% block title %}Tool 1 - Free Online Web Tools for Students and Daily Work{% endblock %}
+{% block description %}Use free online tools for final year reports, writing, SEO, coding, calculations, resumes and daily productivity.{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-panel">
+    <div>
+      <span class="eyebrow">Free tools for daily use</span>
+      <h1>Free Online Web Tools for Students, Reports and Daily Work</h1>
+      <p class="lead">Use fast browser tools for final year project reports, abstracts, synopsis, viva questions, citations, writing, SEO, coding and calculations.</p>
+      <div class="search-panel">
+        <input class="field" id="homeSearch" type="search" placeholder="Search abstract, viva, word counter, JSON, EMI...">
+        <a class="btn primary" href="#tools">Browse Tools</a>
+      </div>
+    </div>
+    <div class="metric-grid">
+      <div class="metric"><strong>{{ tools|length }}</strong><span>Total tools</span></div>
+      <div class="metric"><strong>{{ categories|length }}</strong><span>Categories</span></div>
+      <div class="metric"><strong>{{ live_count }}</strong><span>Working tools</span></div>
+      <div class="metric"><strong>0</strong><span>Login required</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="ad-box">Advertisement placeholder - homepage after hero</div>
+  </div>
+</section>
+
+<section class="section" id="tools">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>All Tools</h2>
+        <p>Search or filter by category. New tools can be added from the Flask admin panel.</p>
+      </div>
+    </div>
+    <div class="chip-row" id="categoryFilters">
+      <button class="chip active" type="button" data-category="all">All Tools</button>
+      {% for category in categories %}
+        <button class="chip" type="button" data-category="{{ category.slug }}">{{ category.name }}</button>
+      {% endfor %}
+    </div>
+    <div class="tool-grid" id="toolGrid">
+      {% for tool in tools %}
+        <article class="tool-card" data-tool-card data-tool-slug="{{ tool.slug }}" data-tool-name="{{ tool.name }}" data-tool-icon="{{ tool.icon }}" data-tool-url="{{ url_for('tool_page', slug=tool.slug) }}" data-category="{{ tool.category }}" data-search="{{ tool.name }} {{ tool.description }} {{ tool.keywords }}">
+          <span class="tool-icon">{{ tool.icon }}</span>
+          <h3>{{ tool.name }}</h3>
+          <p>{{ tool.description }}</p>
+          <a class="btn" href="{{ url_for('tool_page', slug=tool.slug) }}">Open Tool</a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="saved-tools">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Your Tools</h2>
+        <p>Favorites and recently used tools are saved in your browser.</p>
+      </div>
+    </div>
+    <div class="tool-grid compact-grid" id="personalToolGrid">
+      <article class="tool-card">
+        <span class="tool-icon">HI</span>
+        <h3>No saved tools yet</h3>
+        <p>Open a tool and mark it as favorite. Recent tools will also appear here.</p>
+        <a class="btn" href="#tools">Browse Tools</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Best for Final Year Students</h2>
+        <p>Report helpers that save time while still keeping your project content original.</p>
+      </div>
+      <a class="btn" href="{{ url_for('category_page', slug='report') }}">View Report Tools</a>
+    </div>
+    <div class="tool-grid">
+      {% for tool in tools if tool.category == 'report' %}
+        {% if loop.index <= 8 %}
+          <article class="tool-card">
+            <span class="tool-icon">{{ tool.icon }}</span>
+            <h3>{{ tool.name }}</h3>
+            <p>{{ tool.description }}</p>
+            <a class="btn" href="{{ url_for('tool_page', slug=tool.slug) }}">Open Tool</a>
+          </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Latest Guides</h2>
+        <p>SEO-friendly helpful articles for students, writers and developers.</p>
+      </div>
+      <a class="btn" href="{{ url_for('blog_index') }}">View Blog</a>
+    </div>
+    <div class="tool-grid compact-grid">
+      {% for post in posts %}
+        <article class="tool-card">
+          <span class="tool-icon">BG</span>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.description }}</p>
+          <a class="btn" href="{{ url_for('blog_detail', slug=post.slug) }}">Read Guide</a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="suggest-tool">
+  <div class="container">
+    <div class="panel split-panel">
+      <div>
+        <h2>Suggest a Tool</h2>
+        <p class="muted">Need a final-year report helper, image converter, PDF checker or calculator? Send it here and it will show in admin messages.</p>
+      </div>
+      <form class="suggest-form" action="{{ url_for('suggest_tool') }}" method="post">
+        <input class="field" name="name" placeholder="Your name">
+        <input class="field" name="tool" required placeholder="Tool idea">
+        <textarea class="textarea small-textarea" name="message" placeholder="Short details"></textarea>
+        <button class="btn primary" type="submit">Send Suggestion</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="signup.css">
+    <title>Quiz Application</title>
+</head>
+
+<body>
+    <div class="container main-box">
+        <nav class="navbar">
+
+            <a href="#" class="navbar-logo"><img src="img1.jpeg" class="hlogo"></a>
+            <div class="hnav-link" id="mynavbar">
+                <ul class="nav-list">
+                    <li><a href="http://localhost:3000/" class="nav-link">Quizzes</a></li>
+                    <li><a href="aboutus.html" class="nav-link">About Us</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li><a href="signup.html" class="nav-link nav-btn">Sign Up</a></li>
+                    <li><a href="login.html" class="nav-link nav-btn">Login</a></li>
+                </ul>
+            </div>
+        </nav>
+        <center>
+
+
+            <div class="login-form">
+                <div class="form-container">
+                    <form action="/submit" class="form" onsubmit="return validateForm()">
+                        <input type="text" id="Username"  class="form-input" placeholder="Username / Email-id"><br>
+                        <span id="usernameError" class="error-message"></span>
+                        <br>
+                        <input type="password" id="password" class="form-input" placeholder="Password"><br>
+                        <span id="passwordError" class="error-message"></span>
+                        <br>
+                        <input type="submit" value="Login" class="btn-submit nav-btn">
+                    </form>
+                </div>
+
+            </div>
+        </center>
+        <div class="logo">
+        </div>
+    </div>
+    <script>
+        function validateForm() {
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    // Get error elements
+    const usernameError = document.getElementById("usernameError");
+    const passwordError = document.getElementById("passwordError");
+
+    // Reset error messages
+    usernameError.textContent = "";
+    passwordError.textContent = "";
+
+    let isValid = true;
+
+    // Username validation
+    if (username === "") {
+        usernameError.textContent = "Username cannot be empty.";
+        isValid = false;
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(username)) {
+        usernameError.textContent = "Enter a valid email address.";
+        isValid = false;
+    }
+
+    // Password validation
+    if (password === "") {
+        passwordError.textContent = "Password cannot be empty.";
+        isValid = false;
+    } else if (password.length < 6) {
+        passwordError.textContent = "Password must be at least 6 characters long.";
+        isValid = false;
+    }
+
+    // Prevent form submission if validation fails
+    return isValid;
+}
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,31 @@
+J2SE -> JAVA 2 STANDARD EDITION is a core java
+J2EE -> JAVA 2 ENTERPRISE EDITION is a advance java
+J2ME -> JAVA 2 PLATFORM MICRO EDITION
+java is a plateform independ(all os system can used)
+java used interpeter for translate code into machine code
+java extenion used .java to save
+java extension used output .class
+Note:- Multithreading is used for multiple process used multiple program. like in single a used multiple work in single application.
+-> Garbage collection:- it delete reference variable which not used
+-> memory saveing
+-> secure 
+-> robust(all situation it can work)
+-> more then 10000 classes predefined.
+jvm-java virtual machine are in interpreter.
+java first letter are capital.
+ Syntax:- class (its name)
+	  {
+	  public static void main(String []args)
+	  {
+ 	  }
+	  }
+there is no garbage value it have initial zero.
+if we make static member call with objective.
+class (name.inside) to call.
+only one can do public which is in the main
+inner class can be private and protected
+java is oop almost 100%
+# wrapper class 
+wrapper class are used to make java 100% oop.
+static valueOf()
+parse(Data type)()

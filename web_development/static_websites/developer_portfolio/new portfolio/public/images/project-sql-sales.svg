@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-label="SQL sales database analysis preview">
+  <rect width="900" height="520" fill="#080a10"/>
+  <rect x="52" y="50" width="796" height="420" rx="10" fill="#ffffff" fill-opacity=".055" stroke="#ffffff" stroke-opacity=".12"/>
+  <text x="88" y="104" fill="#ffffff" font-family="Inter, Arial" font-size="30" font-weight="800">Sales Database Insights</text>
+  <rect x="88" y="140" width="330" height="274" rx="8" fill="#0e1520" stroke="#5de1ff" stroke-opacity=".36"/>
+  <text x="114" y="188" fill="#5de1ff" font-family="Consolas, monospace" font-size="22" font-weight="700">SELECT category,</text>
+  <text x="114" y="224" fill="#ffffff" fill-opacity=".82" font-family="Consolas, monospace" font-size="22">SUM(revenue)</text>
+  <text x="114" y="260" fill="#ffffff" fill-opacity=".82" font-family="Consolas, monospace" font-size="22">FROM sales</text>
+  <text x="114" y="296" fill="#f8d36b" font-family="Consolas, monospace" font-size="22">GROUP BY category</text>
+  <text x="114" y="332" fill="#ff5f8f" font-family="Consolas, monospace" font-size="22">ORDER BY revenue;</text>
+  <rect x="470" y="150" width="310" height="40" rx="6" fill="#ffffff" fill-opacity=".08"/>
+  <rect x="470" y="214" width="252" height="40" rx="6" fill="#5de1ff" fill-opacity=".7"/>
+  <rect x="470" y="278" width="218" height="40" rx="6" fill="#f8d36b" fill-opacity=".78"/>
+  <rect x="470" y="342" width="166" height="40" rx="6" fill="#ff5f8f" fill-opacity=".74"/>
+  <circle cx="790" cy="170" r="44" fill="#5de1ff" fill-opacity=".14" stroke="#5de1ff" stroke-opacity=".5"/>
+  <circle cx="790" cy="170" r="18" fill="#5de1ff"/>
+</svg>

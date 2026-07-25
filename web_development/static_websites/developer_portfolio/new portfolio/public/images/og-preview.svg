@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Goku Kumar portfolio preview">
+  <rect width="1200" height="630" fill="#08090f"/>
+  <path d="M0 120h1200M0 240h1200M0 360h1200M0 480h1200M150 0v630M300 0v630M450 0v630M600 0v630M750 0v630M900 0v630M1050 0v630" stroke="#ffffff" stroke-opacity=".05"/>
+  <circle cx="1080" cy="95" r="230" fill="#5de1ff" fill-opacity=".13"/>
+  <circle cx="180" cy="560" r="260" fill="#ff5f8f" fill-opacity=".1"/>
+  <text x="86" y="214" fill="#5de1ff" font-family="Inter, Arial" font-size="34" font-weight="800">DATA ANALYST + FULL STACK DEVELOPER</text>
+  <text x="82" y="328" fill="#ffffff" font-family="Space Grotesk, Inter, Arial" font-size="88" font-weight="800">Goku Kumar</text>
+  <text x="90" y="404" fill="#ffffff" fill-opacity=".72" font-family="Inter, Arial" font-size="30" font-weight="600">Python · SQL · Excel · Power BI · React · MERN basics</text>
+  <rect x="84" y="466" width="270" height="72" rx="8" fill="#5de1ff"/>
+  <text x="124" y="512" fill="#08090f" font-family="Inter, Arial" font-size="24" font-weight="900">View Portfolio</text>
+</svg>

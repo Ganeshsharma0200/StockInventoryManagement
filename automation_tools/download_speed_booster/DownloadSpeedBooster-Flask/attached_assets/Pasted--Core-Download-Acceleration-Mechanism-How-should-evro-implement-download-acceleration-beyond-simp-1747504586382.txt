@@ -1,0 +1,83 @@
+. Core Download Acceleration Mechanism
+How should [evro] implement download acceleration beyond simple multi-threading?
+
+Explain segmented downloading: how to split files into parts, ideal default segment counts, and whether/how users should configure it.
+
+What connection optimization strategies can balance speed with avoiding server overload or blocking?
+
+Are there protocol-specific optimizations for HTTP, HTTPS, FTP that [evro] should use?
+
+How can adaptive speed control be designed, e.g., dynamically adjusting segments or connections based on network/server conditions? Describe mechanisms for real-time tuning.
+
+2. Download Management Features
+What queue management features should [evro] offer? Describe UI elements for queuing, reordering, and prioritizing downloads.
+
+How can downloads be categorized (e.g., by file type, source)? Should [evro] auto-suggest categories? How to organize files on disk?
+
+What mechanisms enable reliable resuming of interrupted downloads (network drops, crashes)? How to handle partial files and metadata?
+
+How should error handling and retry logic be structured? Should retries be automatic with configurable limits/delays? What UI feedback to provide?
+
+Describe ideal download progress monitoring: percentage, speed, ETA, downloaded size, total size. Suggest useful visual cues and layouts.
+
+How should completion notifications work? Should users customize notification type, sounds, or actions?
+
+3. Browser Integration
+How to intercept download links automatically from browsers (Chrome, Firefox, Edge)? Should users configure intercept rules by file type/domain?
+
+What about context menu integration in browsers — an option like “Download with [evro]”?
+
+How should users manage browser integration settings inside the app?
+
+4. Video & Audio Downloading from Streaming Sites (Optional)
+How should [evro] detect downloadable media streams on webpages (YouTube, Vimeo, etc.)?
+
+How to present format and quality options (MP4, WEBM, 720p, 1080p) to users for selection?
+
+Should batch or playlist downloading be supported? How to design UI and backend support?
+
+5. Scheduling and Automation
+How should users schedule downloads for specific times or recurring patterns?
+
+What post-download actions should be available (open file, move to folder, run script, shutdown PC)?
+
+How to design scheduling UI and automation triggers?
+
+6. User Interface (UI) and User Experience (UX)
+Describe an intuitive, clean UI layout: main window showing active, paused, completed downloads with key info visible.
+
+Methods for adding downloads: pasting URLs, drag & drop, browser interception, or manual file lists.
+
+How to organize settings and keep them easily accessible?
+
+Should UI themes or visual customization be included?
+
+Consider accessibility principles (keyboard navigation, screen reader support, high contrast).
+
+7. Security and Safety Features
+Should [evro] integrate with antivirus tools to scan downloaded files automatically?
+
+Could the tool check URLs for suspicious patterns or warn users about risky downloads?
+
+8. Advanced Features (Optional)
+How to implement a site grabber or spider to download entire websites or specific file types? What configurations are important?
+
+Proxy server support: types to support (HTTP, SOCKS5), configuration UI, authentication handling.
+
+Authentication support for password-protected sites or sessions (basic, digest, cookies).
+
+Options to limit download speed globally or per-download.
+
+Ideas for other advanced or niche features that differentiate [evro].
+
+9. Technology Stack Recommendations
+Suggest programming languages, UI frameworks, and networking libraries best suited for building [evro].
+
+Discuss pros and cons (e.g., Python + PyQt, C# + WPF, Electron + Node.js, C++ + Qt).
+
+Mention cross-platform considerations.
+
+10. Unique Selling Points (USPs)
+Recommend innovative features or design elements that could make [evro] stand out from competitors like IDM.
+
+Think about integration with cloud storage, AI-assisted download management, smart scheduling, or social features.

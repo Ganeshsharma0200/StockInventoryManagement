@@ -1,0 +1,703 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum UserRole {
+  USER    @map("user")
+  ADMIN   @map("admin")
+  SUPPORT @map("support")
+
+  @@map("user_role")
+}
+
+enum AccountStatus {
+  ACTIVE    @map("active")
+  SUSPENDED @map("suspended")
+  DELETED   @map("deleted")
+
+  @@map("account_status")
+}
+
+enum ProjectStatus {
+  DRAFT    @map("draft")
+  ACTIVE   @map("active")
+  PAUSED   @map("paused")
+  ARCHIVED @map("archived")
+
+  @@map("project_status")
+}
+
+enum AutomationStatus {
+  DRAFT       @map("draft")
+  ACTIVE      @map("active")
+  PAUSED      @map("paused")
+  DISABLED    @map("disabled")
+  NEEDS_SETUP @map("needs_setup")
+  ARCHIVED    @map("archived")
+
+  @@map("automation_status")
+}
+
+enum PublishingProvider {
+  GEMINI    @map("gemini")
+  BLOGGER   @map("blogger")
+  PINTEREST @map("pinterest")
+
+  @@map("publishing_provider")
+}
+
+enum ConnectionStatus {
+  CONNECTED       @map("connected")
+  NEEDS_RECONNECT @map("needs_reconnect")
+  REVOKED         @map("revoked")
+  INVALID         @map("invalid")
+  DISABLED        @map("disabled")
+
+  @@map("connection_status")
+}
+
+enum RunFrequency {
+  DAILY @map("daily")
+
+  @@map("run_frequency")
+}
+
+enum TopicMode {
+  AI_GENERATED @map("ai_generated")
+  TOPIC_QUEUE  @map("topic_queue")
+  KEYWORD_LIST @map("keyword_list")
+  MANUAL       @map("manual")
+
+  @@map("topic_mode")
+}
+
+enum ContentLength {
+  SHORT  @map("short")
+  MEDIUM @map("medium")
+  LONG   @map("long")
+
+  @@map("content_length")
+}
+
+enum PostStatus {
+  DRAFT      @map("draft")
+  GENERATED  @map("generated")
+  SEO_FAILED @map("seo_failed")
+  READY      @map("ready")
+  PUBLISHING @map("publishing")
+  PUBLISHED  @map("published")
+  FAILED     @map("failed")
+  ARCHIVED   @map("archived")
+
+  @@map("post_status")
+}
+
+enum SeoStatus {
+  NOT_CHECKED       @map("not_checked")
+  NEEDS_IMPROVEMENT @map("needs_improvement")
+  PUBLISH_READY     @map("publish_ready")
+  FAILED            @map("failed")
+
+  @@map("seo_status")
+}
+
+enum ImageStatus {
+  PENDING      @map("pending")
+  PROMPT_READY @map("prompt_ready")
+  GENERATING   @map("generating")
+  READY        @map("ready")
+  FAILED       @map("failed")
+  SKIPPED      @map("skipped")
+
+  @@map("image_status")
+}
+
+enum PinStatus {
+  DRAFT    @map("draft")
+  READY    @map("ready")
+  CREATING @map("creating")
+  CREATED  @map("created")
+  FAILED   @map("failed")
+
+  @@map("pin_status")
+}
+
+enum JobStatus {
+  QUEUED          @map("queued")
+  RUNNING         @map("running")
+  COMPLETED       @map("completed")
+  FAILED          @map("failed")
+  RETRY_SCHEDULED @map("retry_scheduled")
+  SKIPPED         @map("skipped")
+  CANCELLED       @map("cancelled")
+
+  @@map("job_status")
+}
+
+enum JobType {
+  DAILY_CRON @map("daily_cron")
+  MANUAL_RUN @map("manual_run")
+  RETRY      @map("retry")
+
+  @@map("job_type")
+}
+
+enum GenerationStatus {
+  PENDING   @map("pending")
+  RUNNING   @map("running")
+  COMPLETED @map("completed")
+  FAILED    @map("failed")
+
+  @@map("generation_status")
+}
+
+enum GenerationRequestType {
+  TOPIC            @map("topic")
+  BLOG_POST        @map("blog_post")
+  SEO_METADATA     @map("seo_metadata")
+  IMAGE_PROMPT     @map("image_prompt")
+  IMAGE_GENERATION @map("image_generation")
+  PINTEREST_ASSETS @map("pinterest_assets")
+
+  @@map("generation_request_type")
+}
+
+enum ErrorSeverity {
+  INFO     @map("info")
+  WARNING  @map("warning")
+  ERROR    @map("error")
+  CRITICAL @map("critical")
+
+  @@map("error_severity")
+}
+
+enum AdsStatus {
+  NOT_STARTED    @map("not_started")
+  IN_PROGRESS    @map("in_progress")
+  PASSED         @map("passed")
+  NEEDS_REVIEW   @map("needs_review")
+  FAILED         @map("failed")
+  NOT_APPLICABLE @map("not_applicable")
+
+  @@map("ads_status")
+}
+
+enum AnalyticsSource {
+  BLOGGER   @map("blogger")
+  PINTEREST @map("pinterest")
+  ADSENSE   @map("adsense")
+  MANUAL    @map("manual")
+  COMBINED  @map("combined")
+
+  @@map("analytics_source")
+}
+
+model User {
+  id            String        @id @db.Uuid
+  email         String        @unique @db.Citext
+  fullName      String?       @map("full_name")
+  avatarUrl     String?       @map("avatar_url")
+  role          UserRole      @default(USER)
+  accountStatus AccountStatus @default(ACTIVE) @map("account_status")
+  lastLoginAt   DateTime?     @map("last_login_at") @db.Timestamptz(6)
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt     DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  settings              UserSettings?
+  projects              Project[]
+  publishingAccounts    PublishingAccount[]
+  automationOrders      AutomationOrder[]
+  posts                 Post[]
+  seoMetadata           SeoMetadata[]
+  blogImages            BlogImage[]
+  pinterestBoards       PinterestBoard[]
+  pinterestPins         PinterestPin[]
+  publishingJobs        PublishingJob[]
+  aiGenerationLogs      AiGenerationLog[]
+  errorLogs             ErrorLog[]
+  adsReadinessChecklist AdsReadinessChecklist[]
+  analyticsSnapshots    AnalyticsSnapshot[]
+
+  @@map("users")
+}
+
+model UserSettings {
+  id                      String   @id @default(uuid()) @db.Uuid
+  userId                  String   @unique @map("user_id") @db.Uuid
+  defaultTimezone         String   @default("Asia/Kolkata") @map("default_timezone")
+  defaultLanguage         String   @default("English") @map("default_language")
+  defaultTone             String   @default("Helpful") @map("default_tone")
+  defaultGeminiModel      String   @default("gemini-2.5-flash") @map("default_gemini_model")
+  dailyScheduleTime       DateTime @default(dbgenerated("'09:00:00'::time")) @map("daily_schedule_time") @db.Time(6)
+  emailNotifications      Boolean  @default(true) @map("email_notifications")
+  jobFailureNotifications Boolean  @default(true) @map("job_failure_notifications")
+  autoRetryEnabled        Boolean  @default(true) @map("auto_retry_enabled")
+  defaultMinSeoScore      Int      @default(70) @map("default_min_seo_score")
+  adsCheckRequired        Boolean  @default(true) @map("ads_check_required")
+  settings                Json     @default("{}")
+  createdAt               DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt               DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_settings")
+}
+
+model PublishingAccount {
+  id                     String             @id @default(uuid()) @db.Uuid
+  userId                 String             @map("user_id") @db.Uuid
+  provider               PublishingProvider
+  accountLabel           String?            @map("account_label")
+  externalAccountId      String?            @map("external_account_id")
+  externalAccountName    String?            @map("external_account_name")
+  externalAccountEmail   String?            @map("external_account_email") @db.Citext
+  encryptedApiKey        String?            @map("encrypted_api_key")
+  encryptedAccessToken   String?            @map("encrypted_access_token")
+  encryptedRefreshToken  String?            @map("encrypted_refresh_token")
+  tokenExpiresAt         DateTime?          @map("token_expires_at") @db.Timestamptz(6)
+  scopes                 String[]           @default([])
+  bloggerBlogId          String?            @map("blogger_blog_id")
+  bloggerBlogUrl         String?            @map("blogger_blog_url")
+  connectionStatus       ConnectionStatus   @default(CONNECTED) @map("connection_status")
+  lastValidatedAt        DateTime?          @map("last_validated_at") @db.Timestamptz(6)
+  lastErrorCode          String?            @map("last_error_code")
+  lastErrorMessage       String?            @map("last_error_message")
+  metadata               Json               @default("{}")
+  createdAt              DateTime           @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt              DateTime           @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user              User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pinterestBoards   PinterestBoard[]
+  geminiOrders      AutomationOrder[]  @relation("GeminiAccount")
+  bloggerOrders     AutomationOrder[]  @relation("BloggerAccount")
+  pinterestOrders   AutomationOrder[]  @relation("PinterestAccount")
+  bloggerPosts      Post[]
+  pinterestPins     PinterestPin[]
+
+  @@index([userId, provider, connectionStatus])
+  @@index([provider, externalAccountId])
+  @@map("publishing_accounts")
+}
+
+model Project {
+  id              String           @id @default(uuid()) @db.Uuid
+  userId          String           @map("user_id") @db.Uuid
+  name            String
+  slug            String
+  description     String?
+  niche           String
+  targetAudience  String           @map("target_audience")
+  language        String           @default("English")
+  tone            String           @default("Helpful")
+  defaultKeywords String[]         @default([]) @map("default_keywords")
+  excludedTopics  String[]         @default([]) @map("excluded_topics")
+  status          ProjectStatus    @default(DRAFT)
+  automationStatus AutomationStatus @default(DRAFT) @map("automation_status")
+  adsStatus       AdsStatus        @default(NOT_STARTED) @map("ads_status")
+  scheduleTime    DateTime         @default(dbgenerated("'09:00:00'::time")) @map("schedule_time") @db.Time(6)
+  timezone        String           @default("Asia/Kolkata")
+  createdAt       DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user                  User                    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  automationOrders      AutomationOrder[]
+  publishingJobs        PublishingJob[]
+  posts                 Post[]
+  pinterestPins         PinterestPin[]
+  aiGenerationLogs      AiGenerationLog[]
+  errorLogs             ErrorLog[]
+  adsReadinessChecklist AdsReadinessChecklist[]
+  analyticsSnapshots    AnalyticsSnapshot[]
+
+  @@unique([userId, slug])
+  @@index([userId, status])
+  @@index([userId, automationStatus])
+  @@map("projects")
+}
+
+model PinterestBoard {
+  id                 String   @id @default(uuid()) @db.Uuid
+  userId             String   @map("user_id") @db.Uuid
+  pinterestAccountId String   @map("pinterest_account_id") @db.Uuid
+  pinterestBoardId   String   @map("pinterest_board_id")
+  name               String
+  description        String?
+  url                String?
+  privacy            String?
+  ownerUsername      String?  @map("owner_username")
+  isSelected         Boolean  @default(false) @map("is_selected")
+  boardMetadata      Json     @default("{}") @map("board_metadata")
+  lastSyncedAt       DateTime? @map("last_synced_at") @db.Timestamptz(6)
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user             User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  pinterestAccount PublishingAccount @relation(fields: [pinterestAccountId], references: [id], onDelete: Cascade)
+  automationOrders AutomationOrder[]
+  pinterestPins    PinterestPin[]
+
+  @@unique([pinterestAccountId, pinterestBoardId])
+  @@index([userId, pinterestAccountId])
+  @@map("pinterest_boards")
+}
+
+model AutomationOrder {
+  id                    String           @id @default(uuid()) @db.Uuid
+  userId                String           @map("user_id") @db.Uuid
+  projectId             String           @map("project_id") @db.Uuid
+  name                  String           @default("Daily 9 AM automation")
+  automationStatus      AutomationStatus @default(ACTIVE) @map("automation_status")
+  runFrequency          RunFrequency     @default(DAILY) @map("run_frequency")
+  scheduleTime          DateTime         @default(dbgenerated("'09:00:00'::time")) @map("schedule_time") @db.Time(6)
+  timezone              String           @default("Asia/Kolkata")
+  topicMode             TopicMode        @default(AI_GENERATED) @map("topic_mode")
+  topicSeed             String?          @map("topic_seed")
+  keywordList           String[]         @default([]) @map("keyword_list")
+  nicheOverride         String?          @map("niche_override")
+  targetAudienceOverride String?         @map("target_audience_override")
+  language              String           @default("English")
+  tone                  String           @default("Helpful")
+  contentLength         ContentLength    @default(MEDIUM) @map("content_length")
+  minSeoScore           Int              @default(70) @map("min_seo_score")
+  geminiModel           String           @default("gemini-2.5-flash") @map("gemini_model")
+  geminiAccountId       String           @map("gemini_account_id") @db.Uuid
+  bloggerAccountId      String           @map("blogger_account_id") @db.Uuid
+  pinterestAccountId    String           @map("pinterest_account_id") @db.Uuid
+  bloggerBlogId         String           @map("blogger_blog_id")
+  pinterestBoardRowId   String?          @map("pinterest_board_row_id") @db.Uuid
+  pinterestBoardId      String           @map("pinterest_board_id")
+  autoPublish           Boolean          @default(false) @map("auto_publish")
+  draftMode             Boolean          @default(true) @map("draft_mode")
+  lastRunAt             DateTime?        @map("last_run_at") @db.Timestamptz(6)
+  nextRunAt             DateTime?        @map("next_run_at") @db.Timestamptz(6)
+  createdAt             DateTime         @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime         @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project           Project           @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  geminiAccount     PublishingAccount @relation("GeminiAccount", fields: [geminiAccountId], references: [id])
+  bloggerAccount    PublishingAccount @relation("BloggerAccount", fields: [bloggerAccountId], references: [id])
+  pinterestAccount  PublishingAccount @relation("PinterestAccount", fields: [pinterestAccountId], references: [id])
+  pinterestBoard    PinterestBoard?   @relation(fields: [pinterestBoardRowId], references: [id])
+  publishingJobs    PublishingJob[]
+  posts             Post[]
+  aiGenerationLogs  AiGenerationLog[]
+  errorLogs         ErrorLog[]
+
+  @@index([automationStatus, timezone, scheduleTime, nextRunAt])
+  @@index([projectId, automationStatus])
+  @@map("automation_orders")
+}
+
+model PublishingJob {
+  id                String    @id @default(uuid()) @db.Uuid
+  userId            String    @map("user_id") @db.Uuid
+  projectId         String    @map("project_id") @db.Uuid
+  automationOrderId String    @map("automation_order_id") @db.Uuid
+  jobType           JobType   @default(DAILY_CRON) @map("job_type")
+  status            JobStatus @default(QUEUED)
+  currentStep       String?   @map("current_step")
+  runDateIst        DateTime  @map("run_date_ist") @db.Date
+  scheduleTime      DateTime  @default(dbgenerated("'09:00:00'::time")) @map("schedule_time") @db.Time(6)
+  timezone          String    @default("Asia/Kolkata")
+  idempotencyKey    String    @unique @map("idempotency_key")
+  retryCount        Int       @default(0) @map("retry_count")
+  maxAttempts       Int       @default(3) @map("max_attempts")
+  retryEligible     Boolean   @default(false) @map("retry_eligible")
+  nextRetryAt       DateTime? @map("next_retry_at") @db.Timestamptz(6)
+  lockedAt          DateTime? @map("locked_at") @db.Timestamptz(6)
+  startedAt         DateTime? @map("started_at") @db.Timestamptz(6)
+  completedAt       DateTime? @map("completed_at") @db.Timestamptz(6)
+  failedAt          DateTime? @map("failed_at") @db.Timestamptz(6)
+  failureCode       String?   @map("failure_code")
+  failureMessage    String?   @map("failure_message")
+  jobMetadata       Json      @default("{}") @map("job_metadata")
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user             User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project          Project          @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  automationOrder  AutomationOrder  @relation(fields: [automationOrderId], references: [id], onDelete: Cascade)
+  post             Post?
+  pinterestPin     PinterestPin?
+  blogImages       BlogImage[]
+  aiGenerationLogs AiGenerationLog[]
+  errorLogs        ErrorLog[]
+
+  @@unique([automationOrderId, runDateIst])
+  @@index([status, nextRetryAt])
+  @@index([userId, createdAt])
+  @@map("publishing_jobs")
+}
+
+model Post {
+  id                String     @id @default(uuid()) @db.Uuid
+  userId            String     @map("user_id") @db.Uuid
+  projectId         String     @map("project_id") @db.Uuid
+  automationOrderId String?    @map("automation_order_id") @db.Uuid
+  publishingJobId   String?    @unique @map("publishing_job_id") @db.Uuid
+  title             String
+  slug              String
+  topic             String
+  excerpt           String?
+  focusKeyword      String?    @map("focus_keyword")
+  secondaryKeywords String[]   @default([]) @map("secondary_keywords")
+  language          String     @default("English")
+  tone              String     @default("Helpful")
+  articleHtml       String     @map("article_html")
+  articleMarkdown   String?    @map("article_markdown")
+  bloggerLabels     String[]   @default([]) @map("blogger_labels")
+  contentHash       String?    @map("content_hash")
+  status            PostStatus @default(DRAFT)
+  bloggerAccountId  String?    @map("blogger_account_id") @db.Uuid
+  bloggerBlogId     String?    @map("blogger_blog_id")
+  bloggerPostId     String?    @map("blogger_post_id")
+  bloggerPostUrl    String?    @map("blogger_post_url")
+  scheduledFor      DateTime?  @map("scheduled_for") @db.Timestamptz(6)
+  publishedAt       DateTime?  @map("published_at") @db.Timestamptz(6)
+  rawAiOutput       Json       @default("{}") @map("raw_ai_output")
+  createdAt         DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user             User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project          Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  automationOrder  AutomationOrder?   @relation(fields: [automationOrderId], references: [id])
+  publishingJob    PublishingJob?     @relation(fields: [publishingJobId], references: [id])
+  bloggerAccount   PublishingAccount? @relation(fields: [bloggerAccountId], references: [id])
+  seoMetadata      SeoMetadata?
+  blogImages       BlogImage[]
+  pinterestPins    PinterestPin[]
+  aiGenerationLogs AiGenerationLog[]
+  errorLogs        ErrorLog[]
+  adsReadiness     AdsReadinessChecklist[]
+  analytics        AnalyticsSnapshot[]
+
+  @@unique([projectId, slug])
+  @@index([projectId, status, createdAt])
+  @@index([bloggerPostId])
+  @@map("posts")
+}
+
+model SeoMetadata {
+  id                  String    @id @default(uuid()) @db.Uuid
+  userId              String    @map("user_id") @db.Uuid
+  postId              String    @unique @map("post_id") @db.Uuid
+  seoTitle            String    @map("seo_title")
+  metaDescription     String    @map("meta_description")
+  canonicalUrl        String?   @map("canonical_url")
+  focusKeyword        String?   @map("focus_keyword")
+  keywordDensity      Decimal?  @map("keyword_density") @db.Decimal(5, 2)
+  seoScore            Int       @default(0) @map("seo_score")
+  readabilityScore    Int?      @map("readability_score")
+  wordCount           Int       @default(0) @map("word_count")
+  headingSummary      Json      @default("{}") @map("heading_summary")
+  passedChecks        Json      @default("[]") @map("passed_checks")
+  failedChecks        Json      @default("[]") @map("failed_checks")
+  suggestions         Json      @default("[]")
+  status              SeoStatus @default(NOT_CHECKED)
+  createdAt           DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([userId, seoScore])
+  @@map("seo_metadata")
+}
+
+model BlogImage {
+  id                  String      @id @default(uuid()) @db.Uuid
+  userId              String      @map("user_id") @db.Uuid
+  postId              String      @map("post_id") @db.Uuid
+  publishingJobId     String?     @map("publishing_job_id") @db.Uuid
+  prompt              String
+  negativePrompt      String?     @map("negative_prompt")
+  altText             String      @map("alt_text")
+  provider            String      @default("gemini")
+  blogImageUrl        String?     @map("blog_image_url")
+  pinterestImageUrl   String?     @map("pinterest_image_url")
+  storagePath         String?     @map("storage_path")
+  width               Int?
+  height              Int?
+  mimeType            String?     @map("mime_type")
+  status              ImageStatus @default(PENDING)
+  generationMetadata  Json        @default("{}") @map("generation_metadata")
+  createdAt           DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime    @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post          Post           @relation(fields: [postId], references: [id], onDelete: Cascade)
+  publishingJob PublishingJob? @relation(fields: [publishingJobId], references: [id])
+
+  @@index([postId, status])
+  @@map("blog_images")
+}
+
+model PinterestPin {
+  id                  String    @id @default(uuid()) @db.Uuid
+  userId              String    @map("user_id") @db.Uuid
+  projectId           String    @map("project_id") @db.Uuid
+  postId              String    @map("post_id") @db.Uuid
+  publishingJobId     String?   @unique @map("publishing_job_id") @db.Uuid
+  pinterestAccountId  String?   @map("pinterest_account_id") @db.Uuid
+  pinterestBoardRowId String?   @map("pinterest_board_row_id") @db.Uuid
+  pinterestBoardId    String    @map("pinterest_board_id")
+  pinterestPinId      String?   @map("pinterest_pin_id")
+  pinterestPinUrl     String?   @map("pinterest_pin_url")
+  title               String
+  description         String
+  hashtags            String[]  @default([])
+  destinationUrl      String    @map("destination_url")
+  blogImageUrl        String?   @map("blog_image_url")
+  pinterestImageUrl   String    @map("pinterest_image_url")
+  mediaSource         Json      @default("{}") @map("media_source")
+  status              PinStatus @default(DRAFT)
+  publishedAt         DateTime? @map("published_at") @db.Timestamptz(6)
+  createdAt           DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user             User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project          Project            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  post             Post               @relation(fields: [postId], references: [id], onDelete: Cascade)
+  publishingJob    PublishingJob?     @relation(fields: [publishingJobId], references: [id])
+  pinterestAccount PublishingAccount? @relation(fields: [pinterestAccountId], references: [id])
+  pinterestBoard   PinterestBoard?    @relation(fields: [pinterestBoardRowId], references: [id])
+  analytics        AnalyticsSnapshot[]
+
+  @@index([postId, status])
+  @@index([pinterestBoardId])
+  @@map("pinterest_pins")
+}
+
+model AiGenerationLog {
+  id                String                @id @default(uuid()) @db.Uuid
+  userId            String                @map("user_id") @db.Uuid
+  projectId         String?               @map("project_id") @db.Uuid
+  automationOrderId String?               @map("automation_order_id") @db.Uuid
+  publishingJobId   String?               @map("publishing_job_id") @db.Uuid
+  postId            String?               @map("post_id") @db.Uuid
+  provider          PublishingProvider    @default(GEMINI)
+  modelName         String                @map("model_name")
+  requestType       GenerationRequestType @map("request_type")
+  promptVersion     String                @map("prompt_version")
+  promptHash        String                @map("prompt_hash")
+  inputTokens       Int?                  @map("input_tokens")
+  outputTokens      Int?                  @map("output_tokens")
+  totalTokens       Int?                  @map("total_tokens")
+  latencyMs         Int?                  @map("latency_ms")
+  status            GenerationStatus      @default(PENDING)
+  errorCode         String?               @map("error_code")
+  errorMessage      String?               @map("error_message")
+  requestMetadata   Json                  @default("{}") @map("request_metadata")
+  responseMetadata  Json                  @default("{}") @map("response_metadata")
+  createdAt         DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime              @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user             User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project          Project?         @relation(fields: [projectId], references: [id])
+  automationOrder  AutomationOrder? @relation(fields: [automationOrderId], references: [id])
+  publishingJob    PublishingJob?   @relation(fields: [publishingJobId], references: [id])
+  post             Post?            @relation(fields: [postId], references: [id])
+
+  @@index([publishingJobId, requestType, status])
+  @@index([projectId, createdAt])
+  @@map("ai_generation_logs")
+}
+
+model ErrorLog {
+  id                String              @id @default(uuid()) @db.Uuid
+  userId            String?             @map("user_id") @db.Uuid
+  projectId         String?             @map("project_id") @db.Uuid
+  automationOrderId String?             @map("automation_order_id") @db.Uuid
+  publishingJobId   String?             @map("publishing_job_id") @db.Uuid
+  postId            String?             @map("post_id") @db.Uuid
+  provider          PublishingProvider?
+  source            String
+  errorCode         String              @map("error_code")
+  errorMessage      String              @map("error_message")
+  statusCode        Int?                @map("status_code")
+  severity          ErrorSeverity       @default(ERROR)
+  retryable         Boolean             @default(false)
+  retryCount        Int                 @default(0) @map("retry_count")
+  resolvedAt        DateTime?           @map("resolved_at") @db.Timestamptz(6)
+  metadata          Json                @default("{}")
+  createdAt         DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user             User?            @relation(fields: [userId], references: [id])
+  project          Project?         @relation(fields: [projectId], references: [id])
+  automationOrder  AutomationOrder? @relation(fields: [automationOrderId], references: [id])
+  publishingJob    PublishingJob?   @relation(fields: [publishingJobId], references: [id])
+  post             Post?            @relation(fields: [postId], references: [id])
+
+  @@index([provider, errorCode, createdAt])
+  @@index([publishingJobId])
+  @@map("error_logs")
+}
+
+model AdsReadinessChecklist {
+  id                         String    @id @default(uuid()) @db.Uuid
+  userId                     String    @map("user_id") @db.Uuid
+  projectId                  String    @map("project_id") @db.Uuid
+  postId                     String?   @map("post_id") @db.Uuid
+  adsStatus                  AdsStatus @default(NOT_STARTED) @map("ads_status")
+  adsProvider                String    @default("adsense") @map("ads_provider")
+  hasAdsEnabled              Boolean   @default(false) @map("has_ads_enabled")
+  privacyPolicyUrl           String?   @map("privacy_policy_url")
+  contactPageUrl             String?   @map("contact_page_url")
+  aboutPageUrl               String?   @map("about_page_url")
+  termsPageUrl               String?   @map("terms_page_url")
+  originalContentCheck       Boolean   @default(false) @map("original_content_check")
+  prohibitedContentCheck     Boolean   @default(false) @map("prohibited_content_check")
+  navigationCheck            Boolean   @default(false) @map("navigation_check")
+  mobileFriendlyCheck        Boolean   @default(false) @map("mobile_friendly_check")
+  adPlacementCheck           Boolean   @default(false) @map("ad_placement_check")
+  invalidTrafficPolicyCheck  Boolean   @default(false) @map("invalid_traffic_policy_check")
+  checklist                  Json      @default("{}")
+  notes                      String?
+  lastCheckedAt              DateTime? @map("last_checked_at") @db.Timestamptz(6)
+  createdAt                  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt                  DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  post    Post?   @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([userId, adsStatus])
+  @@map("ads_readiness_checklist")
+}
+
+model AnalyticsSnapshot {
+  id                String          @id @default(uuid()) @db.Uuid
+  userId            String          @map("user_id") @db.Uuid
+  projectId         String          @map("project_id") @db.Uuid
+  postId            String?         @map("post_id") @db.Uuid
+  pinterestPinRowId String?         @map("pinterest_pin_row_id") @db.Uuid
+  snapshotDate      DateTime        @map("snapshot_date") @db.Date
+  source            AnalyticsSource @default(MANUAL)
+  bloggerPageViews  Int             @default(0) @map("blogger_page_views")
+  pinterestImpressions Int          @default(0) @map("pinterest_impressions")
+  pinterestClicks   Int             @default(0) @map("pinterest_clicks")
+  pinterestSaves    Int             @default(0) @map("pinterest_saves")
+  outboundClicks    Int             @default(0) @map("outbound_clicks")
+  estimatedRevenue  Decimal?        @map("estimated_revenue") @db.Decimal(12, 4)
+  adsRpm            Decimal?        @map("ads_rpm") @db.Decimal(12, 4)
+  rawData           Json            @default("{}") @map("raw_data")
+  createdAt         DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  project      Project       @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  post         Post?         @relation(fields: [postId], references: [id])
+  pinterestPin PinterestPin? @relation(fields: [pinterestPinRowId], references: [id])
+
+  @@index([projectId, snapshotDate])
+  @@index([postId, snapshotDate])
+  @@map("analytics_snapshots")
+}

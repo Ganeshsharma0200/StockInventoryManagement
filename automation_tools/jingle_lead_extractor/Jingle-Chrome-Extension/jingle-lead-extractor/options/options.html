@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Jingle Lead Extractor Settings</title>
+    <link rel="stylesheet" href="options.css">
+  </head>
+  <body>
+    <main class="settings-shell">
+      <header class="settings-header">
+        <div class="brand-mark" aria-hidden="true">JL</div>
+        <div>
+          <h1>Jingle Lead Extractor Settings</h1>
+          <p>Manage API keys, validation settings, and automation limits.</p>
+        </div>
+      </header>
+
+      <section class="settings-card">
+        <div class="section-title">
+          <h2>API Keys</h2>
+          <p>Keys are stored locally in Chrome storage on this browser.</p>
+        </div>
+
+        <div class="settings-grid">
+          <label class="field" for="geminiApiKey">
+            <span>Gemini API Key</span>
+            <div class="secret-row">
+              <input id="geminiApiKey" type="password" autocomplete="off" placeholder="Paste Gemini API key">
+              <button class="ghost-button toggle-secret" type="button" data-target="geminiApiKey">Show</button>
+            </div>
+            <small>Used only to clean and validate emails already extracted.</small>
+          </label>
+
+          <label class="field" for="geoapifyApiKey">
+            <span>Geoapify API Key</span>
+            <div class="secret-row">
+              <input id="geoapifyApiKey" type="password" autocomplete="off" placeholder="Optional">
+              <button class="ghost-button toggle-secret" type="button" data-target="geoapifyApiKey">Show</button>
+            </div>
+            <small>Optional source for stable place search.</small>
+          </label>
+
+          <label class="field" for="yelpApiKey">
+            <span>Yelp API Key</span>
+            <div class="secret-row">
+              <input id="yelpApiKey" type="password" autocomplete="off" placeholder="Optional">
+              <button class="ghost-button toggle-secret" type="button" data-target="yelpApiKey">Show</button>
+            </div>
+            <small>Optional Yelp Fusion API source.</small>
+          </label>
+
+          <label class="field" for="foursquareApiKey">
+            <span>Foursquare API Key</span>
+            <div class="secret-row">
+              <input id="foursquareApiKey" type="password" autocomplete="off" placeholder="Optional">
+              <button class="ghost-button toggle-secret" type="button" data-target="foursquareApiKey">Show</button>
+            </div>
+            <small>Optional Foursquare Places API source.</small>
+          </label>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="section-title">
+          <h2>Automation Settings</h2>
+          <p>Keep request volume modest and predictable.</p>
+        </div>
+
+        <div class="settings-grid">
+          <label class="field" for="dailyLeadLimit">
+            <span>Daily lead limit</span>
+            <input id="dailyLeadLimit" type="number" min="1" max="250" step="1">
+            <small>Default: 25 leads per daily target.</small>
+          </label>
+
+          <label class="field" for="delayMs">
+            <span>Delay between requests in milliseconds</span>
+            <input id="delayMs" type="number" min="500" max="60000" step="100">
+            <small>Default: 1500 ms.</small>
+          </label>
+
+          <label class="field" for="defaultLeadSource">
+            <span>Default lead source</span>
+            <select id="defaultLeadSource">
+              <option value="overpass">Overpass API Free</option>
+              <option value="geoapify">Geoapify API</option>
+              <option value="yelp">Yelp API</option>
+              <option value="foursquare">Foursquare API</option>
+              <option value="googleMapsManual">Manual Google Maps Capture</option>
+            </select>
+            <small>Overpass is free and recommended for the first run.</small>
+          </label>
+
+          <label class="check-card" for="enableGeminiValidation">
+            <input id="enableGeminiValidation" type="checkbox">
+            <span>
+              <strong>Enable Gemini validation</strong>
+              <small>Gemini can remove bad emails, but must never guess new ones.</small>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <section class="safety-note" aria-label="Safety settings and notes">
+        <h2>Safety Notes</h2>
+        <ul>
+          <li>Do not bypass captcha.</li>
+          <li>Do not aggressively scrape Google Maps.</li>
+          <li>Do not guess emails.</li>
+          <li>Use public business data only.</li>
+          <li>Manual Google Maps capture only reads visible data.</li>
+        </ul>
+      </section>
+
+      <section class="button-row">
+        <button id="saveSettingsBtn" class="btn btn-primary" type="button">Save Settings</button>
+        <button id="resetSettingsBtn" class="btn btn-secondary" type="button">Reset Settings</button>
+        <button id="closeSettingsBtn" class="btn btn-ghost" type="button">Back to Extension</button>
+      </section>
+
+      <p id="optionsStatus" class="options-status" role="status" aria-live="polite"></p>
+    </main>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

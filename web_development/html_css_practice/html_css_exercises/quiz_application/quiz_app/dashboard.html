@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        }
+
+        body {
+            display: flex;
+            background: #f5f5f5;
+        }
+
+        .side-nav {
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient(145deg, #623e9e, #7a5edf);
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.5), -5px -5px 15px rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: start;
+            align-items: center;
+            padding: 20px 0px;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            border-radius: 10px;
+        }
+
+        .profile-pic {
+            background: radial-gradient(circle, #b259e1, #5849c1);
+            color: #ffffff;
+            font-size: 90px;
+            border-radius: 50%;
+            box-shadow: inset 5px 5px 15px rgba(0, 0, 0, 0.5), inset -5px -5px 15px rgba(255, 255, 255, 0.2);
+            padding: 20px;
+        }
+
+        ul {
+            width: 100%;
+            margin: 20px 0px 0px;
+        }
+
+        ul li {
+            margin: 10px;
+            background: linear-gradient(145deg, #7853c4, #5f41a9);
+            color: white;
+            font-size: 20px;
+            padding: 10px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2), -5px -5px 10px rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .side-nav li:hover {
+            background-color: #8440ff;
+            color: #ffad40;
+            transform: translateY(-5px);
+        }
+
+        button {
+            position: absolute;
+            bottom: 20px;
+            width: 90%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(145deg, #dedede, #c8c8c8);
+            color: black;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.2), -5px -5px 10px rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #ffad40;
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .main-container {
+            margin-left: 270px;
+            padding: 20px;
+            width: calc(100% - 270px);
+        }
+
+        .main-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .main-header h1 {
+            font-size: 2.5rem;
+            color: #333;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .stats-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stats-card {
+            flex: 1;
+            padding: 20px;
+            background: linear-gradient(145deg, #ffffff, #e6e6e6);
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2), -5px -5px 15px rgba(255, 255, 255, 0.8);
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stats-card h3 {
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .stats-card p {
+            font-size: 1.2rem;
+            color: #666;
+        }
+
+        .activity-container {
+            margin-bottom: 30px;
+        }
+
+        .activity-container h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .activity-list li {
+            margin: 10px 0;
+            padding: 15px;
+            background: linear-gradient(145deg, #f9f9f9, #e8e8e8);
+            border-radius: 8px;
+            box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2), -3px -3px 8px rgba(255, 255, 255, 0.8);
+        }
+
+        .activity-list li span {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .quiz-container {
+            margin-bottom: 30px;
+        }
+
+        .quiz-container h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .quiz-card {
+            margin: 10px 0;
+            padding: 15px;
+            background: linear-gradient(145deg, #f5f5f5, #e2e2e2);
+            border-radius: 8px;
+            box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2), -3px -3px 8px rgba(255, 255, 255, 0.8);
+        }
+
+        .quiz-card h4 {
+            margin: 0;
+            font-size: 1.3rem;
+            color: #333;
+        }
+
+        .quiz-card p {
+            margin: 5px 0 0;
+            font-size: 1rem;
+            color: #666;
+        }
+    </style>
+    <title>Dashboard</title>
+</head>
+
+<body>
+    <div class="side-nav">
+        <span class="material-symbols-outlined profile-pic">
+            person
+        </span>
+        <ul class="list-group">
+            <li class="list-group-item">[🏠] Home</li>
+            <li class="list-group-item">[📊] Dashboard</li>
+            <li class="list-group-item">[✅] Active Quizzes</li>
+            <li class="list-group-item">[📁] Completed Quizzes</li>
+            <li class="list-group-item">[📅] Upcoming Quizzes</li>
+            <li class="list-group-item">[📈] Analytics</li>
+            <li class="list-group-item">[⚙️] Settings</li>
+        </ul>
+        <button class="login" value="#">[🚪] Logout</button>
+    </div>
+    <div class="main-container">
+        <div class="main-header">
+            <h1>Welcome to the Quiz Application</h1>
+        </div>
+        <div class="stats-container">
+            <div class="stats-card">
+                <h3>Completed Quizzes</h3>
+                <p>15</p>
+            </div>
+            <div class="stats-card">
+                <h3>Active Quizzes</h3>
+                <p>3</p>
+            </div>
+            <div class="stats-card">
+                <h3>Total Points</h3>
+                <p>1200</p>
+            </div>
+        </div>
+        <div class="activity-container">
+            <h2>Recent Activity</h2>
+            <ul class="activity-list">
+                <li><span>Quiz Completed:</span> History Quiz - 95%</li>
+                <li><span>Quiz Completed:</span> Science Quiz - 87%</li>
+                <li><span>New Quiz:</span> Math Quiz added</li>
+            </ul>
+        </div>
+        <div class="quiz-container">
+            <h2>Available Quizzes</h2>
+            <div class="quiz-card">
+                <h4>Math Quiz</h4>
+                <p>Test your knowledge of algebra, geometry, and calculus.</p>
+            </div>
+            <div class="quiz-card">
+                <h4>History Quiz</h4>
+                <p>How well do you know world history?</p>
+            </div>
+            <div class="quiz-card">
+                <h4>Science Quiz</h4>
+                <p>Explore physics, chemistry, and biology concepts.</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

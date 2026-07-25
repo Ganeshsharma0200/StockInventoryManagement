@@ -1,0 +1,19 @@
+{
+  "type": "object",
+  "properties": {
+    "character": { "type": "string" },
+    "props": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "location": { "type": "string" },
+    "style": { "type": "string" },
+    "body": {
+      "oneOf": [
+        { "type": "object", "properties": { "height": { "type": "number" } } },
+        { "type": "string" }
+      ]
+    }
+  },
+  "required": ["character"]
+}

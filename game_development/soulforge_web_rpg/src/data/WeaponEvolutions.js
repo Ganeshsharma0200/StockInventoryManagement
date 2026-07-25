@@ -1,0 +1,42 @@
+export const WeaponEvolutions = [
+  {
+    id: 'infernoBarrage',
+    baseWeapon: 'emberShard',
+    requiredPassive: 'spellbook',
+    evolvedWeapon: 'infernoBarrage',
+    name: 'Inferno Barrage',
+    description: 'Ember Shard evolves into a rapid piercing barrage.',
+  },
+  {
+    id: 'celestialRings',
+    baseWeapon: 'runeOrbit',
+    requiredPassive: 'powerStone',
+    evolvedWeapon: 'celestialRings',
+    name: 'Eternal Rune Circle',
+    description: 'Soul Runes evolves into brilliant damage rings.',
+  },
+  {
+    id: 'divineForgewave',
+    baseWeapon: 'forgePulse',
+    requiredPassive: 'ironHeart',
+    evolvedWeapon: 'divineForgewave',
+    name: 'Titan Forge Pulse',
+    description: 'Forge Pulse evolves into a larger wave that heals on hit.',
+  },
+  {
+    id: 'abyssLances',
+    baseWeapon: 'voidSpear',
+    requiredPassive: 'cloverCoin',
+    evolvedWeapon: 'abyssLances',
+    name: 'Abyss Spear',
+    description: 'Void Lance evolves into multiple piercing spears.',
+  },
+  {
+    id: 'starfallConvergence',
+    baseWeapon: 'celestialSparks',
+    requiredPassive: 'magnetCharm',
+    evolvedWeapon: 'starfallConvergence',
+    name: 'Heavenfall Storm',
+    description: 'Starfire Rain evolves into heavier skyfall strikes.',
+  },
+];

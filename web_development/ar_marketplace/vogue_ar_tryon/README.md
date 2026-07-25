@@ -1,0 +1,74 @@
+﻿# VOGUE AR — AR Try-On Marketplace
+
+> **Camera Se Pehen Ke Dekho** — Discover nearby shops, try clothes with AR, reserve & visit.
+
+![Built with](https://img.shields.io/badge/Frontend-Vite%20+%20Vanilla%20JS-646CFF?style=flat-square)
+![Backend](https://img.shields.io/badge/Backend-Express%20+%20MongoDB-47A248?style=flat-square)
+![AR](https://img.shields.io/badge/AR-MediaPipe%20Pose-4285F4?style=flat-square)
+![PWA](https://img.shields.io/badge/PWA-Installable-FF6F00?style=flat-square)
+
+## Features
+
+- 🗺️ **Nearby Shop Discovery** — GPS-based local fashion shop finder
+- 📸 **AR Try-On** — Real camera + body detection + clothing overlay
+- 🏪 **Shop Profiles** — Digital storefront for local shops
+- 📦 **Product Detail** — Sizes, fabric info, reviews, AR readiness
+- ⭐ **Reviews** — Ratings with verification badges
+- 💬 **Chat** — Direct messaging between users and shops
+- 🎫 **Reserve** — Reserve items and visit shop with a code
+- 📱 **PWA** — Installable experience with offline support
+- 🗺️ **Map View** — Interactive dark-themed map with shop pins
+
+## Tech Stack
+
+| Layer | Tech |
+|-------|------|
+| Frontend | Vite 6.4, Vanilla JS (ES Modules), CSS Custom Properties |
+| AR/CV | MediaPipe Pose Landmarker (33-point body detection) |
+| Backend | Node.js, Express, JWT Auth, Multer, Sharp |
+| Database | MongoDB + Mongoose (geospatial queries) |
+| Maps | Leaflet + CartoDB Dark Tiles |
+| PWA | Service Worker, Web App Manifest |
+
+## Quick Start
+
+```bash
+# Frontend
+cd app
+npm install
+npm run dev
+
+# Backend (requires MongoDB)
+cd server
+npm install
+cp .env.example .env   # Edit with your credentials
+npm run dev
+npm run seed
+```
+
+## Deploy
+
+See [DEPLOY_GUIDE.md](./DEPLOY_GUIDE.md) for step-by-step deployment to Vercel + Railway.
+
+## Project Structure
+
+```
+app/                 # Frontend (Vite PWA)
+  src/screens/       # Screen modules
+  src/services/      # API service layer
+  src/styles/        # Design system CSS
+  public/            # PWA manifest + service worker
+
+server/              # Backend (Express API)
+  models/            # Mongoose models
+  routes/            # API route modules
+  middleware/        # JWT auth + file upload
+  seed.js            # Database seeder
+
+DEPLOY_GUIDE.md      # Deployment instructions
+VOGUE_AR_COMPLETE_PRD.md  # Full PRD
+```
+
+## License
+
+MIT

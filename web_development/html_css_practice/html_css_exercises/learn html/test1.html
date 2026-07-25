@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="csrf-token" content="jT2nAKBK3Lsy3IX1MHZTthWEYu0OPYZqY6AK4Zwm">
+    <meta name="keywords" content="make money online,earn money app,online earning,earning app,earn money,make money,free gift cards,free paytm cash,earn money online paypal,free paypal money,earn rewards,paypal gift card,earn gift cards,earn paypal money,earn paypal money instantly,make money online paypal,paid online surveys,online surveys for money,paid surveys,surveys to earn money,review and earn.">
+    <meta name="author" content="Creativegigs">
+    <!--<meta name="title" content="Task2Pay - Earn Free PayTm Cash & PayPal Gift Card Instantly by Task2Pay.com">-->
+    <meta property="og:title" content="Task2Pay - Earn Free PayTm Cash & PayPal Gift Card Instantly by Task2Pay.com">
+    <meta name="description" content="Task2Pay.com is a well known money earning website. you have to complete simple task to get rewarded by PayTm cash & PayPal gift card. There are various ways to earn money like social media post, mobile app downloads, website visits & product reviews.">
+    <!--<meta name='og:image' content='images/home/ogg.png'>-->
+    <!--<meta http-equiv="X-UA-Compatible" content="IE=edge">-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Task2Pay - Earn Free PayTm Cash & PayPal Gift Card Instantly by Task2Pay.com</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="56x56" href="https://www.task2pay.com/public/images/logo/img/1578565339.">
+    <meta name='og:image' content='https://www.task2pay.com/public/images/logo/img/1578565339.'>
+    
+
+    <!-- Main style sheet -->
+    <link rel="stylesheet" type="text/css" href="https://www.task2pay.com/ustmp/css/style.css">
+    <!-- responsive style sheet -->
+    <link rel="stylesheet" type="text/css" href="https://www.task2pay.com/ustmp/css/responsive.css">
+    <!-- Color Css -->
+    <link rel="stylesheet" type="text/css" href="https://www.task2pay.com/ustmp/css/color-one.css"> 
+
+    
+   
+   
+<link href="css/addons-pro/chat.css" rel="stylesheet">
+<!-- Chat CSS - minified-->
+<link href="css/addons-pro/chat.min.css" rel="stylesheet">
+
+
+    <style>
+        ul{
+            margin: 0;
+            padding: 0;
+        }
+        li{
+            list-style: none;
+        }
+        .user-wrapper, .message-wrapper{
+            border: 1px solid #dddddd;
+            overflow-y: auto;
+            border-radius: 10px;
+        }
+        .user-wrapper{
+            height: 600px;
+        }
+        .user{
+            cursor: pointer;
+            /* padding: 5px, 0px; */
+            text-align: center;
+            position: relative;
+        }
+        .user:hover{
+            /* background: #3bebff; */
+        }
+        .user:last-child{
+            margin-bottom:0;
+        }
+        .pending{
+            position: absolute;
+            left:95%;
+            /* top: 8px; */
+            margin:0;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            line-height: 15px;
+            padding-top: 2px;
+            /* padding-left: 3px; */
+            color: white;
+            background: red;
+            font-size:10px;
+              
+        }
+        .media-left{
+            margin:0 10px;
+        }
+        .media-left img{
+            width:64px;
+            border-radius: 64px;
+        }
+        .media-body p{
+            margin :6px 0;
+        }
+        .message-wrapper{
+            padding:10px;
+            height: 350px;
+            background: #eeeeee;
+        }
+        .message .message{
+            margin-bottom: 15px;
+        }
+        .message .message:last-child{
+            margin-bottom: 0;
+        }
+        .received, .sent{
+            width:45%;
+            padding: 3px 10px;
+        }
+        .received{
+            background: #e6ffff;
+            border-radius: 10px;
+        }
+        .sent{
+            background: white;
+            float: right;
+            text-align: right;
+            border-radius: 10px;
+        }
+        .message p{
+            margin: 5px 0;
+        }
+        .date{
+            color: #777777;
+            font-size:12px; 
+        }
+        .active{
+            /* background: #eeeeee; */
+        }
+        input[type=text]{
+            width: 100%;
+            padding: 12px 20px;
+            margin: 15px 0 0 0;
+            display: inline-block;
+            border-radius: 4px;
+            box-sizing: border-box;
+            outline: none;
+            border: 1px solid #cccccc;
+        }
+        input[type=text]:focus{
+            border : 1px solid #aaaaaa;
+        }
+
+        /* screenshort */
+        .image-preview{
+        width:150px;
+        height:220px;
+        box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+        transition: 0.3s;
+        border-radius:10px;
+        /* background-position: center center;
+        background-size: cover;
+        display: inline-block; */
+        }
+        /* .center{
+            display: block;
+            margin: 0 auto;
+        } */
+        .image-preview2{
+        width:150px;
+        height:220px;
+        box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+        transition: 0.3s;
+        border-radius:10px;
+        }   
+        .image-preview3{
+        width:150px;
+        height:220px;
+        box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+        transition: 0.3s;
+        border-radius:10px;
+        }
+        #inpFile{
+        opacity: 0;
+        position: absolute;
+        z-index: -1;
+        }
+        #inpFile2{
+        opacity: 0;
+        position: absolute;
+        z-index: -1;
+        }
+        #inpFile3{
+        opacity: 0;
+        position: absolute;
+        z-index: -1;
+        }
+        /* screnshort */
+        
+        /* text hover color */
+        #hcolor{
+        color:black;
+        }
+        #hcolor:hover{
+            color:#27a2fb;
+        }
+        #hcolort{
+            color:black;
+        }
+        #hcolort:hover{
+            color:#27a2fb;
+        }
+        /* text hover color */
+    </style>
+</head>
+<body>
+    <div id="app" style="background:white;">
+        <main class="py-4">
+            <div class="main-page-wrapper">
+                <!--<div id="loader-wrapper">-->
+                <!--    <div id="loader"></div>-->
+                <!--</div>-->
+                
+                <div class="html-top-content" >
+                    
+
+<div class="theme-top-section">
+<header class="theme-main-menu" style="background:#f2f2f2"><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+        <div class="container">
+            <div class="menu-wrapper clearfix mb-3">
+                <div class="logo" style="margin-top:-10px;"><a href="https://www.task2pay.com">
+                                    <img src="https://www.task2pay.com/public/images/logo/img/1578565444.png" alt="Logo"></a>
+                  
+                </div>
+                
+                <ul class="right-widget celarfix">
+                    <li>
+                        <div id="polyglotLanguageSwitcher">
+                            
+                        </div>
+                    </li>
+           
+                                      
+                    <li class="login-button">
+                        <a href="https://www.task2pay.com/auth/google"> Login <i class="flaticon-right-thin"></i></a>
+                    </li>
+                                    </ul> 
+               
+
+                <nav class="navbar navbar-expand-lg" id="mega-menu-holder">
+                    <div class="container">
+                        <button style="background:none;" class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                          <i style="color:black" class="fa fa-bars" aria-hidden="true"></i>
+                        </button>
+                        <div class="collapse navbar-collapse" id="navbarResponsive">
+                          <ul class="navbar-nav" >
+                            
+                            
+                                                            <li class="nav-item">
+                                <a class="nav-link js-scroll-trigger" href="https://www.task2pay.com/auth/google"><span id="hcolor">Login</span></a>
+                              </li>  
+                                                         
+                            <li class="nav-item" id="my_styles">
+                                <a class="nav-link  js-scroll-trigger" href="https://www.task2pay.com/tasks"><span id="hcolor"> Task </span></a>
+                               
+                            </li>
+                              <li class="nav-item">
+                                <a class="nav-link js-scroll-trigger" href="https://www.task2pay.com/wallet"> <span id="hcolor"> Wallet </span></a>
+                              </li>
+                              <li class="nav-item">
+                                <a class="nav-link js-scroll-trigger" href="https://www.task2pay.com/store"><span id="hcolor">Shopping</span></a>
+                              </li>
+                              <li class="nav-item" >
+                                <a class="nav-link js-scroll-trigger" href="https://www.task2pay.com/videos"><span id="hcolor">Video</span></a>
+                              </li>
+                             
+                          </ul>
+                        </div>
+                    </div>
+                </nav>
+
+
+<!---->
+
+
+<!---->
+    
+            </div> 
+        </div> 
+    </header>
+<!-- ^^^^^^^^^^^^^^^^^ Theme Banner ^^^^^^^^^^^^^^^ -->
+<div id="theme-banner" class="theme-banner-one">
+<style>
+    #taskbtn{
+        background: #D49000;
+        color:white;
+        border:2px solid black;
+        border-radius:250px;
+        height:59px;
+        
+   
+    }
+    /*#taskbtn:hover{*/
+    /*    border:2px solid #bfbfbf;*/
+        /*background:#00e6ac;*/
+    /*    background:#27a2fb;*/
+    /*    color:white;*/
+    /*}*/
+</style>
+
+    <img src="https://www.task2pay.com/public/front/images/img/1578574042.png" alt="" class="illustration">
+    
+    <!--<img src="https://www.task2pay.com/public/front/images/icon/img/1578565789.1" alt="" class="icon-shape-one">-->
+    <!--<img src="https://www.task2pay.com/public/front/images/icon/img/1578574571.2.png" alt="" class="icon-shape-two">-->
+    <!--<img src="https://www.task2pay.com/public/front/images/icon/img/1578574531.3.png" alt="" class="icon-shape-three">-->
+    
+    <!--<div class="round-shape-one"></div>-->
+    <!--<div class="round-shape-two"><img src="https://www.task2pay.com/ustmp/images/icon/4.png" alt=""></div> -->
+    <!--<div class="round-shape-three"></div>-->
+    <div class="container" style="margin-top:-50px;">
+         
+        <div class="main-text-wrapper">
+            <div class="container">
+    <div class="container">
+        <div class="container">
+
+
+
+
+
+
+
+
+</div>
+</div>
+</div>            
+            <h3>Task2Pay - Easiest way to Earn Money</h3>
+        
+                            <p>• Making pocket  money is now with help of task2pay website. <br> • Simply register with task2pay and earn pocket money anywhere from the world.</p>   
+                        <ul class="button-group clearfix">
+                <li><a id="taskbtn" href="https://www.task2pay.com/tasks">TASK &nbsp;<i style="padding-left:10px;" class="flaticon-right-thin"></i></a></li>
+                
+            </ul>
+        </div>   
+    </div>
+    
+
+    
+    <div class="container">
+        <div class="stock-market-price">
+            
+        </div> <!-- /.stock-market-price -->
+    </div>
+</div> <!-- /.theme-banner-one -->
+</div>
+
+
+<div class="our-features-one" id="features">
+    <div class="container">
+        <div class="theme-title">
+            <h2>Multiple Task</h2>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-4 col-xs-12">
+                <div class="single-feature">
+                    <div class="icon-box">
+                        <img src="https://www.task2pay.com/public/front/images/icon/img/1578568051.post1" alt="" class="primary-icon">
+                    </div>
+                    <h3>Mobile Apps Download</h3>
+                    <p>Download mobile application for iOS &amp; android device to get coins. you can get coins based on install if you can keep install for 10 days than you will get more coins.</p>
+                </div> <!-- /.single-feature -->
+            </div> <!-- /.col- -->
+            <div class="col-md-4 col-xs-12">
+                <div class="single-feature border-fix">
+                    <div class="icon-box">
+                        <img src="https://www.task2pay.com/public/front/images/icon/img/1578568051.post2" alt="" class="primary-icon">
+                    </div>
+                    <h3>Post &amp; Story</h3>
+                    <p>Download post image from task menu and upload as your post &amp; story to get coins. in this task you will get coins based on story views &amp; post likes.</p>
+                </div> <!-- /.single-feature -->
+            </div> <!-- /.col- -->
+            <div class="col-md-4 col-xs-12">
+                <div class="single-feature">
+                    <div class="icon-box">
+                        <img src="https://www.task2pay.com/public/front/images/icon/img/1578568051.post3" alt="" class="primary-icon">
+                    </div>
+                    <h3>Visit Website</h3>
+                    <p>You can also earn money by simply visiting website. when you visit website you will get coins. if you spend more time than you will get more coins.</p>
+                </div> <!-- /.single-feature -->
+            </div> <!-- /.col- -->
+        </div> <!-- /.row -->
+    </div> <!-- /.container -->
+</div> <!-- /.our-features -->
+
+
+
+<!--
+=====================================================
+    Our Feature Two
+=====================================================
+-->
+
+<!--<div class="our-feature-two" id="services" style="margin-top:-55px;">-->
+<div class="" id="services" style="margin-top:55px;">
+        <div class="theme-title text-center">
+            <h2>How its work ?</h2>
+        </div>
+    <div class="container">
+        <div class="row single-block">
+            <div class="col-lg-6">
+                <div class="text">
+                    <br>
+                    <!--<div class="number">&nbsp;</div>-->
+                    <h3 >1. Complete task</h3>
+                    <p>• There are many task to earn money like mobile app download, social media post, website visit etc. <br>  • Follow instruction &  upload your task we will review your task within 2 working days.</p>
+                    <a href="https://www.task2pay.com/tasks" class="learn-more"><span id="hcolort" >Go to Task <i class="flaticon-right-thin"></i></span></a>
+                </div> <!-- /.text -->
+            </div> <!-- /.col- -->
+            <div class="col-lg-6 img-box"><div><img src="https://www.task2pay.com/public/front/images/img/1578571976.task1_1" alt=""></div></div>
+        </div> <!-- /.row -->
+
+        <div class="row single-block">
+            <div class="col-lg-6 order-lg-last">
+                <div class="text">
+                    <!--<div class="number">02</div>-->
+                    <!--<h2 class="title">2. Collect Coins</h2>-->
+                    <h3>2. Collect Coins</h3>
+                    <p>• We will review your task  & approve your task if you had submit correct information related to task & we will credit your coins to your account.</p>
+                    <a href="https://www.task2pay.com/tasks" class="learn-more"><span id="hcolort" > Get Coins <i class="flaticon-right-thin"></i></span></a>
+                </div> 
+            </div> 
+            <div class="col-lg-6 order-lg-first img-box"><div><img src="https://www.task2pay.com/public/front/images/img/1578571178.task2" alt="" style="margin-top:-100px;"></div></div>
+        </div> 
+
+        <div class="row single-block">
+            <div class="col-lg-6">
+                <div class="text">
+                    <!--<div class="number">03</div>-->
+                    <h3 >3. Withdraw Coins</h3>
+                    <p>• After sufficient coin you can convert it to real money by placing withdraw request.  <br> • when your request submitted successfully it will task take 2-3 working days to processed. mostly we are process money within same day.</p>
+                    <a href="https://www.task2pay.com/wallet" class="learn-more"><span id="hcolort" >Go to Wallet <i class="flaticon-right-thin"></i></span></a>
+                </div> 
+            </div> 
+            <div class="col-lg-6 img-box"><div><img src="https://www.task2pay.com/public/front/images/img/1578571464.task3" alt="" style="margin-top:-30px;"></div></div>
+        </div> 
+    </div> 
+</div> 
+
+ 
+<!--<div class="apps-overview color-one" id="apps-review">-->
+<!--    <div class="overlay-bg" style="background-image:url(ustmp/images/home/bg2.png);">-->
+<!--        <div class="container">-->
+<!--            <div class="inner-wrapper">-->
+<!--                -->
+<!--                <img src="https://www.task2pay.com/public/front/images/img" alt="" class="s8-mockup" data-aos="fade-down" data-aos-duration="2500">-->
+<!--                <img src="https://www.task2pay.com/public/front/images/img" alt="" class="x-mockup" data-aos="fade-up" data-aos-duration="2500">-->
+<!--                <div class="row">-->
+<!--                    <div class="col-lg-5 offset-lg-7">-->
+<!--                        <div class="text">-->
+<!--                            <h3></h3>-->
+<!--                            <h2>MOBILE SITE</h2>-->
+<!--                            <h6>Earn money from ANYWHERE , ANYTIME</h6>-->
+<!--                            <p>You can easy to use in mobile , you can do task through mobile , you can earn money by using mobile</p>-->
+<!--                            -->
+<!--                        </div> -->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div> -->
+<!--        </div>-->
+<!--    </div> -->
+<!--</div> -->
+
+
+
+<!--<div class="theme-counter">-->
+<!--    <div class="container">-->
+<!--        <div class="bg-image">-->
+<!--            <div class="row theme-title">-->
+<!--                -->
+<!--            </div>-->
+
+<!--            <div class="counter-wrapper">-->
+<!--                <div class="row">-->
+<!--                    <div class="col-sm-4">-->
+                       
+<!--                    </div>-->
+<!--                    <div class="col-sm-4">-->
+<!--                        <h2 class="number"><span class="timer" data-from="0" data-to="52864" data-speed="1200" data-refresh-interval="5"></span></h2>-->
+<!--                        <p>Active Users</p>-->
+<!--                    </div>-->
+<!--                    <div class="col-sm-4">-->
+                       
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--        </div> -->
+<!--    </div> -->
+<!--</div> -->
+
+
+
+    
+
+
+<!--
+=====================================================
+    Partner Slider
+=====================================================
+-->
+
+
+
+
+
+  
+                </div>
+                <button class="scroll-top tran3s color-one-bg" style="color:#fff;background:#27a2fb">
+                    <i class="fa fa-long-arrow-up" aria-hidden="true"></i>
+                </button>
+            </div>
+            
+        </main>
+    <!--<footer class="theme-footer">-->
+<!--    <div class="container">-->
+<!--        <div class="inner-wrapper">-->
+<!--            <div class="bottom-footer clearfix">-->
+<!--                <div class="col-lg-4 col-sm-6 footer-logo">-->
+<!--                        -->
+<!--                        <div class="logo"><a href="https://www.task2pay.com"><img src="https://www.task2pay.com/public/images/logo/img/1578565444.png" alt="Logo"></a></div>-->
+<!--                        <a style="color:#27a2fb" href="https://www.task2pay.com/send" class="email">support@task2pay.com</a>-->
+<!--                        <a href="#" class="mobile"></a>-->
+<!--                        -->
+<!--                    </div>-->
+<!--                <ul>-->
+<!--                    <li><a href="#"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>-->
+<!--                    <li>-->
+                        <!--<a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a>-->
+<!--                    </li>-->
+<!--                    <li><a href="#"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>-->
+<!--                </ul>-->
+<!--            </div> -->
+<!--        </div>-->
+<!--    </div> -->
+<!--</footer>-->
+
+
+
+
+<!---->
+<!--<footer class="theme-footer" style="background:#f2f2f2">-->
+<!--    <div class="container">-->
+<!--        <div class="">-->
+<!--            <div class="bottom-footer clearfix">-->
+<!--                <div class="col-lg-4 col-sm-6 footer-logo">-->
+<!--                        -->
+<!--                        <div class="logo"><a href="https://www.task2pay.com"><img src="https://www.task2pay.com/public/images/logo/img/1578565444.png" alt="Logo"></a></div>-->
+<!--                        <a style="color:black" href="mailto:support@task2pay.com" class="email"><h4> support@task2pay.com</h4></a>-->
+<!--                        <br>-->
+<!--                        <a href="#" class="mobile"></a>-->
+<!--                        -->
+<!--                    </div>-->
+<!--                <ul>-->
+<!--                    <li><a target="_black" href="https://www.facebook.com/playearnfree/"><i class="fa fa-facebook" aria-hidden="true"></i></a></li>-->
+<!--                    <li>-->
+                        <!--<a href="#"><i class="fa fa-twitter" aria-hidden="true"></i></a>-->
+<!--                    </li>-->
+<!--                    <li><a target="_black" href="https://www.instagram.com/earnbossreward/"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>-->
+<!--                </ul>-->
+<!--            </div> -->
+<!--        </div>-->
+<!--    </div> -->
+<!--</footer>-->
+
+
+<style>
+footer {
+   left: 0;
+   bottom: 0;
+   width: 100%;
+   background-color: #f2f2f2;
+   color: black;
+   text-align: center;
+   padding-bottom:15px;
+}
+</style>
+
+
+<!--<div class="footer">-->
+  
+<!--                <div class="container">-->
+<!--                    <div class="row">-->
+<!--                        <div class="col-lg-4 col-sm-8 footer-logo">-->
+<!--                        -->
+<!--                        <div class="logo"><a href="https://www.task2pay.com"><img src="https://www.task2pay.com/public/images/logo/img/1578565444.png" alt="Logo"></a></div>-->
+<!--                        <a style="color:black" href="mailto:support@task2pay.com" class="email"><h4> support@task2pay.com</h4></a>-->
+<!--                        <br>-->
+<!--                        <a href="#" class="mobile"></a>-->
+<!--                        -->
+<!--                        </div>-->
+<!--                        <div class="col-lg-8 col-sm-12 ">-->
+<!--                            <div class="container">-->
+<!--                                <div class="row">-->
+<!--                                    <div class="col">dfs</div>-->
+<!--                                    <div class="col">dfs</div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--</div>-->
+
+<!-- Footer -->
+ <footer class="page-footer font-small blue pb-2">
+
+  <!-- Footer Links -->
+  <div class="container-fluid text-center text-md-left">
+<div class="container">
+
+    <div class="row">
+
+      <div class="col-md-5 mt-md-0 mt-2">
+        <h5 class="text-uppercase"><a href="https://www.task2pay.com"><img src="https://www.task2pay.com/public/images/logo/img/1578565444.png" alt="Logo"></a></h5>
+        <a style="color:black" href="mailto:support@task2pay.com" ><h4> support@task2pay.com</h4></a>
+
+      </div>
+      <!-- Grid column -->
+
+      <!--<hr class="clearfix w-100 d-md-none pb-1">-->
+
+      <!-- Grid column -->
+      <div class="col-md-3 mb-md-0 ">
+
+ 
+      </div>
+
+      <div class="col-md-4 mb-md-0  text-center pt-3" >
+
+
+
+        <ul class="list-unstyled" >
+          <li><a target="_black" href="https://www.facebook.com/playearnfree/"><i class="fa fa-facebook " style="font-size: 1.5em;" aria-hidden="true"></i></a> &nbsp; <a target="_black" href="https://www.instagram.com/earnbossreward/"><i class="fa fa-instagram " style="font-size: 1.5em;" aria-hidden="true"></i></a></li>
+          <!--<li><a target="_black" href="https://www.instagram.com/earnbossreward/"><i class="fa fa-instagram" aria-hidden="true"></i></a></li>-->
+        </ul>
+
+        <p class="copyright pt-2">&copy; 2018 <a href=" https://www.task2pay.com/">Task2pay</a> All Right Reserved</p>
+
+      </div>
+
+
+    </div>
+
+</div>
+  </div>
+
+
+</footer>
+<!-- Footer -->
+
+<!-- chat module -->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/5e578311a89cda5a188831bd/default';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!-- chat module -->
+<!-- The core Firebase JS SDK is always required and must be listed first -->
+<script src="https://www.gstatic.com/firebasejs/7.9.1/firebase-app.js"></script>
+<!-- TODO: Add SDKs for Firebase products that you want to use
+     https://firebase.google.com/docs/web/setup#available-libraries -->
+<script src="https://www.gstatic.com/firebasejs/7.9.1/firebase-analytics.js"></script>
+<script>
+  // Your web app's Firebase configuration
+  var firebaseConfig = {
+    apiKey: "AIzaSyCfbmYlE_cqhdzLkICO-oU8-vlKhGvB9m4",
+    authDomain: "task2pay-analytic.firebaseapp.com",
+    databaseURL: "https://task2pay-analytic.firebaseio.com",
+    projectId: "task2pay-analytic",
+    storageBucket: "task2pay-analytic.appspot.com",
+    messagingSenderId: "383759719978",
+    appId: "1:383759719978:web:1ba16cf14e5901c9ad6d53",
+    measurementId: "G-6R11DXFNW8"
+  };
+  // Initialize Firebase
+  firebase.initializeApp(firebaseConfig);
+  firebase.analytics();
+</script>
+
+<script src="https://cdn.ckeditor.com/4.13.1/standard-all/ckeditor.js"></script>
+    <script>
+        CKEDITOR.replace( 'editor' );
+    </script>
+    
+    
+    <script>
+        const inpFile = document.getElementById("inpFile");
+        const previewContainer = document.getElementById("imagePreview");
+        const previewImage = previewContainer.querySelector(".image-preview__image");
+        const previewDefaultText = previewContainer.querySelector(".image-preview__default-text");
+  
+        inpFile.addEventListener("change", function(){
+          const file = this.files[0];
+          // console.log(file);
+          if (file) {
+            const reader = new FileReader();
+  
+            previewDefaultText.style.display = "none";
+            previewImage.style.display = "block";
+            // previewImage.style.float = "";
+            previewImage.style.margin = "auto";
+            previewImage.style.width = "auto";
+            // previewImage.style.height = "160px";
+
+  
+            reader.addEventListener("load", function(){
+            console.log(this);
+            previewImage.setAttribute("src", this.result);
+          });
+  
+          reader.readAsDataURL(file);
+          } 
+  
+        });
+  
+      </script>
+      <script>
+        const inpFile2 = document.getElementById("inpFile2");
+        const previewContainer2 = document.getElementById("imagePreview2");
+        const previewImage2 = previewContainer2.querySelector(".image-preview__image2");
+        const previewDefaultText2 = previewContainer2.querySelector(".image-preview__default-text2");
+  
+        inpFile2.addEventListener("change", function(){
+          const file = this.files[0];
+          // console.log(file);
+          if (file) {
+            const reader = new FileReader();
+  
+            previewDefaultText2.style.display = "none";
+            previewImage2.style.display = "block";
+            
+  
+            reader.addEventListener("load", function(){
+            console.log(this);
+            previewImage2.setAttribute("src", this.result);
+          });
+  
+          reader.readAsDataURL(file);
+          } 
+  
+        });
+  
+      </script>
+      <script>
+        const inpFile3 = document.getElementById("inpFile3");
+        const previewContainer3 = document.getElementById("imagePreview3");
+        const previewImage3 = previewContainer3.querySelector(".image-preview__image3");
+        const previewDefaultText3 = previewContainer3.querySelector(".image-preview__default-text3");
+  
+        inpFile3.addEventListener("change", function(){
+          const file = this.files[0];
+          // console.log(file);
+          if (file) {
+            const reader = new FileReader();
+  
+            previewDefaultText3.style.display = "none";
+            previewImage3.style.display = "block";
+  
+            reader.addEventListener("load", function(){
+            console.log(this);
+            previewImage3.setAttribute("src", this.result);
+          });
+  
+          reader.readAsDataURL(file);
+          } 
+  
+        });
+  
+      </script>
+    
+    
+    <script src="https://js.pusher.com/5.0/pusher.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script>
+        var receiver_id = '';
+        var my_id = "";
+        $(document).ready(function(){
+
+            // ajax setup form csrf token
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+
+            // Enable pusher logging - don't include this in production
+            Pusher.logToConsole = true;
+
+            var pusher = new Pusher('d6b1f29f4160efb5fa3c', {
+            cluster: 'ap2',
+            forceTLS: true
+            });
+
+            var channel = pusher.subscribe('my-channel');
+            channel.bind('my-event', function(data) {
+            // alert(JSON.stringify(data));
+            if (my_id == data.from) {
+                $('#' + data.to).click();
+            } else if (my_id == data.to) {
+                if (receiver_id == data.from) {
+                    // if receiver is selected, reload the selected user ...
+                    $('#' + data.from).click();
+                } else {
+                    // if receiver is not seleted, add notification for that user
+                    var pending = parseInt($('#' + data.from).find('.pending').html());
+                    if (pending) {
+                        $('#' + data.from).find('.pending').html(pending + 1);
+                    } else {
+                        $('#' + data.from).append('<span class="pending">1</span>');
+                    }
+                }
+            }
+            });
+
+            $('.user').click(function(){
+                $('.user').removeClass('active');
+                $(this).addClass('active');
+                receiver_id = $(this).attr('id');
+                $.ajax({
+                    type : "get",
+                    url : "chat/message/" + receiver_id,
+                    data : "",
+                    cache: false,
+                    success: function(data){
+                        // alert(data);
+                        $('#messages').html(data);
+                        scrollToBottomFunc();
+                    }
+                });
+            });
+            
+            $(document).on('keyup', '.input-text input', function (e) {
+                var message = $(this).val();
+                // check if enter key is pressed and message is not null also receiver is selected
+                if (e.keyCode == 13 && message != '' && receiver_id != '') {
+                    $(this).val(''); // while pressed enter text box will be empty
+                    var datastr = "receiver_id=" + receiver_id + "&message=" + message;
+                    $.ajax({
+                        type: "POST",
+                        url: "message", // need to create this post route
+                        data: datastr,
+                        cache: false,
+                        success: function (data) {
+                        },
+                        error: function (jqXHR, status, err) {
+                        },
+                        complete: function () {
+                            scrollToBottomFunc();
+                        }
+                    })
+                }
+            });
+
+        });
+
+
+        // make a function to scroll down auto
+        function scrollToBottomFunc() {
+        $('.message-wrapper').animate({
+            scrollTop: $('.message-wrapper').get(0).scrollHeight
+        }, 50);
+    }
+    </script>
+<!-- jQuery -->
+		<script src="https://www.task2pay.com/ustmp/vendor/jquery.2.2.3.min.js"></script>
+		<!-- Popper js -->
+		<script src="https://www.task2pay.com/ustmp/vendor/popper.js/popper.min.js"></script>
+		<!-- Bootstrap JS -->
+		<script src="https://www.task2pay.com/ustmp/vendor/bootstrap/js/bootstrap.min.js"></script>
+
+		<!-- Vendor js _________ -->
+		<!-- Plugin JavaScript -->
+    	<script src="https://www.task2pay.com/ustmp/vendor/jquery-easing/jquery.easing.min.js"></script>
+		<!-- Language Stitcher -->
+		<script src="https://www.task2pay.com/ustmp/vendor/language-switcher/jquery.polyglot.language.switcher.js"></script>
+		<!-- js count to -->
+		<script src="https://www.task2pay.com/ustmp/vendor/jquery.appear.js"></script>
+		<script src="https://www.task2pay.com/ustmp/vendor/jquery.countTo.js"></script>
+		<!-- Fancybox -->
+		<script src="https://www.task2pay.com/ustmp/vendor/fancybox/dist/jquery.fancybox.min.js"></script>
+		<!-- owl Carousel -->
+		<script src="https://www.task2pay.com/ustmp/vendor/owl-carousel/owl.carousel.min.js"></script>
+		<!-- AOS js -->
+		<script src="https://www.task2pay.com/ustmp/vendor/aos-next/dist/aos.js"></script>
+
+
+
+		<!-- Theme js -->
+		<script src="https://www.task2pay.com/ustmp/js/theme.js"></script>
+    </div>
+</body>
+</html>

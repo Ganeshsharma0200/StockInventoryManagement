@@ -1,0 +1,15 @@
+Business Name: Joy Macrons
+Website: https://www.joymacarons.com/location/joy-macarons-oak-cliff/
+Emails: hello@joymacarons.com
+
+AI Studio URL:
+https://aistudio.google.com/prompts/new_chat
+
+Workflow:
+1. Paste 01_prompt_business_description.txt into AI Studio.
+2. Copy the business description result.
+3. Paste that description into 02_prompt_jingle_options.txt where the placeholder appears.
+4. Paste Prompt 2 into AI Studio and choose Option 1, 2, or 3.
+5. Paste the matching 03/04/05 reply file to get the full jingle.
+6. Paste business description and final lyrics into 06_prompt_sales_email_template.txt.
+7. Paste Prompt 3 into AI Studio for email and payment page copy.

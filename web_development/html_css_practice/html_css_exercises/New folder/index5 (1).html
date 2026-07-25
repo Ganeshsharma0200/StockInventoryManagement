@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table,
+        th,
+        td {
+            border: 2px solid black;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 10px;
+        }
+
+        .name {
+            background-color: #d79100;
+        }
+
+        .link {
+            text-decoration: none;
+            color: black;
+        }
+
+
+        a {
+            text-decoration: none;
+        }
+
+        h1 {
+            text-align: center;
+        }
+        .Registrationf {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url('logo.jpg');
+            background-repeat: repeat;
+            column-span: 4;
+        }
+
+        form {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            width:70%;
+        }
+
+        label {
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
+        .checkbox-group label,
+        .checkbox-group input {
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        button {
+            background-color: #4caf50;
+            color: #fff;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #45a049;
+            size: 2px;
+        }
+
+        /* Validation Error Styles */
+        .error {
+            color: #ff0000;
+            font-size: 12px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+
+        /* Additional Style */
+        #loginLink {
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <table border="soid" style="height: 500; width: 100%;">
+        <tr>
+            <th class="name"><img
+                    src="https://images.crunchbase.com/image/upload/c_lpad,f_auto,q_auto:eco,dpr_1/ifm95ejwubtwlybduzgh"
+                    alt=" RKGIT LOGO" width="100px" align="center"></th>
+            <th colspan="4" class="name">
+                <h1 align="center" style="color:#3939d8" class="name">Raj Kumar Goel institute of technology</h1>
+            </th>
+        </tr>
+        <tr>
+            <th ><a href="index.html" class="link"> HOME</a></th>
+            <th> <a href="index2.html" class="link">Login</a></th>
+            <th><a href="index5.html" class="link">Registration</a></th>
+            <th> <a href="index3.html" class="link">Catalogue</a></th>
+            <th><a href="index4.html" class="link">Cart</a></th>
+        </tr>
+        <tr>
+            <td >CSE <br>ECE <br>EEE <br>CIVIL <br></td>
+            <td  colspan="4" >
+                <section class="Registrationf">
+    <form id="registrationForm" onsubmit="return validateForm()">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+        <div class="error" id="nameError"></div>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <div class="error" id="passwordError"></div>
+
+        <label for="email">E-mail:</label>
+        <input type="text" id="email" name="email" required>
+        <div class="error" id="emailError"></div>
+
+        <label for="phone">Phone Number:</label>
+        <input type="text" id="phone" name="phone" required>
+        <div class="error" id="phoneError"></div>
+
+        <div class="checkbox-group">
+            <label>Sex:</label>
+            <input type="checkbox" id="male" name="sex" value="male"><label for="male">Male</label>
+            <input type="checkbox" id="female" name="sex" value="female">
+            <label for="female">Female</label>
+        </div>
+
+        <label for="dob">Date of Birth:</label>
+        <input type="date" id="dob" name="dob" required>
+        <div class="error" id="dobError"></div>
+
+        <div class="checkbox-group">
+            <label>Languages known:</label>
+            <input type="checkbox" id="english" name="language" value="english">
+            <label for="english">English</label>
+            <input type="checkbox" id="telugu" name="language" value="telugu">
+            <label for="telugu">Telugu</label>
+            <input type="checkbox" id="hindi" name="language" value="hindi">
+            <label for="hindi">Hindi</label>
+            <input type="checkbox" id="tamil" name="language" value="tamil">
+            <label for="tamil">Tamil</label>
+        </div>
+
+        <label for="address">Address:</label>
+        <textarea id="address" name="address" rows="4" required></textarea>
+        <div class="error" id="addressError"></div>
+
+        <button type="submit">Register</button>
+        <button type="reset">Reset</button>
+
+        <div id="loginLink">
+            <p>Already registered? <a href="index2.html">Move to login</a></p>
+        </div>
+    </form>
+
+    <script>
+        function validateForm() {
+            var name = document.getElementById('name').value;
+            var password = document.getElementById('password').value;
+            var email = document.getElementById('email').value;
+            var phone = document.getElementById('phone').value;
+            var dob = document.getElementById('dob').value;
+            var address = document.getElementById('address').value;
+
+            var nameError = document.getElementById('nameError');
+            var passwordError = document.getElementById('passwordError');
+            var emailError = document.getElementById('emailError');
+            var phoneError = document.getElementById('phoneError');
+            var dobError = document.getElementById('dobError');
+            var addressError = document.getElementById('addressError');
+
+            var namePattern = /^[a-zA-Z ]{6,}$/;
+            var passwordPattern = /^.{6,}$/;
+            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            var phonePattern = /^\d{10}$/;
+
+            nameError.innerHTML = "";
+            passwordError.innerHTML = "";
+            emailError.innerHTML = "";
+            phoneError.innerHTML = "";
+            dobError.innerHTML = "";
+            addressError.innerHTML = "";
+
+            if (!namePattern.test(name)) {
+                nameError.innerHTML = "Name should contain alphabet characters and length should be at least 6 characters.";
+                return false;
+            }
+
+            if (!passwordPattern.test(password)) {
+                passwordError.innerHTML = "Password should be at least 6 characters long.";
+                return false;
+            }
+
+            if (!emailPattern.test(email)) {
+                emailError.innerHTML = "Invalid email format. Please use name@domain.com.";
+                return false;
+            }
+
+            if (!phonePattern.test(phone)) {
+                phoneError.innerHTML = "Phone Number should contain 10 digits only.";
+                return false;
+            }
+
+            if (!dob) {
+                dobError.innerHTML = "Please select a valid date of birth.";
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+</section>
+
+            </td>
+        </tr>
+    </table>
+</body>
+
+</html>

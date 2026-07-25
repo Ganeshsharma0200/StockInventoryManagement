@@ -1,0 +1,25 @@
+# Controls
+
+- `I`: idle
+- `L`: listening state
+- `H`: thinking state
+- `T`: talking state
+- `W`: waving state
+- `G`: walking state
+- `P`: play `assets/voice.wav` and switch to talking
+- `M`: switch between dummy avatar and real model
+- `B`: toggle real rig/bone overlay
+- `K`: toggle safe real animation on/off
+- `+` / `-`: adjust real model scale
+- `A` / `D`: rotate real model
+- Numpad `4` / `6`: move real model left / right
+- Numpad `8` / `2`: move real model forward / back
+- Numpad `7` / `9`: move real model up / down
+- Numpad `1` / `3`: rotate real model left / right
+- `PageUp` / `PageDown`: pitch real model up / down
+- `Insert` / `Delete`: roll real model left / right
+- Numpad `5` or `Home`: reset real model transform
+- Arrow keys: rotate camera
+- Mouse wheel: zoom camera
+- `R`: reset camera
+- `Esc`: exit

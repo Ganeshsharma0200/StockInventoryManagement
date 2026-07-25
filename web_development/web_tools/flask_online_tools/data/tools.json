@@ -1,0 +1,781 @@
+{
+  "categories": [
+    {
+      "slug": "writing",
+      "name": "Writing Tool",
+      "icon": "W",
+      "description": "Text counting, formatting and cleaning tools."
+    },
+    {
+      "slug": "seo",
+      "name": "SEO Tool",
+      "icon": "S",
+      "description": "Metadata, keyword and search-friendly content tools."
+    },
+    {
+      "slug": "developer",
+      "name": "Developer Tool",
+      "icon": "D",
+      "description": "Formatters, encoders and generators for coding work."
+    },
+    {
+      "slug": "calculator",
+      "name": "Calculator Tool",
+      "icon": "C",
+      "description": "Daily calculators for age, BMI, percentages, loans and project budgets."
+    },
+    {
+      "slug": "student",
+      "name": "Student Tool",
+      "icon": "ST",
+      "description": "Study, CGPA, timer and typing helpers."
+    },
+    {
+      "slug": "report",
+      "name": "Report Tool",
+      "icon": "R",
+      "description": "Final year project report, synopsis, citation and viva helpers."
+    },
+    {
+      "slug": "business",
+      "name": "Business Tool",
+      "icon": "B",
+      "description": "Invoice, resume, letter and marketing helpers."
+    },
+    {
+      "slug": "image",
+      "name": "Image Tool",
+      "icon": "IM",
+      "description": "Browser-side image conversion, resizing and Base64 helpers."
+    },
+    {
+      "slug": "pdf",
+      "name": "PDF Tool",
+      "icon": "PDF",
+      "description": "Lightweight PDF checking and file utility tools that run in the browser."
+    }
+  ],
+  "tools": [
+    {
+      "slug": "word-counter",
+      "name": "Word Counter",
+      "category": "writing",
+      "kind": "word-counter",
+      "icon": "WC",
+      "title": "Free Word Counter Online - Count Words and Characters",
+      "description": "Count words, characters, sentences, paragraphs, reading time and speaking time instantly.",
+      "keywords": "word counter, character counter, online word counter, free word counter",
+      "features": ["Counts words and characters", "Counts sentences and paragraphs", "Reading and speaking time", "Copy and clear buttons"],
+      "faqs": [["Does it store text?", "No. Counting runs in your browser."], ["Is it free?", "Yes, this tool is free."]]
+    },
+    {
+      "slug": "character-counter",
+      "name": "Character Counter",
+      "category": "writing",
+      "kind": "character-counter",
+      "icon": "CC",
+      "title": "Free Character Counter Online",
+      "description": "Count total characters, characters without spaces, spaces, words and lines.",
+      "keywords": "character counter, count characters, text counter",
+      "features": ["Total character count", "Characters without spaces", "Space count", "Line count"],
+      "faqs": [["Can it check meta descriptions?", "Yes, it is useful for SEO titles and descriptions."]]
+    },
+    {
+      "slug": "case-converter",
+      "name": "Case Converter",
+      "category": "writing",
+      "kind": "case-converter",
+      "icon": "CA",
+      "title": "Free Case Converter Online",
+      "description": "Convert text to uppercase, lowercase, title case, sentence case and inverse case.",
+      "keywords": "case converter, uppercase, lowercase, title case",
+      "features": ["Uppercase", "Lowercase", "Title case", "Inverse case"],
+      "faqs": [["Can it create title case?", "Yes, use the Title Case button."]]
+    },
+    {
+      "slug": "sentence-counter",
+      "name": "Sentence Counter",
+      "category": "writing",
+      "kind": "sentence-counter",
+      "icon": "SC",
+      "title": "Free Sentence Counter Online",
+      "description": "Count sentences, words and average words per sentence.",
+      "keywords": "sentence counter, readability, count sentences",
+      "features": ["Sentence count", "Word count", "Average sentence length", "Useful for report writing"],
+      "faqs": [["Which punctuation is counted?", "Periods, question marks and exclamation marks are checked."]]
+    },
+    {
+      "slug": "remove-duplicate-lines",
+      "name": "Remove Duplicate Lines",
+      "category": "writing",
+      "kind": "duplicate-lines",
+      "icon": "DL",
+      "title": "Remove Duplicate Lines Online",
+      "description": "Remove duplicate lines from lists while keeping the original order.",
+      "keywords": "remove duplicate lines, unique lines, text cleaner",
+      "features": ["Keeps original order", "Optional empty line trimming", "Counts removed lines"],
+      "faqs": [["Does it sort lines?", "No, it only removes duplicates."]]
+    },
+    {
+      "slug": "text-reverser",
+      "name": "Text Reverser",
+      "category": "writing",
+      "kind": "text-reverser",
+      "icon": "TR",
+      "title": "Free Text Reverser Online",
+      "description": "Reverse full text, word order or each word separately.",
+      "keywords": "text reverser, reverse words, reverse text",
+      "features": ["Reverse text", "Reverse word order", "Reverse each word"],
+      "faqs": [["Can it reverse each word?", "Yes, choose Reverse Each Word."]]
+    },
+    {
+      "slug": "slug-generator",
+      "name": "Slug Generator",
+      "category": "writing",
+      "kind": "slug-generator",
+      "icon": "SG",
+      "title": "Free URL Slug Generator Online",
+      "description": "Convert titles into clean lowercase URL slugs.",
+      "keywords": "slug generator, seo slug, url slug",
+      "features": ["Lowercase output", "Removes special characters", "Hyphen separator"],
+      "faqs": [["What is a slug?", "A slug is the readable part of a URL."]]
+    },
+    {
+      "slug": "keyword-density-checker",
+      "name": "Keyword Density Checker",
+      "category": "seo",
+      "kind": "keyword-density",
+      "icon": "KD",
+      "title": "Free Keyword Density Checker Online",
+      "description": "Find repeated words and keyword density from any text.",
+      "keywords": "keyword density checker, seo keyword tool",
+      "features": ["Top keywords", "Frequency count", "Density percentage", "Stop-word filtering"],
+      "faqs": [["Is keyword density enough for SEO?", "No, use it as one small writing quality signal."]]
+    },
+    {
+      "slug": "readability-checker",
+      "name": "Readability Checker",
+      "category": "writing",
+      "kind": "readability",
+      "icon": "RD",
+      "title": "Free Readability Checker Online",
+      "description": "Estimate readability score, sentence length and writing difficulty.",
+      "keywords": "readability checker, writing checker, readability score",
+      "features": ["Reading score", "Average sentence length", "Long word count", "Simple writing tips"],
+      "faqs": [["Is this a full grammar checker?", "No, it gives readability estimates and writing signals."]]
+    },
+    {
+      "slug": "meta-title-checker",
+      "name": "Meta Title Checker",
+      "category": "seo",
+      "kind": "meta-checker",
+      "icon": "MT",
+      "title": "Free Meta Title Checker Online",
+      "description": "Check meta title length and SEO-friendly title quality.",
+      "keywords": "meta title checker, seo title checker",
+      "config": {"label": "Meta title", "min": 35, "max": 60},
+      "features": ["Length check", "SEO range hint", "Character counter"],
+      "faqs": [["What is a good title length?", "Usually around 35 to 60 characters is a practical range."]]
+    },
+    {
+      "slug": "meta-description-checker",
+      "name": "Meta Description Checker",
+      "category": "seo",
+      "kind": "meta-checker",
+      "icon": "MD",
+      "title": "Free Meta Description Checker Online",
+      "description": "Check meta description length and preview readiness.",
+      "keywords": "meta description checker, seo description checker",
+      "config": {"label": "Meta description", "min": 120, "max": 160},
+      "features": ["Character length", "SEO range hint", "Writing status"],
+      "faqs": [["What is a good description length?", "A practical range is usually around 120 to 160 characters."]]
+    },
+    {
+      "slug": "robots-txt-generator",
+      "name": "Robots.txt Generator",
+      "category": "seo",
+      "kind": "robots-generator",
+      "icon": "RB",
+      "title": "Free Robots.txt Generator Online",
+      "description": "Generate a simple robots.txt file with sitemap URL.",
+      "keywords": "robots txt generator, seo robots file",
+      "features": ["Allow all template", "Sitemap line", "Copy output"],
+      "faqs": [["Should every site have robots.txt?", "It is recommended for crawler instructions and sitemap discovery."]]
+    },
+    {
+      "slug": "json-formatter",
+      "name": "JSON Formatter",
+      "category": "developer",
+      "kind": "json-formatter",
+      "icon": "JS",
+      "title": "Free JSON Formatter Online",
+      "description": "Format, minify and validate JSON with error messages.",
+      "keywords": "json formatter, json validator, minify json",
+      "features": ["Pretty format", "Minify", "Validate", "Download output"],
+      "faqs": [["Does it validate JSON?", "Yes, invalid JSON shows an error message."]]
+    },
+    {
+      "slug": "base64-encoder-decoder",
+      "name": "Base64 Encoder/Decoder",
+      "category": "developer",
+      "kind": "base64",
+      "icon": "B64",
+      "title": "Free Base64 Encoder and Decoder Online",
+      "description": "Encode text to Base64 and decode Base64 back to text.",
+      "keywords": "base64 encoder, base64 decoder",
+      "features": ["Text to Base64", "Base64 to text", "UTF-8 support"],
+      "faqs": [["Is Base64 encryption?", "No, Base64 is encoding only."]]
+    },
+    {
+      "slug": "url-encoder-decoder",
+      "name": "URL Encoder/Decoder",
+      "category": "developer",
+      "kind": "url-codec",
+      "icon": "URL",
+      "title": "Free URL Encoder and Decoder Online",
+      "description": "Encode and decode URLs and query strings.",
+      "keywords": "url encoder, url decoder",
+      "features": ["Encode URL", "Decode URL", "Copy output"],
+      "faqs": [["Why encode a URL?", "Encoding makes special characters safe inside URLs."]]
+    },
+    {
+      "slug": "uuid-generator",
+      "name": "UUID Generator",
+      "category": "developer",
+      "kind": "uuid",
+      "icon": "ID",
+      "title": "Free UUID Generator Online",
+      "description": "Generate random UUID values for testing and development.",
+      "keywords": "uuid generator, random id generator",
+      "features": ["Generate one or many UUIDs", "Copy output", "Browser-based"],
+      "faqs": [["What is a UUID?", "A UUID is a unique identifier commonly used in software systems."]]
+    },
+    {
+      "slug": "timestamp-converter",
+      "name": "Timestamp Converter",
+      "category": "developer",
+      "kind": "timestamp",
+      "icon": "TS",
+      "title": "Free Timestamp Converter Online",
+      "description": "Convert Unix timestamps to readable dates and back.",
+      "keywords": "timestamp converter, unix time converter",
+      "features": ["Timestamp to date", "Date to timestamp", "Local time output"],
+      "faqs": [["What is Unix time?", "Unix time counts seconds since January 1, 1970 UTC."]]
+    },
+    {
+      "slug": "color-converter",
+      "name": "HEX RGB Color Converter",
+      "category": "developer",
+      "kind": "color-converter",
+      "icon": "HX",
+      "title": "Free HEX to RGB Converter Online",
+      "description": "Convert HEX color codes to RGB and RGB to HEX.",
+      "keywords": "hex to rgb, rgb to hex, color converter",
+      "features": ["HEX to RGB", "RGB to HEX", "Color preview"],
+      "faqs": [["Can I preview the color?", "Yes, the selected color is previewed in the tool."]]
+    },
+    {
+      "slug": "age-calculator",
+      "name": "Age Calculator",
+      "category": "calculator",
+      "kind": "age-calculator",
+      "icon": "AG",
+      "title": "Free Age Calculator Online",
+      "description": "Calculate age in years, months, days and next birthday countdown.",
+      "keywords": "age calculator, date of birth calculator",
+      "features": ["Exact age", "Total days", "Next birthday countdown"],
+      "faqs": [["Can I calculate from date of birth?", "Yes, select the birth date and calculate."]]
+    },
+    {
+      "slug": "bmi-calculator",
+      "name": "BMI Calculator",
+      "category": "calculator",
+      "kind": "bmi-calculator",
+      "icon": "BM",
+      "title": "Free BMI Calculator Online",
+      "description": "Calculate BMI from height and weight with category.",
+      "keywords": "bmi calculator, body mass index",
+      "features": ["BMI score", "Category result", "Health disclaimer"],
+      "faqs": [["Is BMI medical advice?", "No, it is a general estimate only."]]
+    },
+    {
+      "slug": "percentage-calculator",
+      "name": "Percentage Calculator",
+      "category": "calculator",
+      "kind": "percentage-calculator",
+      "icon": "PC",
+      "title": "Free Percentage Calculator Online",
+      "description": "Calculate X percent of Y, percentage share and percentage change.",
+      "keywords": "percentage calculator, percent calculator",
+      "features": ["X percent of Y", "X is what percent of Y", "Percentage change"],
+      "faqs": [["Can it calculate increase?", "Yes, enter old and new values."]]
+    },
+    {
+      "slug": "emi-calculator",
+      "name": "EMI Calculator",
+      "category": "calculator",
+      "kind": "emi-calculator",
+      "icon": "EMI",
+      "title": "Free EMI Calculator Online",
+      "description": "Calculate monthly EMI, total interest and total payment.",
+      "keywords": "emi calculator, loan calculator",
+      "features": ["Monthly EMI", "Total interest", "Total payment"],
+      "faqs": [["What is EMI?", "EMI is the fixed monthly payment made toward a loan."]]
+    },
+    {
+      "slug": "project-budget-calculator",
+      "name": "Project Budget Calculator",
+      "category": "calculator",
+      "kind": "budget-calculator",
+      "icon": "PB",
+      "title": "Free Project Budget Calculator for Students",
+      "description": "Calculate final year project budget with hardware, software, printing, travel and extra costs.",
+      "keywords": "project budget calculator, final year project cost",
+      "features": ["Budget breakup", "Total project cost", "Report-ready output"],
+      "faqs": [["Can I use it in a report?", "Yes, copy the generated budget summary into your report draft."]]
+    },
+    {
+      "slug": "cgpa-to-percentage",
+      "name": "CGPA to Percentage",
+      "category": "student",
+      "kind": "cgpa-percentage",
+      "icon": "CG",
+      "title": "Free CGPA to Percentage Calculator",
+      "description": "Convert CGPA to percentage using a configurable multiplier.",
+      "keywords": "cgpa to percentage, student calculator",
+      "features": ["Configurable multiplier", "Instant result", "Copy output"],
+      "faqs": [["Which formula should I use?", "Use your university formula. The default multiplier is 9.5."]]
+    },
+    {
+      "slug": "percentage-to-cgpa",
+      "name": "Percentage to CGPA",
+      "category": "student",
+      "kind": "percentage-cgpa",
+      "icon": "PG",
+      "title": "Free Percentage to CGPA Calculator",
+      "description": "Convert percentage to CGPA using a configurable divisor.",
+      "keywords": "percentage to cgpa, cgpa calculator",
+      "features": ["Configurable divisor", "Instant result", "Copy output"],
+      "faqs": [["Is the formula universal?", "No, check your college or university conversion rule."]]
+    },
+    {
+      "slug": "study-timer",
+      "name": "Study Timer",
+      "category": "student",
+      "kind": "study-timer",
+      "icon": "TM",
+      "title": "Free Study Timer Online",
+      "description": "Run a simple study timer with focus and break minutes.",
+      "keywords": "study timer, pomodoro timer, student timer",
+      "features": ["Focus timer", "Break timer", "Session status"],
+      "faqs": [["Does it work offline?", "The timer runs in your browser after the page loads."]]
+    },
+    {
+      "slug": "typing-speed-test",
+      "name": "Typing Speed Test",
+      "category": "student",
+      "kind": "typing-test",
+      "icon": "TY",
+      "title": "Free Typing Speed Test Online",
+      "description": "Practice typing and calculate words per minute and accuracy.",
+      "keywords": "typing speed test, wpm test",
+      "features": ["WPM result", "Accuracy", "Practice paragraph"],
+      "faqs": [["What is WPM?", "WPM means words per minute."]]
+    },
+    {
+      "slug": "qr-code-generator",
+      "name": "QR Code Generator",
+      "category": "developer",
+      "kind": "qr-generator",
+      "icon": "QR",
+      "title": "Free QR Code Generator Online",
+      "description": "Generate QR codes from text or links and download as an image.",
+      "keywords": "qr code generator, create qr code",
+      "features": ["Generate from text or URL", "Choose size", "Download image"],
+      "faqs": [["Can I create a QR for a link?", "Yes, paste a link and generate the QR code."]]
+    },
+    {
+      "slug": "project-abstract-generator",
+      "name": "Project Abstract Generator",
+      "category": "report",
+      "kind": "template-generator",
+      "icon": "AB",
+      "title": "Free Final Year Project Abstract Generator",
+      "description": "Generate a clean project abstract draft for final year reports.",
+      "keywords": "project abstract generator, final year project report",
+      "config": {
+        "fields": [
+          {"name": "title", "label": "Project title", "type": "text", "placeholder": "Smart Attendance System"},
+          {"name": "domain", "label": "Domain", "type": "text", "placeholder": "Web development / AI / IoT"},
+          {"name": "problem", "label": "Problem statement", "type": "textarea", "placeholder": "What problem does your project solve?"},
+          {"name": "solution", "label": "Proposed solution", "type": "textarea", "placeholder": "How does your system solve it?"},
+          {"name": "technology", "label": "Technologies used", "type": "text", "placeholder": "Python, Flask, MySQL, HTML, CSS"}
+        ],
+        "template": "Abstract\n\nThe project titled \"{title}\" is developed in the domain of {domain}. The main problem addressed by this project is {problem}. The proposed system provides {solution}. The project uses {technology} to build a practical and user-friendly solution. This work aims to improve efficiency, reduce manual effort and provide a reliable digital workflow for users."
+      },
+      "features": ["Report-ready abstract draft", "Custom fields", "Copy and download output"],
+      "faqs": [["Can I submit this directly?", "Use it as a draft and edit it according to your college format."]]
+    },
+    {
+      "slug": "project-synopsis-generator",
+      "name": "Project Synopsis Generator",
+      "category": "report",
+      "kind": "template-generator",
+      "icon": "SY",
+      "title": "Free Project Synopsis Generator",
+      "description": "Create a synopsis draft with objective, scope, modules and technology stack.",
+      "keywords": "project synopsis generator, final year synopsis",
+      "config": {
+        "fields": [
+          {"name": "title", "label": "Project title", "type": "text", "placeholder": "Online Complaint Management System"},
+          {"name": "objective", "label": "Objective", "type": "textarea", "placeholder": "Main objective of the project"},
+          {"name": "modules", "label": "Main modules", "type": "textarea", "placeholder": "Admin, User, Reports, Authentication"},
+          {"name": "scope", "label": "Scope", "type": "textarea", "placeholder": "Where and how it can be used"},
+          {"name": "technology", "label": "Technology stack", "type": "text", "placeholder": "Flask, SQLite, Bootstrap"}
+        ],
+        "template": "Project Synopsis\n\nTitle: {title}\n\nObjective:\n{objective}\n\nScope:\n{scope}\n\nMain Modules:\n{modules}\n\nTechnology Stack:\n{technology}\n\nExpected Outcome:\nThe system is expected to provide a structured, efficient and user-friendly solution for the selected problem domain."
+      },
+      "features": ["Synopsis structure", "Module planning", "Technology stack section"],
+      "faqs": [["Is this suitable for final year?", "Yes, it gives a draft structure for final year synopsis writing."]]
+    },
+    {
+      "slug": "report-outline-generator",
+      "name": "Report Outline Generator",
+      "category": "report",
+      "kind": "template-generator",
+      "icon": "RO",
+      "title": "Free Final Year Report Outline Generator",
+      "description": "Generate a chapter-wise report outline for final year projects.",
+      "keywords": "report outline generator, final year report structure",
+      "config": {
+        "fields": [
+          {"name": "title", "label": "Project title", "type": "text", "placeholder": "E-Learning Platform"},
+          {"name": "domain", "label": "Domain", "type": "text", "placeholder": "Education technology"},
+          {"name": "modules", "label": "Key modules", "type": "textarea", "placeholder": "Student panel, Teacher panel, Quiz, Reports"}
+        ],
+        "template": "Report Outline for {title}\n\nChapter 1: Introduction\n- Background of {domain}\n- Problem statement\n- Objectives\n- Scope\n\nChapter 2: Literature Review\n- Existing systems\n- Research gap\n- Comparative analysis\n\nChapter 3: System Analysis\n- Requirements\n- Feasibility study\n- Use cases\n\nChapter 4: System Design\n- Architecture\n- Database design\n- Module design: {modules}\n\nChapter 5: Implementation\n- Technology stack\n- Screens and modules\n\nChapter 6: Testing and Results\n- Test cases\n- Output screenshots\n\nChapter 7: Conclusion and Future Scope\n- Summary\n- Limitations\n- Future enhancements"
+      },
+      "features": ["Chapter-wise outline", "Final year report format", "Editable output"],
+      "faqs": [["Can I modify chapters?", "Yes, copy the outline and edit it according to college guidelines."]]
+    },
+    {
+      "slug": "acknowledgement-generator",
+      "name": "Acknowledgement Generator",
+      "category": "report",
+      "kind": "template-generator",
+      "icon": "AK",
+      "title": "Free Project Acknowledgement Generator",
+      "description": "Generate an acknowledgement page draft for a student project report.",
+      "keywords": "acknowledgement generator, project acknowledgement",
+      "config": {
+        "fields": [
+          {"name": "student", "label": "Student name", "type": "text", "placeholder": "Your name"},
+          {"name": "guide", "label": "Guide name", "type": "text", "placeholder": "Guide / mentor name"},
+          {"name": "department", "label": "Department", "type": "text", "placeholder": "Computer Science"},
+          {"name": "college", "label": "College name", "type": "text", "placeholder": "Your college"}
+        ],
+        "template": "Acknowledgement\n\nI, {student}, would like to express my sincere gratitude to {guide} for valuable guidance, support and encouragement throughout this project. I am also thankful to the Department of {department}, {college}, for providing the necessary facilities and learning environment. I extend my thanks to all faculty members, friends and family who supported me during the completion of this project."
+      },
+      "features": ["Formal acknowledgement draft", "Student and guide fields", "Report-ready text"],
+      "faqs": [["Should I edit it?", "Yes, personalize it before final submission."]]
+    },
+    {
+      "slug": "declaration-generator",
+      "name": "Declaration Generator",
+      "category": "report",
+      "kind": "template-generator",
+      "icon": "DG",
+      "title": "Free Project Declaration Generator",
+      "description": "Generate a declaration page for final year project reports.",
+      "keywords": "project declaration generator, report declaration",
+      "config": {
+        "fields": [
+          {"name": "student", "label": "Student name", "type": "text", "placeholder": "Your name"},
+          {"name": "title", "label": "Project title", "type": "text", "placeholder": "Project title"},
+          {"name": "course", "label": "Course", "type": "text", "placeholder": "B.Tech / BCA / MCA"},
+          {"name": "college", "label": "College name", "type": "text", "placeholder": "Your college"}
+        ],
+        "template": "Declaration\n\nI, {student}, hereby declare that the project report titled \"{title}\" submitted for the partial fulfillment of the requirements of {course} at {college} is my original work. This project has not been submitted elsewhere for any degree, diploma or certification. All sources used in this project have been properly acknowledged."
+      },
+      "features": ["Formal declaration draft", "College and course fields", "Copy output"],
+      "faqs": [["Is declaration format same everywhere?", "No, follow your college's exact format if provided."]]
+    },
+    {
+      "slug": "certificate-format-generator",
+      "name": "Certificate Format Generator",
+      "category": "report",
+      "kind": "template-generator",
+      "icon": "CF",
+      "title": "Free Project Certificate Format Generator",
+      "description": "Generate a project certificate page format for student reports.",
+      "keywords": "project certificate format, certificate generator",
+      "config": {
+        "fields": [
+          {"name": "student", "label": "Student name", "type": "text", "placeholder": "Student name"},
+          {"name": "title", "label": "Project title", "type": "text", "placeholder": "Project title"},
+          {"name": "guide", "label": "Guide name", "type": "text", "placeholder": "Guide name"},
+          {"name": "department", "label": "Department", "type": "text", "placeholder": "Department name"},
+          {"name": "college", "label": "College", "type": "text", "placeholder": "College name"}
+        ],
+        "template": "Certificate\n\nThis is to certify that {student} has successfully completed the project titled \"{title}\" under the guidance of {guide}. The project has been carried out in the Department of {department}, {college}, and is submitted in partial fulfillment of the academic requirements.\n\nGuide Signature: ____________\nHead of Department: ____________"
+      },
+      "features": ["Certificate draft", "Guide and department fields", "Signature placeholders"],
+      "faqs": [["Can I print it directly?", "Use it as a draft and apply your college formatting."]]
+    },
+    {
+      "slug": "literature-review-matrix",
+      "name": "Literature Review Matrix",
+      "category": "report",
+      "kind": "literature-matrix",
+      "icon": "LR",
+      "title": "Free Literature Review Matrix Generator",
+      "description": "Create a literature review table for final year project reports.",
+      "keywords": "literature review matrix, research paper table",
+      "features": ["Paper table", "Research gap column", "Report-ready markdown"],
+      "faqs": [["How many papers should I add?", "Follow your guide's requirement. Many reports include 5 to 15 papers."]]
+    },
+    {
+      "slug": "citation-generator",
+      "name": "Citation Generator",
+      "category": "report",
+      "kind": "citation-generator",
+      "icon": "CT",
+      "title": "Free Citation Generator Online",
+      "description": "Generate simple APA/IEEE style citation drafts for reports.",
+      "keywords": "citation generator, bibliography generator, apa citation, ieee citation",
+      "features": ["APA draft", "IEEE draft", "Book, website and paper fields"],
+      "faqs": [["Is it perfect citation formatting?", "Use it as a draft and verify against your required style guide."]]
+    },
+    {
+      "slug": "viva-question-generator",
+      "name": "Viva Question Generator",
+      "category": "report",
+      "kind": "viva-generator",
+      "icon": "VQ",
+      "title": "Free Final Year Viva Question Generator",
+      "description": "Generate viva questions from project title, domain and technology stack.",
+      "keywords": "viva question generator, final year viva questions",
+      "features": ["Project-specific questions", "Technology questions", "Testing and future scope questions"],
+      "faqs": [["Can it prepare me fully?", "Use it for practice, then prepare answers from your actual project."]]
+    },
+    {
+      "slug": "project-timeline-generator",
+      "name": "Project Timeline Generator",
+      "category": "report",
+      "kind": "timeline-generator",
+      "icon": "TL",
+      "title": "Free Project Timeline Generator",
+      "description": "Generate a week-wise final year project timeline.",
+      "keywords": "project timeline generator, final year gantt chart",
+      "features": ["Week-wise plan", "Phase list", "Report-ready schedule"],
+      "faqs": [["Can I use it for a Gantt chart?", "Yes, copy the schedule into a table or Gantt chart."]]
+    },
+    {
+      "slug": "presentation-outline-generator",
+      "name": "Presentation Outline Generator",
+      "category": "report",
+      "kind": "template-generator",
+      "icon": "PO",
+      "title": "Free Project Presentation Outline Generator",
+      "description": "Generate a slide-by-slide presentation outline for project viva.",
+      "keywords": "presentation outline generator, project ppt outline",
+      "config": {
+        "fields": [
+          {"name": "title", "label": "Project title", "type": "text", "placeholder": "Project title"},
+          {"name": "problem", "label": "Problem", "type": "textarea", "placeholder": "Problem solved by the project"},
+          {"name": "technology", "label": "Technology stack", "type": "text", "placeholder": "Python, Flask, SQLite"},
+          {"name": "modules", "label": "Main modules", "type": "textarea", "placeholder": "Login, Dashboard, Reports"}
+        ],
+        "template": "Presentation Outline: {title}\n\nSlide 1: Title and team details\nSlide 2: Problem statement - {problem}\nSlide 3: Objectives\nSlide 4: Existing system and limitations\nSlide 5: Proposed system\nSlide 6: Technology stack - {technology}\nSlide 7: System architecture\nSlide 8: Main modules - {modules}\nSlide 9: Screenshots / demo flow\nSlide 10: Testing and results\nSlide 11: Conclusion\nSlide 12: Future scope"
+      },
+      "features": ["Slide-wise outline", "Viva-friendly structure", "Editable text"],
+      "faqs": [["Can I use it in PPT?", "Yes, copy each slide point into your presentation."]]
+    },
+    {
+      "slug": "resume-summary-generator",
+      "name": "Resume Summary Generator",
+      "category": "business",
+      "kind": "template-generator",
+      "icon": "RS",
+      "title": "Free Resume Summary Generator",
+      "description": "Generate a fresher resume summary from skills, degree and project.",
+      "keywords": "resume summary generator, fresher resume summary",
+      "config": {
+        "fields": [
+          {"name": "degree", "label": "Degree", "type": "text", "placeholder": "B.Tech Computer Science"},
+          {"name": "skills", "label": "Skills", "type": "text", "placeholder": "Python, Flask, SQL, HTML, CSS"},
+          {"name": "project", "label": "Project", "type": "text", "placeholder": "Online Tool Website"},
+          {"name": "goal", "label": "Career goal", "type": "text", "placeholder": "Software developer role"}
+        ],
+        "template": "Motivated {degree} fresher with practical knowledge of {skills}. Built academic project \"{project}\" with focus on problem solving, clean implementation and user-friendly design. Seeking a {goal} where I can apply technical skills, learn quickly and contribute to real-world software solutions."
+      },
+      "features": ["Fresher summary", "Skill-based output", "Copy to resume"],
+      "faqs": [["Should I edit it?", "Yes, keep it honest and match it to your real skills."]]
+    },
+    {
+      "slug": "cover-letter-generator",
+      "name": "Cover Letter Generator",
+      "category": "business",
+      "kind": "template-generator",
+      "icon": "CL",
+      "title": "Free Cover Letter Generator",
+      "description": "Generate a simple fresher cover letter draft.",
+      "keywords": "cover letter generator, fresher cover letter",
+      "config": {
+        "fields": [
+          {"name": "name", "label": "Your name", "type": "text", "placeholder": "Your name"},
+          {"name": "role", "label": "Job role", "type": "text", "placeholder": "Junior Developer"},
+          {"name": "company", "label": "Company", "type": "text", "placeholder": "Company name"},
+          {"name": "skills", "label": "Skills", "type": "text", "placeholder": "Python, SQL, HTML, CSS"},
+          {"name": "project", "label": "Best project", "type": "text", "placeholder": "Final year project name"}
+        ],
+        "template": "Dear Hiring Manager,\n\nI am {name}, and I am applying for the {role} position at {company}. I have developed practical skills in {skills} and completed the project \"{project}\" as part of my academic work. I am eager to learn, contribute and grow with your team.\n\nThank you for considering my application.\n\nSincerely,\n{name}"
+      },
+      "features": ["Fresher-friendly draft", "Custom company and role", "Copy output"],
+      "faqs": [["Can I send it directly?", "Edit it for the company and role before sending."]]
+    },
+    {
+      "slug": "invoice-generator",
+      "name": "Invoice Generator",
+      "category": "business",
+      "kind": "invoice-generator",
+      "icon": "IN",
+      "title": "Free Invoice Generator Online",
+      "description": "Generate a simple invoice text for freelance or small business work.",
+      "keywords": "invoice generator, freelance invoice",
+      "features": ["Client and item fields", "Tax and total", "Copy invoice"],
+      "faqs": [["Is it GST compliant?", "It is a simple draft. Check local tax requirements before use."]]
+    },
+    {
+      "slug": "hashtag-generator",
+      "name": "Hashtag Generator",
+      "category": "business",
+      "kind": "hashtag-generator",
+      "icon": "HG",
+      "title": "Free Hashtag Generator Online",
+      "description": "Generate social media hashtags from keywords.",
+      "keywords": "hashtag generator, instagram hashtags",
+      "features": ["Keyword hashtags", "Clean formatting", "Copy output"],
+      "faqs": [["Are hashtags guaranteed to rank?", "No, they are only content discovery helpers."]]
+    },
+    {
+      "slug": "youtube-tag-generator",
+      "name": "YouTube Tag Generator",
+      "category": "business",
+      "kind": "tag-generator",
+      "icon": "YT",
+      "title": "Free YouTube Tag Generator",
+      "description": "Generate YouTube tags from a video topic and keywords.",
+      "keywords": "youtube tag generator, video tags",
+      "features": ["Comma-separated tags", "Topic variations", "Copy output"],
+      "faqs": [["Do tags guarantee views?", "No, titles, thumbnails and content quality matter more."]]
+    },
+    {
+      "slug": "jpg-to-png",
+      "name": "JPG to PNG Converter",
+      "category": "image",
+      "kind": "image-converter",
+      "icon": "J2P",
+      "title": "Free JPG to PNG Converter Online",
+      "description": "Convert JPG or JPEG images to PNG directly in your browser.",
+      "keywords": "jpg to png, jpeg to png, image converter",
+      "config": {"outputType": "image/png", "extension": "png", "quality": 0.92},
+      "features": ["Converts JPG to PNG", "Browser-side processing", "Preview and download output"],
+      "faqs": [["Are images uploaded to server?", "No, conversion happens in your browser."]]
+    },
+    {
+      "slug": "png-to-jpg",
+      "name": "PNG to JPG Converter",
+      "category": "image",
+      "kind": "image-converter",
+      "icon": "P2J",
+      "title": "Free PNG to JPG Converter Online",
+      "description": "Convert PNG images to JPG with a white background and downloadable output.",
+      "keywords": "png to jpg, image converter, png converter",
+      "config": {"outputType": "image/jpeg", "extension": "jpg", "quality": 0.88, "background": "#ffffff"},
+      "features": ["Converts PNG to JPG", "White background fill", "Preview and download output"],
+      "faqs": [["Will transparency remain?", "JPG does not support transparency, so transparent areas become white."]]
+    },
+    {
+      "slug": "image-resizer",
+      "name": "Image Resizer",
+      "category": "image",
+      "kind": "image-resizer",
+      "icon": "RS",
+      "title": "Free Image Resizer Online",
+      "description": "Resize images by width and height with instant preview and download.",
+      "keywords": "image resizer, resize image online, photo resizer",
+      "features": ["Custom width and height", "Keeps image in browser", "Download resized image"],
+      "faqs": [["Can I resize for project reports?", "Yes, resize screenshots or photos before adding them to reports."]]
+    },
+    {
+      "slug": "image-to-base64",
+      "name": "Image to Base64",
+      "category": "image",
+      "kind": "image-base64",
+      "icon": "I64",
+      "title": "Free Image to Base64 Converter Online",
+      "description": "Convert image files into Base64 data URLs for HTML, CSS or testing.",
+      "keywords": "image to base64, base64 image converter",
+      "features": ["Image file to Base64", "Data URL output", "Copy and download text"],
+      "faqs": [["Should I use Base64 for large images?", "Usually no. Base64 is best for small assets and testing."]]
+    },
+    {
+      "slug": "base64-to-image",
+      "name": "Base64 to Image",
+      "category": "image",
+      "kind": "base64-image",
+      "icon": "64I",
+      "title": "Free Base64 to Image Converter Online",
+      "description": "Preview and download an image from a Base64 data URL or raw Base64 string.",
+      "keywords": "base64 to image, decode base64 image",
+      "features": ["Base64 image preview", "Download decoded image", "Works with data URLs"],
+      "faqs": [["What format is downloaded?", "The tool detects PNG, JPG or WebP when the data URL includes a type."]]
+    },
+    {
+      "slug": "pdf-page-counter",
+      "name": "PDF Page Counter",
+      "category": "pdf",
+      "kind": "pdf-page-counter",
+      "icon": "PC",
+      "title": "Free PDF Page Counter Online",
+      "description": "Check PDF file size and estimate page count in your browser.",
+      "keywords": "pdf page counter, count pdf pages, pdf checker",
+      "features": ["PDF file size", "Estimated page count", "Browser-side reading"],
+      "faqs": [["Is the page count exact?", "It is an estimate based on PDF page markers and works for many common PDFs."]]
+    },
+    {
+      "slug": "pdf-to-base64",
+      "name": "PDF to Base64",
+      "category": "pdf",
+      "kind": "file-base64",
+      "icon": "P64",
+      "title": "Free PDF to Base64 Converter Online",
+      "description": "Convert PDF files to Base64 text for testing, API samples and safe local experiments.",
+      "keywords": "pdf to base64, file to base64, base64 pdf",
+      "config": {"accept": "application/pdf", "label": "PDF file"},
+      "features": ["PDF to Base64", "Copy Base64 output", "Runs in browser"],
+      "faqs": [["Is the PDF uploaded?", "No, the selected file is read locally in your browser."]]
+    },
+    {
+      "slug": "resume-pdf-checklist",
+      "name": "Resume PDF Checklist",
+      "category": "pdf",
+      "kind": "template-generator",
+      "icon": "RC",
+      "title": "Free Resume PDF Checklist for Freshers",
+      "description": "Create a quick checklist before exporting or sending your resume PDF.",
+      "keywords": "resume pdf checklist, fresher resume checklist",
+      "config": {
+        "fields": [
+          {"name": "name", "label": "Your name", "type": "text", "placeholder": "Student name"},
+          {"name": "role", "label": "Target role", "type": "text", "placeholder": "Junior Web Developer"},
+          {"name": "skills", "label": "Top skills", "type": "text", "placeholder": "Python, Flask, SQL, HTML, CSS"}
+        ],
+        "template": "Resume PDF Checklist for {name}\n\nTarget role: {role}\nTop skills: {skills}\n\nBefore sending:\n- File name is professional\n- PDF opens correctly\n- Contact details are correct\n- Skills match the job role\n- Projects include technology and outcome\n- No spelling mistakes\n- File size is reasonable\n- Links are clickable"
+      },
+      "features": ["Resume checklist", "Fresher-friendly output", "Copy and download"],
+      "faqs": [["Can it check my actual PDF automatically?", "This starter version gives a checklist. Advanced PDF validation can be added later."]]
+    }
+  ]
+}

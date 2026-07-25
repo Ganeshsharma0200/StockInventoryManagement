@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}{{ tool.title }}{% endblock %}
+{% block description %}{{ tool.description }}{% endblock %}
+{% block keywords %}{{ tool.keywords }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}">Home</a><span>/</span><a href="{{ url_for('category_page', slug=tool.category) }}">{{ tool.category_data.name }}</a><span>/</span><span>{{ tool.name }}</span></div>
+    <span class="eyebrow">{{ tool.category_data.name }}</span>
+    <h1>{{ tool.name }} Online</h1>
+    <p class="lead">{{ tool.description }}</p>
+    <div class="tool-hero-actions">
+      <button class="btn" type="button" id="favoriteTool" data-tool-slug="{{ tool.slug }}" data-tool-name="{{ tool.name }}" data-tool-icon="{{ tool.icon }}">Save Favorite</button>
+      <button class="btn" type="button" id="shareTool">Share Tool</button>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container tool-layout">
+    <div class="main-stack">
+      <div class="ad-box">Advertisement placeholder - below tool title</div>
+      <section class="tool-box">
+        <h2>{{ tool.name }}</h2>
+        <p>Use the tool below. Most tools run directly in your browser for speed and privacy.</p>
+        <div id="toolApp"></div>
+      </section>
+      <div class="ad-box">Advertisement placeholder - after tool box</div>
+      <section class="panel">
+        <h2>What is {{ tool.name }}?</h2>
+        <p>{{ tool.name }} is a free online tool made for quick daily work. It helps users finish a specific task without installing software or creating an account.</p>
+      </section>
+      <section class="panel">
+        <h2>How to use this tool</h2>
+        <ol>
+          <li>Enter the required text, date, number or project details.</li>
+          <li>Click the main action button or review instant results.</li>
+          <li>Copy, clear or download the output and edit it for your final use.</li>
+        </ol>
+      </section>
+      <div class="ad-box">Advertisement placeholder - between content sections</div>
+      <section class="panel">
+        <h2>Features</h2>
+        <ul>
+          {% for feature in tool.features %}
+            <li>{{ feature }}</li>
+          {% endfor %}
+        </ul>
+      </section>
+      <section class="panel">
+        <h2>FAQs</h2>
+        <div class="faq-list">
+          {% for faq in tool.faqs %}
+            <div class="faq-item">
+              <h3>{{ faq[0] }}</h3>
+              <p>{{ faq[1] }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+    <aside class="side-stack">
+      <div class="ad-box">Advertisement placeholder - sidebar</div>
+      <section class="panel">
+        <h2>Related tools</h2>
+        <div class="related-list">
+          {% for item in related %}
+            <a href="{{ url_for('tool_page', slug=item.slug) }}"><span>{{ item.name }}</span><span>{{ item.icon }}</span></a>
+          {% endfor %}
+        </div>
+      </section>
+    </aside>
+  </div>
+</section>
+<script id="tool-data" type="application/json">{{ tool|tojson }}</script>
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": tool.name,
+  "applicationCategory": tool.category_data.name,
+  "operatingSystem": "Web",
+  "description": tool.description,
+  "url": url_for("tool_page", slug=tool.slug, _external=True),
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+} | tojson }}
+</script>
+{% endblock %}

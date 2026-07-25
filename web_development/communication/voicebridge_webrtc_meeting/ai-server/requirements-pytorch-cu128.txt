@@ -1,0 +1,4 @@
+# Install this first on NVIDIA GPUs with a recent driver:
+# python -m pip install -r requirements-pytorch-cu128.txt --index-url https://download.pytorch.org/whl/cu128
+torch==2.8.0
+torchaudio==2.8.0

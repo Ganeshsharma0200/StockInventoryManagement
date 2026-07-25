@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Gemini Form Filler</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="popup-shell">
+    <header class="topbar">
+      <div>
+        <h1>Smart Gemini Form Filler</h1>
+        <p>Resume-aware safe autofill</p>
+      </div>
+      <span class="model-pill">2.5 Flash</span>
+    </header>
+
+    <section class="section">
+      <h2>Profile</h2>
+      <div class="field-grid">
+        <input id="fullName" placeholder="Full Name">
+        <input id="email" type="email" placeholder="Email">
+        <input id="phone" placeholder="Phone">
+        <textarea id="address" placeholder="Address"></textarea>
+        <input id="city" placeholder="City">
+        <input id="state" placeholder="State">
+        <input id="pincode" placeholder="Pincode">
+        <input id="linkedin" placeholder="LinkedIn URL">
+        <input id="github" placeholder="GitHub URL">
+        <input id="portfolio" placeholder="Portfolio URL">
+        <input id="education" placeholder="Education">
+        <input id="college" placeholder="College / University">
+        <input id="degree" placeholder="Degree">
+        <input id="branch" placeholder="Branch / Specialization">
+        <input id="cgpa" placeholder="CGPA / Percentage">
+        <input id="passoutYear" placeholder="Year of Pass-out">
+        <input id="experienceMonths" placeholder="Experience (Months)">
+        <input id="currentCompany" placeholder="Current / Last Company">
+        <input id="resumeUrl" placeholder="Resume URL">
+        <input id="assignmentLink" placeholder="Assignment Link">
+        <input id="noticePeriod" placeholder="Notice Period">
+        <input id="expectedSalary" placeholder="Expected Salary">
+        <input id="skills" placeholder="Skills">
+        <textarea id="summary" placeholder="Short Summary / About Yourself"></textarea>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Resume Memory</h2>
+      <input id="resumeFile" class="file-input" type="file" accept=".pdf,.doc,.docx,.txt,.md,.text,.rtf,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
+      <div id="resumeFileStatus" class="file-status">No resume file saved</div>
+      <div class="inline-actions">
+        <button id="clearResumeFileBtn" class="mini-button" type="button">Clear File</button>
+        <button id="clearResumeTextBtn" class="mini-button" type="button">Clear Text</button>
+      </div>
+      <textarea id="resumeText" placeholder="Paste resume text here"></textarea>
+      <textarea id="jobPreferences" placeholder="Notice period, expected salary, relocation, work authorization, preferred role"></textarea>
+      <textarea id="customAnswers" placeholder="Custom answers, one per line. Example: Why should we hire you? = Your answer"></textarea>
+    </section>
+
+    <section class="actions">
+      <button id="saveBtn" class="button primary">Save Profile</button>
+      <button id="extractResumeBtn" class="button purple">Extract From Resume</button>
+      <button id="normalFillBtn" class="button success">Normal Fill</button>
+      <button id="aiFillBtn" class="button warning">AI Resume Fill</button>
+      <button id="attachResumeBtn" class="button teal">Attach Resume</button>
+      <button id="remainingBtn" class="button neutral">Check Remaining Fields</button>
+      <button id="undoFillBtn" class="button danger">Undo Last Fill</button>
+    </section>
+
+    <section id="previewPanel" class="section preview-panel">
+      <h2>Fill Preview</h2>
+      <div id="previewList" class="preview-list"></div>
+      <div class="inline-actions">
+        <button id="confirmFillBtn" class="mini-button confirm" type="button">Confirm Fill</button>
+        <button id="cancelPreviewBtn" class="mini-button" type="button">Cancel</button>
+      </div>
+    </section>
+
+    <div id="status" class="status"></div>
+    <div id="report" class="report"></div>
+
+    <p class="note">
+      Safe mode: password, OTP, CVV, card, captcha aur payment fields fill nahi honge.
+      Resume file sirf button click par attach hoti hai; form submit tumhare control me rahega.
+    </p>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

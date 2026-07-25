@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - Tool 1{% endblock %}
+{% block description %}Add more Tool 1 pages without editing templates.{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Admin</span>
+        <h1>Admin Dashboard</h1>
+        <p class="lead">Add new tool pages. Advanced users can edit <code>data/tools.json</code> or <code>data/custom_tools.json</code>.</p>
+      </div>
+      <a class="btn danger" href="{{ url_for('admin_logout') }}">Logout</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container tool-layout">
+    <div class="main-stack">
+      <section class="panel">
+        <h2>Add New Tool</h2>
+        <form class="main-stack" action="{{ url_for('add_tool') }}" method="post">
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="name">Tool name</label>
+              <input class="field" id="name" name="name" required placeholder="Project Risk Analyzer">
+            </div>
+            <div class="field-group">
+              <label for="slug">Slug</label>
+              <input class="field" id="slug" name="slug" placeholder="project-risk-analyzer">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="category">Category</label>
+              <select class="select" id="category" name="category">
+                {% for category in categories %}
+                  <option value="{{ category.slug }}">{{ category.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="kind">Tool type</label>
+              <select class="select" id="kind" name="kind">
+                {% for value, label in kind_options %}
+                  <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="icon">Icon text</label>
+              <input class="field" id="icon" name="icon" maxlength="4" placeholder="NEW">
+            </div>
+            <div class="field-group">
+              <label for="keywords">SEO keywords</label>
+              <input class="field" id="keywords" name="keywords" placeholder="project tool, student tool">
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="title">SEO title</label>
+            <input class="field" id="title" name="title" placeholder="Free Project Risk Analyzer Online">
+          </div>
+          <div class="field-group">
+            <label for="description">Meta description</label>
+            <textarea class="textarea" id="description" name="description" placeholder="Describe what this tool does..."></textarea>
+          </div>
+          <button class="btn primary" type="submit">Add Tool Page</button>
+        </form>
+      </section>
+    </div>
+
+    <aside class="side-stack">
+      <section class="panel">
+        <h2>Custom Tools</h2>
+        <p class="muted">{{ custom_tools|length }} custom tools saved.</p>
+        <div class="related-list">
+          {% for tool in custom_tools %}
+            <a href="{{ url_for('tool_page', slug=tool.slug) }}"><span>{{ tool.name }}</span><span>{{ tool.icon }}</span></a>
+          {% else %}
+            <p class="muted">No custom tools yet.</p>
+          {% endfor %}
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Messages</h2>
+        <p class="muted">Latest contact messages and tool suggestions.</p>
+        <div class="message-list">
+          {% for item in feedback_messages|reverse %}
+            <div class="message-item">
+              <strong>{{ item.tool or item.type }}</strong>
+              <span>{{ item.name }}{% if item.email %} - {{ item.email }}{% endif %}</span>
+              <p>{{ item.message or "No details added." }}</p>
+            </div>
+          {% else %}
+            <p class="muted">No messages yet.</p>
+          {% endfor %}
+        </div>
+      </section>
+    </aside>
+  </div>
+</section>
+{% endblock %}

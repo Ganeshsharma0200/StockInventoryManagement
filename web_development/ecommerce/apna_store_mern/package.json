@@ -1,0 +1,18 @@
+{
+  "name": "apna-store",
+  "version": "1.0.0",
+  "description": "E-commerce store application",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run client:dev\" \"npm run server:start\"",
+    "client:dev": "cd client && npm run dev",
+    "server:start": "cd server && npm start",
+    "client:build": "cd client && npm run build",
+    "client:preview": "cd client && npm run preview",
+    "install:all": "npm install && cd client && npm install && cd ../server && npm install"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

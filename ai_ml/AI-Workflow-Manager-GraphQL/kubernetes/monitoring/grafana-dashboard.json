@@ -1,0 +1,37 @@
+{
+  "dashboard": {
+    "title": "AI Workflow Manager Metrics",
+    "panels": [
+      {
+        "title": "API Response Time",
+        "type": "graph",
+        "datasource": "Prometheus",
+        "targets": [
+          {
+            "expr": "http_request_duration_ms"
+          }
+        ]
+      },
+      {
+        "title": "Model Usage",
+        "type": "graph",
+        "datasource": "Prometheus",
+        "targets": [
+          {
+            "expr": "ai_model_calls_total"
+          }
+        ]
+      },
+      {
+        "title": "Active WebSocket Connections",
+        "type": "gauge",
+        "datasource": "Prometheus",
+        "targets": [
+          {
+            "expr": "websocket_connections_active"
+          }
+        ]
+      }
+    ]
+  }
+}

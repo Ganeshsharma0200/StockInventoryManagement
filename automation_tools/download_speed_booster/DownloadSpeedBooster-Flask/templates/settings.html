@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-cog"></i> Download Manager Settings</h5>
+            </div>
+            <div class="card-body">
+                <form id="settingsForm">
+                    <div class="mb-4">
+                        <h6 class="border-bottom pb-2 mb-3">Connection Settings</h6>
+                        
+                        <div class="mb-3">
+                            <label for="maxConnections" class="form-label">Maximum Simultaneous Downloads</label>
+                            <input type="number" class="form-control" id="maxConnections" min="1" max="10" value="3">
+                            <div class="form-text">Limit the number of downloads that can run at the same time</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="segmentsPerDownload" class="form-label">Segments Per Download</label>
+                            <input type="number" class="form-control" id="segmentsPerDownload" min="1" max="16" value="4">
+                            <div class="form-text">Number of segments to split each file into for faster downloading (if supported)</div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h6 class="border-bottom pb-2 mb-3">Storage Settings</h6>
+                        
+                        <div class="mb-3">
+                            <label for="downloadLocation" class="form-label">Default Download Location</label>
+                            <input type="text" class="form-control" id="downloadLocation" value="~/Downloads">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h6 class="border-bottom pb-2 mb-3">Error Handling</h6>
+                        
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="autoRetry" checked>
+                            <label class="form-check-label" for="autoRetry">Auto-retry failed downloads</label>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="maxRetries" class="form-label">Maximum Retry Attempts</label>
+                            <input type="number" class="form-control" id="maxRetries" min="1" max="10" value="3">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="retryDelay" class="form-label">Retry Delay (seconds)</label>
+                            <input type="number" class="form-control" id="retryDelay" min="1" max="60" value="5">
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Save Settings</button>
+                        <button type="button" class="btn btn-outline-secondary" id="resetSettings">Reset to Defaults</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Load settings from server
+        fetch('/api/settings')
+            .then(response => response.json())
+            .then(settings => {
+                document.getElementById('maxConnections').value = settings.max_connections || 3;
+                document.getElementById('segmentsPerDownload').value = settings.segments_per_download || 4;
+                document.getElementById('downloadLocation').value = settings.download_location || '~/Downloads';
+                document.getElementById('autoRetry').checked = settings.auto_retry !== false;
+                document.getElementById('maxRetries').value = settings.max_retries || 3;
+                document.getElementById('retryDelay').value = settings.retry_delay || 5;
+            })
+            .catch(error => {
+                console.error('Error loading settings:', error);
+                alert('Failed to load settings. Please try again.');
+            });
+        
+        // Settings form submission
+        document.getElementById('settingsForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const settings = {
+                max_connections: parseInt(document.getElementById('maxConnections').value),
+                segments_per_download: parseInt(document.getElementById('segmentsPerDownload').value),
+                download_location: document.getElementById('downloadLocation').value,
+                auto_retry: document.getElementById('autoRetry').checked,
+                max_retries: parseInt(document.getElementById('maxRetries').value),
+                retry_delay: parseInt(document.getElementById('retryDelay').value)
+            };
+            
+            fetch('/api/settings', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(settings)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Settings saved successfully!');
+                } else {
+                    alert('Failed to save settings: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error saving settings:', error);
+                alert('Failed to save settings. Please try again.');
+            });
+        });
+        
+        // Reset settings to defaults
+        document.getElementById('resetSettings').addEventListener('click', function() {
+            if (confirm('Are you sure you want to reset all settings to defaults?')) {
+                document.getElementById('maxConnections').value = 3;
+                document.getElementById('segmentsPerDownload').value = 4;
+                document.getElementById('downloadLocation').value = '~/Downloads';
+                document.getElementById('autoRetry').checked = true;
+                document.getElementById('maxRetries').value = 3;
+                document.getElementById('retryDelay').value = 5;
+            }
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,15 @@
+Business Name: San Martin
+Website: https://www.workshopdallas.com/dining-beverage/san-martin-artisan-bakery-%26-restaurant
+Emails: 18d2f96d279149989b95faf0a4b41882@sentry-next.wixpress.com, 1eeb89147c984dc6bc3ffafd9e6cd089@sentry.wixpress.com, 5d1795a2db124a268f1e1bd88f503500@sentry.wixpress.com, 605a7baede844d278b89dc95ae0a9123@sentry-next.wixpress.com, 78f7996315bc402f9dcb8a2f974b82d1@sentry.wixpress.com, 88170cb0c9d64f94b5821ca7fd2d55a4@sentry-next.wixpress.com, 8eb368c655b84e029ed79ad7a5c1718e@sentry.wixpress.com, 9a65e97ebe8141fca0c4fd686f70996b@sentry.wixpress.com, apjetrovic@venturedfw.com, julee.amparo@cbre.com
+
+AI Studio URL:
+https://aistudio.google.com/prompts/new_chat
+
+Workflow:
+1. Paste 01_prompt_business_description.txt into AI Studio.
+2. Copy the business description result.
+3. Paste that description into 02_prompt_jingle_options.txt where the placeholder appears.
+4. Paste Prompt 2 into AI Studio and choose Option 1, 2, or 3.
+5. Paste the matching 03/04/05 reply file to get the full jingle.
+6. Paste business description and final lyrics into 06_prompt_sales_email_template.txt.
+7. Paste Prompt 3 into AI Studio for email and payment page copy.

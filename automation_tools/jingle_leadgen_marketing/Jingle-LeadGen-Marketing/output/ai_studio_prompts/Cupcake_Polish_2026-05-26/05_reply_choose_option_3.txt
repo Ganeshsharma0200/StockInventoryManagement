@@ -1,0 +1,12 @@
+I prefer Option 3. Now write the COMPLETE jingle based on that choice.
+
+The final output must be formatted perfectly so it can be directly used in an AI Music/Voice Generator.
+It must include:
+- Voice Type: Strictly state [Male Voice] or [Female Voice].
+- Vocal Style:
+- Instrumental/Genre Cues:
+- The Lyrics:
+- Outro:
+- Best 10–15 Second Trim Section:
+
+Keep the final lyrics under 700 characters.

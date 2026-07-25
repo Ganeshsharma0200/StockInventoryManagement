@@ -1,0 +1,7 @@
+{
+  "schema": "kilnheart.achievement.v1",
+  "id": "firstSteps",
+  "name": "First Steps",
+  "description": "Survive 1 minute.",
+  "target": 60
+}

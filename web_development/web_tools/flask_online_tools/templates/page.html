@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} - Tool 1{% endblock %}
+{% block description %}{{ page.description }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}">Home</a><span>/</span><span>{{ page.title }}</span></div>
+    <span class="eyebrow">Tool 1</span>
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.description }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container main-stack">
+    {% for heading, body in page.sections %}
+      <section class="panel">
+        <h2>{{ heading }}</h2>
+        <p>{{ body }}</p>
+      </section>
+    {% endfor %}
+
+    {% if page.contact %}
+      <section class="panel">
+        <h2>Feedback Form</h2>
+        <form class="main-stack" action="{{ url_for('contact_submit') }}" method="post">
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="name">Name</label>
+              <input class="field" id="name" name="name" required>
+            </div>
+            <div class="field-group">
+              <label for="email">Email</label>
+              <input class="field" id="email" name="email" type="email">
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="message">Message</label>
+            <textarea class="textarea" id="message" name="message" required placeholder="Tell us which tool you want next..."></textarea>
+          </div>
+          <button class="btn primary" type="submit">Send Message</button>
+        </form>
+      </section>
+    {% endif %}
+
+    <div class="ad-box">Advertisement placeholder - policy page content area</div>
+  </div>
+</section>
+{% endblock %}

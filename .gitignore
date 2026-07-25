@@ -1,0 +1,148 @@
+# =========================
+# Programming Workspace .gitignore
+# =========================
+
+# === Dependencies ===
+node_modules/
+.pnp/
+.pnp.js
+vendor/
+bower_components/
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+*.whl
+venv/
+.venv/
+env/
+.env.local
+.env.*.local
+pip-log.txt
+
+# === Environment & Secrets ===
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.key
+*.cert
+credentials.json
+firebase-key.json
+*firebase-adminsdk*.json
+*-service-account*.json
+credentials_sensitive/
+
+# === Build Outputs ===
+build/
+dist/
+out/
+.next/
+.nuxt/
+.output/
+*.exe
+*.dll
+*.apk
+*.aab
+*.ipa
+
+# === IDE & Editor ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === Java / Kotlin / Android ===
+*.class
+*.jar
+*.war
+.gradle/
+local.properties
+
+# === C / C++ ===
+*.o
+*.obj
+*.a
+*.lib
+*.out
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+
+# === Flutter / Dart ===
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+pubspec.lock
+
+# === Logs ===
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# === Testing ===
+coverage/
+.nyc_output/
+test-results/
+test-artifacts/
+
+# === Misc ===
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.bak
+*.tmp
+*.temp
+instance/
+
+# === SDKs (too large for git) ===
+sdks/
+
+# === Archive (backups, not source code) ===
+archive/
+
+# === Large Files (>100MB, GitHub limit) ===
+# AI model blobs
+ai_ml/electron_3d_assistant/model/
+ai_ml/godot_3d_assistant/assistant/
+# Large datasets
+ai_ml/LLM-FineTuning-LoRA-Suite/3d_dataset.json
+ai_ml/LLM-FineTuning-LoRA-Suite/3ddataset.json
+ai_ml/LLM-FineTuning-LoRA-Suite/dataset.jsonl
+ai_ml/LLM-FineTuning-LoRA-Suite/dataset.csv
+ai_ml/LLM-FineTuning-LoRA-Suite/train.jsonl
+ai_ml/LLM-FineTuning-LoRA-Suite/train1.jsonl
+ai_ml/LLM-FineTuning-LoRA-Suite/finetune_dataset.jsonl
+# Large binary/model files
+*.onnx
+*.keras
+*.h5
+*.pkl
+*.pt
+*.pth
+*.safetensors
+# PDF books & large media
+*.pdf
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.glb
+*.fbx

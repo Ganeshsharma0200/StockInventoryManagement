@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Own Any Desk Voice MVP</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="session-panel" id="entryPanel">
+        <div>
+          <p class="eyebrow">Remote support room</p>
+          <h1>Voice-enabled remote session</h1>
+          <p class="subtle">Host approves every participant. Everyone can talk after mic permission. Only one user can hold control.</p>
+        </div>
+
+        <label>
+          Display name
+          <input id="nameInput" autocomplete="name" maxlength="40" placeholder="Your name">
+        </label>
+
+        <div class="entry-grid">
+          <button id="startBtn" class="primary">Start session</button>
+          <div class="join-box">
+            <input id="codeInput" inputmode="numeric" maxlength="6" placeholder="Session code">
+            <button id="joinBtn">Join</button>
+          </div>
+        </div>
+
+        <p class="status" id="entryStatus"></p>
+      </section>
+
+      <section class="workspace hidden" id="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Session code</p>
+            <h2 id="sessionCode">------</h2>
+          </div>
+          <div class="top-actions">
+            <button id="micBtn" class="icon-button" title="Mute or unmute microphone" aria-label="Mute or unmute microphone">Mic</button>
+            <button id="pttBtn" class="icon-button" title="Hold for push to talk" aria-label="Hold for push to talk">PTT</button>
+            <button id="requestControlBtn">Request control</button>
+            <button id="revokeControlBtn" class="host-only danger">Stop control</button>
+            <button id="endBtn" class="host-only danger">End</button>
+          </div>
+        </header>
+
+        <section class="screen-stage">
+          <div class="screen-placeholder">
+            <div>
+              <span id="controlBadge">Viewer mode</span>
+              <h3>Screen stream placeholder</h3>
+              <p>This MVP wires voice, approval, chat, and control permission state. WebRTC screen video can plug into the same room later.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="lower-grid">
+          <aside class="panel">
+            <div class="panel-head">
+              <h3>Participants</h3>
+              <button id="muteAllBtn" class="host-only">Mute all</button>
+            </div>
+            <div id="pendingList" class="pending-list"></div>
+            <div id="userList" class="user-list"></div>
+          </aside>
+
+          <aside class="panel">
+            <div class="panel-head">
+              <h3>Chat</h3>
+              <span id="voiceStatus" class="pill">Muted</span>
+            </div>
+            <div id="messages" class="messages"></div>
+            <form id="chatForm" class="chat-form">
+              <input id="chatInput" maxlength="500" placeholder="Message everyone">
+              <button>Send</button>
+            </form>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

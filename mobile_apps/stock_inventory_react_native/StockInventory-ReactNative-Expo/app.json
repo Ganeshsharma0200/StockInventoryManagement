@@ -1,0 +1,45 @@
+import Expo from 'expo';
+
+export default {
+  expo: {
+    name: 'Stock Manager',
+    slug: 'stock-manager',
+    version: '1.0.0',
+    orientation: 'portrait',
+    icon: './assets/icon.png',
+    backgroundColor: '#0066CC',
+    splash: {
+      image: './assets/splash.png',
+      resizeMode: 'contain',
+      backgroundColor: '#0066CC',
+    },
+    updates: {
+      fallbackToCacheTimeout: 0,
+    },
+    assetBundlePatterns: ['**/*'],
+    ios: {
+      supportsTabletMode: true,
+      bundleIdentifier: 'com.stockmanager.app',
+      buildNumber: '1',
+    },
+    android: {
+      adaptiveIcon: {
+        foregroundImage: './assets/adaptive-icon.png',
+        backgroundColor: '#0066CC',
+      },
+      package: 'com.stockmanager.app',
+      versionCode: 1,
+    },
+    web: {
+      favicon: './assets/favicon.png',
+    },
+    plugins: [
+      [
+        'expo-barcode-scanner',
+        {
+          cameraPermission: 'Allow Stock Manager to access your camera to scan barcodes.',
+        },
+      ],
+    ],
+  },
+};

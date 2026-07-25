@@ -1,0 +1,13 @@
+{
+  "windowWidth": 1280,
+  "windowHeight": 720,
+  "targetFPS": 60,
+  "useRealAvatar": true,
+  "enableRealAnimations": false,
+  "cameraFov": 45,
+  "avatarScale": 1,
+  "characterPath": "D:/game engine/Idle.glb",
+  "voicePath": "assets/voice.wav",
+  "showGrid": true,
+  "desktopMode": false
+}

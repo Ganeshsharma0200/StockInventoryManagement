@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-puzzle-piece"></i> Chrome Extension</h5>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <img src="{{ url_for('static', filename='img/chrome_extension.png') }}" alt="Chrome Extension" class="img-fluid" style="max-width: 200px;">
+                    <h4 class="mt-3">Evro Download Manager Chrome Extension</h4>
+                    <p class="text-muted">Integrate with your browser for seamless downloading</p>
+                </div>
+
+                <div class="alert alert-info">
+                    <h5><i class="fas fa-info-circle"></i> Extension Features</h5>
+                    <ul>
+                        <li>Download directly from your browser with right-click</li>
+                        <li>Intercept large downloads automatically</li>
+                        <li>Quick access to Evro Download Manager</li>
+                        <li>Configure download settings from Chrome</li>
+                    </ul>
+                </div>
+
+                <h5 class="border-bottom pb-2 mb-3">Installation Instructions</h5>
+                <ol class="mb-4">
+                    <li>Download the Chrome extension package below</li>
+                    <li>Extract the ZIP file to a folder on your computer</li>
+                    <li>Open Chrome and navigate to <code>chrome://extensions</code></li>
+                    <li>Enable "Developer mode" in the top right corner</li>
+                    <li>Click "Load unpacked" and select the folder you extracted</li>
+                    <li>The extension is now installed! Look for the Evro icon in your toolbar</li>
+                </ol>
+
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('static', filename='chrome_extension.zip') }}" class="btn btn-primary">
+                        <i class="fas fa-download"></i> Download Chrome Extension
+                    </a>
+                    <a href="{{ url_for('exe_download') }}" class="btn btn-secondary">
+                        <i class="fas fa-desktop"></i> Download Desktop Application
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-cog"></i> Extension Configuration</h5>
+            </div>
+            <div class="card-body">
+                <p>After installing the extension, you'll need to configure it to connect to your Evro Download Manager:</p>
+                
+                <ol>
+                    <li>Click the Evro icon in your Chrome toolbar</li>
+                    <li>Under "Settings", enter your server URL: <code>http://localhost:5000</code> (or the address where Evro is running)</li>
+                    <li>Make sure "Enable Evro Download Manager" is checked</li>
+                    <li>Click "Save Settings"</li>
+                </ol>
+                
+                <div class="alert alert-warning">
+                    <strong>Note:</strong> The desktop application must be running for the extension to work properly.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

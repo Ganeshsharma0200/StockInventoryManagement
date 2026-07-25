@@ -1,0 +1,6 @@
+{
+  "appId": "com.tent.bill",
+  "appName": "Tent Bill",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}

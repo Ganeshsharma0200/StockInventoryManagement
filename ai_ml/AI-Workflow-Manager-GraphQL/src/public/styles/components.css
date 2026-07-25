@@ -1,0 +1,54 @@
+/* Button Styles */
+.btn {
+  @apply px-4 py-2 rounded-lg transition-all duration-200;
+}
+
+.btn-primary {
+  @apply bg-primary text-white hover:bg-primary-dark;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Card Styles */
+.card {
+  @apply bg-white rounded-xl p-6;
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-normal);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Input Styles */
+.input {
+  @apply px-4 py-2 rounded-lg border border-gray-200;
+  transition: all var(--transition-fast);
+}
+
+.input:focus {
+  @apply border-primary ring-2 ring-primary-light ring-opacity-50;
+  outline: none;
+}
+
+/* Sidebar Navigation */
+.nav-item {
+  @apply flex items-center p-3 rounded-lg transition-all duration-200;
+  color: var(--gray-800);
+}
+
+.nav-item:hover {
+  background-color: var(--primary-light);
+  color: white;
+  transform: translateX(4px);
+}
+
+.nav-item.active {
+  background-color: var(--primary);
+  color: white;
+}

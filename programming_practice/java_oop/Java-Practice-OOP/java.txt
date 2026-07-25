@@ -1,0 +1,13 @@
+J2SE -> JAVA 2 STANDARD EDITION is a core java
+J2EE -> JAVA 2 ENTERPRISE EDITION is a advance java
+J2ME -> JAVA 2 PLATFORM MICRO EDITION
+java is a plateform independ(all os system can used)
+java used interpeter for translate code into machine code
+java extension used .class
+Note:- Multithreading is used for multiple process used multiple program. like in single a used multiple work in single application.
+-> Garbage collection
+-> memory saveing
+-> secure 
+-> robust(all situation it can work)
+-> more then 10000 classes predefined.
+if your function not static so you can not call it that function

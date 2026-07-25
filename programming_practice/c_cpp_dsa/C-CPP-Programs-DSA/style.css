@@ -1,0 +1,52 @@
+body{
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: grey;
+}
+.heart{
+    height: 70px;
+    width: 70px;
+    background: rgb(255, 0, 0);
+    position: relative;
+    transform: rotate(-45deg);
+    box-shadow: 10px 10px 90px red;
+    animation: heart 0.5s linear infinite;
+}
+@keyframes heart{
+    0%{
+        transform: rotate(-45deg) scale(1.00);
+    }
+    35%{
+        transform: rotate(-45deg) scale(.95);
+    }
+    70%{
+        transform: rotate(-45deg) scale(1.9);
+    }
+    100%{
+        transform: rotate(-45deg) scale(1.4);
+    }
+}
+.heart:before{
+    content: '';
+    position: absolute;
+    height: 70px;
+    width: 70px;
+    background: rgb(255, 0, 0);
+    top: -50%;
+    border-radius: 50px;
+    box-shadow: 10px 10px 90px red;
+}
+.heart:after{
+    content: '';
+    position: absolute;
+    height: 70px;
+    width: 70px;
+    background: rgb(255, 0, 0);
+    right : -50%;
+    border-radius: 50px;
+    box-shadow: 10px 10px 90px red;
+}

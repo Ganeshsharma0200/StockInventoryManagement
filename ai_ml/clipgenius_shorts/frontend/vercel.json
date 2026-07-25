@@ -1,0 +1,21 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next",
+  "framework": "nextjs",
+  "installCommand": "npm ci",
+  "devCommand": "npm run dev",
+  "env": {
+    "AUTH_SECRET": "@auth-secret",
+    "AUTH_GOOGLE_ID": "@auth-google-id",
+    "AUTH_GOOGLE_SECRET": "@auth-google-secret",
+    "FASTAPI_URL": "@fastapi-url",
+    "NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY": "@stripe-publishable-key"
+  },
+  "regions": ["iad1"],
+  "rewrites": [
+    {
+      "source": "/api/backend/:path*",
+      "destination": "https://your-api-domain.com/api/v1/:path*"
+    }
+  ]
+}

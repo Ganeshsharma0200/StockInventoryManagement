@@ -1,0 +1,59 @@
+Zero training required – users don’t need to write scripts or configure anything
+
+Cross-application reasoning – understands relationships between multiple open apps
+
+Local API fallback – works even offline (for supported commands), no cloud dependency
+
+Visual element detection – identifies buttons, forms, and text dynamically on screen
+
+Semantic command mapping – can handle variations in how tasks are phrased
+
+Undo last action – capable of reversing previous steps if a mistake was made
+
+Multi-step task execution – breaks natural commands into logical, executable actions
+
+Prompt chaining – uses intermediate reasoning steps between input and action
+
+Language model alignment – designed to interpret tasks safely and predictably
+
+Multi-monitor support – operates across extended screens
+
+Region-based interaction – acts only on a selected window or screen area if needed
+
+Data extraction – pulls values or tables from websites, PDFs, or spreadsheets
+
+File system automation – open, copy, move, rename, and delete files by command
+
+Human-like typing – simulates natural typing rather than instant paste (avoids bans in apps)
+
+Stateful task memory – tracks progress through a task if interrupted
+
+Auto-login & navigation – logs into services using stored credentials (user-approved)
+
+Time-aware behavior – reacts to commands like “every morning” or “after lunch”
+
+Role-adaptive behavior – behaves differently for designers, developers, or admins
+
+Encrypted local storage – all user data/memory encrypted on disk
+
+Multiple user profiles – supports different configurations for each user
+
+GUI-less fallback mode – can run in the background with no interface
+
+Task history log – view or replay recent commands and actions
+
+System-level triggers – reacts to file drops, new emails, calendar events, etc.
+
+Clipboard management – reads, stores, and pastes content from clipboard history
+
+Auto-screenshot for context – captures screen before and after actions for transparency
+
+Command simulation – previews what Vy will do before taking action
+
+Drag-and-drop scripting (planned) – build workflows visually like Zapier/IFTTT
+
+Accessibility tool compatibility – works alongside screen readers and other tools
+
+Toolchain integration – interfaces with VS Code, GitHub, Figma, Notion, etc.
+
+Self-updating agent – installs improvements automatically with user consent

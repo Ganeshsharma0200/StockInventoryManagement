@@ -1,0 +1,8 @@
+{
+  "schema": "kilnheart.passive.v1",
+  "id": "spellbook",
+  "name": "Hourglass Canticle",
+  "description": "Shortens the rhythm between weapon pulses.",
+  "maxLevel": 5,
+  "modifiers": { "cooldownReduction": 0.07 }
+}

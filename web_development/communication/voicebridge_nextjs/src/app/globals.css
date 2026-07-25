@@ -1,0 +1,421 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0d112a;
+  --surface-lowest: rgba(22, 26, 51, 0.7);
+  --surface-low: rgba(28, 33, 62, 0.65);
+  --surface-mid: rgba(36, 40, 66, 0.6);
+  --surface-high: rgba(48, 53, 82, 0.55);
+  --surface-highest: rgba(60, 66, 97, 0.5);
+  --primary: #00d4ff;
+  --primary-light: #a8e8ff;
+  --secondary: #d2bbff;
+  --secondary-dark: #6001d1;
+  --on-surface: #e4e6f0;
+  --on-surface-dim: #8e93a8;
+  --outline: #5a5f73;
+  --success: #5DCAA5;
+  --success-bg: rgba(15,110,86,0.15);
+  --error: #e24b4a;
+  --error-bg: rgba(226,75,74,0.12);
+}
+
+/* ===== RESET ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--on-surface);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::selection { background: rgba(0, 212, 255, 0.3); }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--outline); border-radius: 3px; }
+
+/* ===== ANIMATED ORBS ===== */
+.orb {
+  position: absolute; border-radius: 50%; filter: blur(90px);
+  opacity: 0.22; animation: float 14s ease-in-out infinite; pointer-events: none; z-index: 0;
+}
+.orb-1 { width: 450px; height: 450px; background: var(--primary-light); top: -120px; left: 18%; }
+.orb-2 { width: 380px; height: 380px; background: var(--secondary-dark); bottom: -60px; right: 12%; animation-delay: -5s; }
+.orb-3 { width: 280px; height: 280px; background: #2e4a3f; top: 38%; left: -6%; animation-delay: -9s; }
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+@keyframes msgIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== GLASS ===== */
+.glass {
+  background: rgba(22, 26, 51, 0.75);
+  backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(60,73,78,0.18);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+/* ===== GRADIENT TEXT ===== */
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light), var(--secondary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+/* ===== GLOW BUTTON ===== */
+.glow-btn {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: var(--bg); border: none; font-weight: 600; cursor: pointer;
+  box-shadow: 0 0 24px rgba(0,212,255,0.25);
+  transition: all 0.3s ease;
+}
+.glow-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 36px rgba(0,212,255,0.45);
+}
+
+/* ========================================
+   LANDING PAGE — RESPONSIVE
+   ======================================== */
+.landing-page {
+  min-height: 100vh; display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+}
+
+/* Nav */
+.landing-nav {
+  position: relative; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px;
+}
+.landing-logo { display: flex; align-items: center; gap: 10px; }
+.landing-auth-btns { display: flex; align-items: center; gap: 10px; }
+
+.btn-outline-white {
+  padding: 8px 16px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+  text-decoration: none; display: flex; align-items: center; gap: 6px;
+  transition: all 0.3s;
+}
+.btn-outline-white:hover { border-color: var(--primary); background: rgba(0,212,255,0.08); }
+
+.btn-glow-nav {
+  padding: 8px 16px; border-radius: 999px;
+  font-size: 13px; font-weight: 600;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: var(--bg); text-decoration: none;
+  display: flex; align-items: center; gap: 6px;
+  box-shadow: 0 0 16px rgba(0,212,255,0.2);
+  transition: all 0.3s;
+}
+.btn-glow-nav:hover { box-shadow: 0 0 28px rgba(0,212,255,0.4); transform: translateY(-1px); }
+
+.btn-icon { font-size: 18px; }
+
+/* Hero */
+.landing-hero {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; z-index: 10; padding: 20px 20px 0;
+}
+.landing-title {
+  font-size: 2rem; font-weight: 800; text-align: center;
+  line-height: 1.15; margin-bottom: 16px;
+}
+.landing-desc {
+  color: var(--on-surface-dim); font-size: 14px; text-align: center;
+  max-width: 440px; line-height: 1.7; margin-bottom: 32px;
+}
+
+/* CTA row */
+.landing-cta-row {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  margin-bottom: 36px; width: 100%;
+}
+.btn-glow-cta {
+  padding: 14px 32px; border-radius: 999px;
+  font-size: 15px; font-weight: 600;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: var(--bg); text-decoration: none;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  box-shadow: 0 0 24px rgba(0,212,255,0.3);
+  transition: all 0.3s; width: 100%; max-width: 300px;
+}
+.btn-glow-cta:hover { box-shadow: 0 0 36px rgba(0,212,255,0.5); transform: translateY(-2px); }
+
+.btn-outline-cta {
+  padding: 14px 32px; border-radius: 999px;
+  font-size: 15px; font-weight: 600;
+  border: 1px solid rgba(255,255,255,0.2); color: #fff;
+  text-decoration: none;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  transition: all 0.3s; width: 100%; max-width: 300px;
+}
+.btn-outline-cta:hover { border-color: var(--primary); background: rgba(0,212,255,0.06); }
+
+/* Features */
+.landing-features {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 12px; width: 100%; max-width: 500px;
+}
+.feature-card {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 20px 12px; border-radius: 16px; text-align: center;
+  transition: all 0.3s; cursor: default;
+}
+.feature-card:hover { border-color: rgba(168,232,255,0.15); }
+.feature-label { font-size: 13px; font-weight: 600; color: #fff; }
+.feature-desc { font-size: 11px; color: var(--on-surface-dim); }
+
+/* Footer */
+.landing-footer {
+  position: relative; z-index: 10; text-align: center;
+  padding: 20px; font-size: 11px; color: var(--on-surface-dim); opacity: 0.5;
+}
+
+/* ===== DESKTOP (768px+) ===== */
+@media (min-width: 768px) {
+  .landing-nav { padding: 24px 48px; }
+  .landing-auth-btns { gap: 16px; }
+  .btn-outline-white, .btn-glow-nav { padding: 10px 24px; font-size: 14px; }
+  .btn-label { display: inline; }
+
+  .landing-hero { padding: 0 48px; }
+  .landing-title { font-size: 3.5rem; margin-bottom: 24px; }
+  .landing-desc { font-size: 16px; margin-bottom: 48px; }
+
+  .landing-cta-row { flex-direction: row; justify-content: center; gap: 24px; }
+  .btn-glow-cta, .btn-outline-cta { width: auto; max-width: none; padding: 16px 40px; font-size: 16px; }
+
+  .landing-features { grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 800px; }
+  .feature-card { padding: 28px 16px; border-radius: 20px; }
+  .feature-card .material-symbols-outlined { font-size: 32px !important; }
+  .feature-label { font-size: 14px; }
+
+  .landing-footer { padding: 24px; font-size: 12px; }
+}
+
+/* ===== LARGE DESKTOP (1200px+) ===== */
+@media (min-width: 1200px) {
+  .landing-nav { padding: 28px 72px; }
+  .landing-title { font-size: 4rem; }
+  .landing-cta-row { margin-bottom: 56px; }
+}
+
+/* ========================================
+   CLERK AUTH — RESPONSIVE
+   ======================================== */
+.cl-rootBox { background: transparent !important; box-shadow: none !important; border: none !important; }
+.cl-card {
+  background: rgba(22, 26, 51, 0.85) !important;
+  backdrop-filter: blur(32px) !important; -webkit-backdrop-filter: blur(32px) !important;
+  border: 1px solid rgba(60,73,78,0.2) !important;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.4) !important;
+  border-radius: 20px !important; padding: 24px !important;
+  max-width: 90vw !important;
+}
+@media (min-width: 768px) {
+  .cl-card { padding: 32px !important; max-width: 420px !important; }
+}
+.cl-headerTitle { color: var(--on-surface) !important; font-size: 20px !important; font-weight: 700 !important; }
+.cl-headerSubtitle { color: var(--on-surface-dim) !important; font-size: 13px !important; }
+.cl-formFieldInput {
+  background: var(--surface-lowest) !important;
+  border: 1px solid rgba(60,73,78,0.25) !important;
+  color: var(--on-surface) !important; border-radius: 12px !important;
+  padding: 12px 16px !important; font-size: 14px !important;
+}
+.cl-formFieldInput:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 2px rgba(0,212,255,0.15) !important;
+}
+.cl-formFieldLabel { color: var(--on-surface-dim) !important; font-size: 13px !important; }
+.cl-formButtonPrimary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light)) !important;
+  color: var(--bg) !important; border-radius: 12px !important;
+  padding: 12px 20px !important; font-size: 15px !important; font-weight: 600 !important;
+  box-shadow: 0 0 20px rgba(0,212,255,0.25) !important; margin-top: 8px !important;
+}
+.cl-socialButtonsBlockButton {
+  background: var(--surface-lowest) !important; border: 1px solid rgba(60,73,78,0.2) !important;
+  border-radius: 12px !important; padding: 12px 16px !important; color: var(--on-surface) !important;
+}
+.cl-dividerLine { background: rgba(60,73,78,0.2) !important; }
+.cl-dividerText { color: var(--on-surface-dim) !important; }
+.cl-footerActionLink { color: var(--primary) !important; font-weight: 600 !important; }
+.cl-footerActionText { color: var(--on-surface-dim) !important; }
+.cl-internal-b3fm6y { background: rgba(22, 26, 51, 0.9) !important; border-radius: 0 0 20px 20px !important; }
+
+/* ===== CLERK — NUCLEAR WHITE TEXT OVERRIDE ===== */
+/* Force ALL Clerk text white on dark background */
+
+/* Popover dropdown */
+.cl-userButtonPopoverCard {
+  background: rgba(22, 26, 51, 0.97) !important;
+  backdrop-filter: blur(32px) !important; -webkit-backdrop-filter: blur(32px) !important;
+  border: 1px solid rgba(60,73,78,0.25) !important;
+  box-shadow: 0 16px 64px rgba(0,0,0,0.5) !important;
+  border-radius: 16px !important;
+}
+
+/* Modal / profile page container */
+.cl-modalContent, .cl-modal-content,
+.cl-userProfile-root, .cl-organizationProfile-root {
+  background: rgba(13, 17, 42, 0.98) !important;
+  color: #fff !important;
+}
+
+/* Sidebar nav in profile */
+.cl-navbar, .cl-navbarButtons {
+  background: rgba(22, 26, 51, 0.95) !important;
+}
+.cl-navbarButton {
+  color: #e4e6f0 !important;
+}
+.cl-navbarButton[data-active="true"],
+.cl-navbarButton:hover {
+  background: rgba(0, 212, 255, 0.1) !important;
+  color: var(--primary) !important;
+}
+
+/* EVERYTHING inside Clerk — force white text */
+.cl-userButtonPopoverCard *,
+.cl-modalContent *,
+.cl-modal-content *,
+.cl-userProfile-root *,
+.cl-profilePage *,
+.cl-profileSection *,
+.cl-navbar *,
+.cl-menuList *,
+.cl-card *,
+[data-clerk-component] span,
+[data-clerk-component] p,
+[data-clerk-component] h1,
+[data-clerk-component] h2,
+[data-clerk-component] h3,
+[data-clerk-component] label,
+[data-clerk-component] a,
+[data-clerk-component] div {
+  color: #e4e6f0 !important;
+}
+
+/* Specific section titles */
+.cl-profileSectionTitle,
+.cl-profileSectionTitleText,
+.cl-headerTitle,
+.cl-headerSubtitle,
+.cl-userPreviewMainIdentifier,
+.cl-activeDevice-current,
+.cl-breadcrumbs * {
+  color: #fff !important;
+}
+
+/* Secondary / dim text */
+.cl-userPreviewSecondaryIdentifier,
+.cl-profileSectionContent__danger p,
+.cl-formFieldHintText,
+.cl-footerActionText {
+  color: #8e93a8 !important;
+}
+
+/* Buttons inside profile */
+.cl-userButtonPopoverActionButton,
+.cl-userButtonPopoverActionButtonText,
+.cl-menuItem {
+  color: #fff !important;
+}
+.cl-userButtonPopoverActionButtonIcon,
+.cl-menuItem svg {
+  color: #8e93a8 !important;
+}
+.cl-userButtonPopoverActionButton:hover,
+.cl-menuItem:hover {
+  background: rgba(60,73,78,0.25) !important;
+}
+
+/* Badges */
+.cl-badge {
+  color: #fff !important;
+  background: rgba(0,212,255,0.15) !important;
+  border: 1px solid rgba(0,212,255,0.3) !important;
+}
+
+/* Links inside Clerk */
+.cl-footerActionLink {
+  color: var(--primary) !important;
+  font-weight: 600 !important;
+}
+
+/* Form inputs inside profile */
+.cl-formFieldInput {
+  background: var(--surface-lowest) !important;
+  border: 1px solid rgba(60,73,78,0.25) !important;
+  color: #fff !important;
+  border-radius: 12px !important;
+  padding: 12px 16px !important;
+}
+.cl-formFieldLabel {
+  color: #8e93a8 !important;
+}
+
+/* Profile action buttons (Update profile, etc) */
+.cl-profileSectionPrimaryButton,
+.cl-profileSectionPrimaryButton * {
+  color: var(--primary) !important;
+}
+
+/* Close button */
+.cl-modalCloseButton {
+  color: #8e93a8 !important;
+}
+.cl-modalCloseButton:hover {
+  color: #fff !important;
+}
+
+/* Dev mode bar */
+.cl-internal-b3fm6y {
+  background: rgba(22, 26, 51, 0.95) !important;
+  border-radius: 0 0 20px 20px !important;
+}
+
+/* Dividers */
+.cl-dividerLine {
+  background: rgba(60,73,78,0.2) !important;
+}
+.cl-dividerText {
+  color: #8e93a8 !important;
+}
+
+/* Connected accounts, three-dot menu */
+.cl-menuButton, .cl-menuButton * {
+  color: #8e93a8 !important;
+}
+.cl-menuButton:hover, .cl-menuButton:hover * {
+  color: #fff !important;
+}
+
+/* ========================================
+   DASHBOARD — RESPONSIVE
+   ======================================== */
+.dash-grid {
+  grid-template-columns: 1fr !important;
+}
+@media (min-width: 768px) {
+  .dash-grid {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+/* ========================================
+   ORBS — RESPONSIVE
+   ======================================== */
+@media (max-width: 767px) {
+  .orb-1 { width: 250px; height: 250px; top: -80px; left: 5%; }
+  .orb-2 { width: 200px; height: 200px; bottom: -40px; right: 5%; }
+  .orb-3 { width: 150px; height: 150px; }
+}

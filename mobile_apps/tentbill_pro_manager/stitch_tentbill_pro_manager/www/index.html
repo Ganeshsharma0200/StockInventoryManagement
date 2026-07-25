@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>VoltFlow Pro — Tent Electricity Manager</title>
+    <meta name="description" content="VoltFlow Pro: Premium tent electricity billing & management system. Real-time consumption tracking, automated billing, and comprehensive reporting."/>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-surface": "#191c1d",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "on-primary-fixed": "#0f0069",
+                        "on-background": "#191c1d",
+                        "on-tertiary-fixed": "#351000",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#005321",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-secondary-fixed": "#002109",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#dad7ff",
+                        "primary-fixed": "#e2dfff",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-fixed": "#6bff8f",
+                        "on-tertiary-container": "#ffd2be",
+                        "secondary-container": "#6bff8f",
+                        "primary-container": "#4f46e5",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-secondary-container": "#007432",
+                        "tertiary-container": "#a44100",
+                        "on-surface-variant": "#464555",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c7c4d8",
+                        "secondary": "#006e2f",
+                        "surface-tint": "#4d44e3",
+                        "background": "#f8f9fa",
+                        "primary": "#3525cd",
+                        "inverse-on-surface": "#f0f1f2",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-bright": "#f8f9fa",
+                        "surface-container-high": "#e7e8e9",
+                        "tertiary-fixed": "#ffdbcc",
+                        "surface": "#f8f9fa",
+                        "outline": "#777587",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary": "#7e3000",
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed-dim": "#4ae176"
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        "2xl": "1rem",
+                        "3xl": "1.5rem",
+                        full: "9999px"
+                    },
+                    fontFamily: {
+                        headline: ["Manrope", "sans-serif"],
+                        body: ["Inter", "sans-serif"],
+                        label: ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- SheetJS for Excel export/import -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+    <!-- jsPDF for PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="css/styles.css"/>
+</head>
+<body class="bg-background font-body text-on-surface min-h-screen">
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed top-20 right-4 z-[200] flex flex-col gap-2"></div>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] hidden flex items-center justify-center p-4">
+        <div id="modal-content" class="bg-surface-container-lowest rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto"></div>
+    </div>
+
+    <!-- Login Page (full screen, no shell) -->
+    <div id="login-page" class="hidden"></div>
+
+    <!-- App Shell (shown after login) -->
+    <div id="app-shell" class="hidden">
+        <!-- TopAppBar -->
+        <header id="top-app-bar" class="fixed top-0 w-full z-50 bg-slate-50/80 backdrop-blur-xl flex items-center justify-between px-6 h-16">
+            <div class="flex items-center gap-4">
+                <button id="menu-toggle" class="hover:opacity-80 transition-opacity active:scale-95 text-indigo-700 lg:hidden">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <h1 class="font-headline font-extrabold text-xl tracking-tighter text-indigo-700">VoltFlow Pro</h1>
+            </div>
+            <div class="hidden md:flex items-center gap-8">
+                <nav id="desktop-nav" class="flex gap-6">
+                    <a href="#/dashboard" class="nav-link font-bold text-sm tracking-tight transition-opacity hover:opacity-80" data-page="dashboard">Dashboard</a>
+                    <a href="#/customers" class="nav-link font-bold text-sm tracking-tight transition-opacity hover:opacity-80" data-page="customers">Customers</a>
+                    <a href="#/generate-bill" class="nav-link font-bold text-sm tracking-tight transition-opacity hover:opacity-80" data-page="generate-bill">Billing</a>
+                    <a href="#/bill-history" class="nav-link font-bold text-sm tracking-tight transition-opacity hover:opacity-80" data-page="bill-history">Reports</a>
+                    <a href="#/settings" class="nav-link font-bold text-sm tracking-tight transition-opacity hover:opacity-80" data-page="settings">Settings</a>
+                </nav>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="relative" id="profile-wrapper">
+                    <button id="profile-toggle" class="flex items-center gap-2 hover:opacity-80 transition-opacity active:scale-95">
+                        <div class="w-9 h-9 rounded-full overflow-hidden bg-primary-container flex items-center justify-center" id="nav-avatar">
+                            <img id="nav-avatar-img" alt="Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC1vylGDqbsVqB5TxSG4dnbQ5q5LXrQmtVaOU2sIEU-Pj_IDYExldux5axE39Mmyk7d3qFuyhu0omAHInEJMywdOve6PUswK03SBY7r4NRqs7EeaZ3l93vd0ybZhtoAv7lOxdg8j-LE7MYEzYHRE4l86JvJuQaoO9x1Tp-ag7akaPh__a2a22TS44vy0yBYUe3g_I_OqP0s6OHq_gn0RQOT0fsLafXCD3cuM8j-QOd3kEB4qKRYsTJQ60405LSrmSHcJFEPtdTjIY" class="w-full h-full object-cover"/>
+                        </div>
+                        <span class="material-symbols-outlined text-on-surface-variant text-sm hidden md:inline">expand_more</span>
+                    </button>
+                    <!-- Profile Dropdown -->
+                    <div id="profile-dropdown" class="hidden absolute right-0 top-full mt-2 w-72 bg-surface-container-lowest rounded-2xl shadow-2xl z-[80] overflow-hidden border border-outline-variant/10">
+                        <div class="p-5 bg-gradient-to-r from-primary to-primary-container text-white">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-full overflow-hidden bg-white/20 flex items-center justify-center flex-shrink-0" id="dropdown-avatar-wrap">
+                                    <img id="dropdown-avatar-img" alt="Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC1vylGDqbsVqB5TxSG4dnbQ5q5LXrQmtVaOU2sIEU-Pj_IDYExldux5axE39Mmyk7d3qFuyhu0omAHInEJMywdOve6PUswK03SBY7r4NRqs7EeaZ3l93vd0ybZhtoAv7lOxdg8j-LE7MYEzYHRE4l86JvJuQaoO9x1Tp-ag7akaPh__a2a22TS44vy0yBYUe3g_I_OqP0s6OHq_gn0RQOT0fsLafXCD3cuM8j-QOd3kEB4qKRYsTJQ60405LSrmSHcJFEPtdTjIY" class="w-full h-full object-cover"/>
+                                </div>
+                                <div class="min-w-0">
+                                    <p id="dropdown-name" class="font-bold text-sm truncate">Admin</p>
+                                    <p id="dropdown-email" class="text-xs opacity-80 truncate">admin@voltflow.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-2">
+                            <button onclick="App.showProfileModal()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-low transition-colors text-left">
+                                <span class="material-symbols-outlined text-primary text-lg">person</span>
+                                <span class="text-sm font-semibold text-on-surface">Edit Profile</span>
+                            </button>
+                            <button onclick="window.location.hash='#/settings'" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-surface-container-low transition-colors text-left">
+                                <span class="material-symbols-outlined text-on-surface-variant text-lg">settings</span>
+                                <span class="text-sm font-semibold text-on-surface">Settings</span>
+                            </button>
+                            <div class="border-t border-outline-variant/15 my-1"></div>
+                            <button id="logout-btn" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-error-container transition-colors text-left">
+                                <span class="material-symbols-outlined text-error text-lg">logout</span>
+                                <span class="text-sm font-semibold text-error">Logout</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Side Drawer (Mobile) -->
+        <div id="side-drawer" class="fixed inset-0 z-[60] hidden">
+            <div class="absolute inset-0 bg-black/30" id="drawer-overlay"></div>
+            <aside class="absolute left-0 top-0 h-full w-72 bg-surface-container-lowest shadow-2xl p-6 pt-8 transform transition-transform">
+                <div class="flex items-center gap-3 mb-10">
+                    <div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+                        <span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+                    </div>
+                    <span class="font-headline font-extrabold text-xl tracking-tighter text-primary">VoltFlow Pro</span>
+                </div>
+                <nav class="flex flex-col gap-2" id="drawer-nav">
+                    <a href="#/dashboard" class="drawer-link flex items-center gap-4 p-4 rounded-xl transition-all" data-page="dashboard">
+                        <span class="material-symbols-outlined">dashboard</span>
+                        <span class="font-bold text-sm">Dashboard</span>
+                    </a>
+                    <a href="#/customers" class="drawer-link flex items-center gap-4 p-4 rounded-xl transition-all" data-page="customers">
+                        <span class="material-symbols-outlined">people</span>
+                        <span class="font-bold text-sm">Customers</span>
+                    </a>
+                    <a href="#/generate-bill" class="drawer-link flex items-center gap-4 p-4 rounded-xl transition-all" data-page="generate-bill">
+                        <span class="material-symbols-outlined">receipt_long</span>
+                        <span class="font-bold text-sm">Generate Bill</span>
+                    </a>
+                    <a href="#/bill-history" class="drawer-link flex items-center gap-4 p-4 rounded-xl transition-all" data-page="bill-history">
+                        <span class="material-symbols-outlined">analytics</span>
+                        <span class="font-bold text-sm">Bill History</span>
+                    </a>
+                    <a href="#/reports" class="drawer-link flex items-center gap-4 p-4 rounded-xl transition-all" data-page="reports">
+                        <span class="material-symbols-outlined">upload_file</span>
+                        <span class="font-bold text-sm">Reports & Data</span>
+                    </a>
+                    <a href="#/settings" class="drawer-link flex items-center gap-4 p-4 rounded-xl transition-all" data-page="settings">
+                        <span class="material-symbols-outlined">settings</span>
+                        <span class="font-bold text-sm">Settings</span>
+                    </a>
+                </nav>
+                <div class="mt-auto pt-8 border-t border-outline-variant/20 absolute bottom-8 left-6 right-6">
+                    <button id="drawer-logout" class="flex items-center gap-4 p-4 rounded-xl text-error hover:bg-error-container transition-all w-full">
+                        <span class="material-symbols-outlined">logout</span>
+                        <span class="font-bold text-sm">Logout</span>
+                    </button>
+                </div>
+            </aside>
+        </div>
+
+        <!-- Main Content Area -->
+        <main id="page-content" class="pt-24 pb-32 md:pb-12 px-4 sm:px-6 max-w-7xl mx-auto min-h-screen">
+            <!-- Pages render here -->
+        </main>
+
+        <!-- BottomNavBar (Mobile Only) -->
+        <nav id="bottom-nav" class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-2 pb-6 bg-white/80 backdrop-blur-xl z-50 rounded-t-3xl shadow-[0_-4px_24px_rgba(0,0,0,0.04)]">
+            <a href="#/dashboard" class="bottom-nav-link flex flex-col items-center justify-center px-3 py-1 active:scale-90 transition-all duration-200" data-page="dashboard">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-[11px] font-semibold tracking-wide uppercase mt-1">Dashboard</span>
+            </a>
+            <a href="#/customers" class="bottom-nav-link flex flex-col items-center justify-center px-3 py-1 active:scale-90 transition-all duration-200" data-page="customers">
+                <span class="material-symbols-outlined">people</span>
+                <span class="text-[11px] font-semibold tracking-wide uppercase mt-1">Customers</span>
+            </a>
+            <a href="#/generate-bill" class="bottom-nav-link flex flex-col items-center justify-center px-3 py-1 active:scale-90 transition-all duration-200" data-page="generate-bill">
+                <span class="material-symbols-outlined">bolt</span>
+                <span class="text-[11px] font-semibold tracking-wide uppercase mt-1">Billing</span>
+            </a>
+            <a href="#/bill-history" class="bottom-nav-link flex flex-col items-center justify-center px-3 py-1 active:scale-90 transition-all duration-200" data-page="bill-history">
+                <span class="material-symbols-outlined">analytics</span>
+                <span class="text-[11px] font-semibold tracking-wide uppercase mt-1">Reports</span>
+            </a>
+            <a href="#/settings" class="bottom-nav-link flex flex-col items-center justify-center px-3 py-1 active:scale-90 transition-all duration-200" data-page="settings">
+                <span class="material-symbols-outlined">settings</span>
+                <span class="text-[11px] font-semibold tracking-wide uppercase mt-1">Settings</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Ambient Gradient Blobs -->
+    <div class="fixed top-0 right-0 -z-10 w-[500px] h-[500px] bg-primary-fixed-dim rounded-full blur-[120px] opacity-20 pointer-events-none translate-x-1/2 -translate-y-1/2"></div>
+    <div class="fixed bottom-0 left-0 -z-10 w-[400px] h-[400px] bg-secondary-fixed-dim rounded-full blur-[100px] opacity-10 pointer-events-none -translate-x-1/2 translate-y-1/2"></div>
+
+    <!-- Scripts -->
+    <script src="js/store.js"></script>
+    <script src="js/pages/login.js"></script>
+    <script src="js/pages/dashboard.js"></script>
+    <script src="js/pages/customers.js"></script>
+    <script src="js/pages/generateBill.js"></script>
+    <script src="js/pages/billHistory.js"></script>
+    <script src="js/pages/reports.js"></script>
+    <script src="js/pages/settings.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

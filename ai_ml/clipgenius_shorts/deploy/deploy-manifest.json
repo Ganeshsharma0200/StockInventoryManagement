@@ -1,0 +1,49 @@
+{
+  "name": "clipgenius",
+  "dockerfiles": {
+    "backend": "./backend/Dockerfile"
+  },
+  "services": {
+    "backend-api": {
+      "type": "web",
+      "runtime": "docker",
+      "buildContext": "./backend",
+      "envVars": [
+        "SECRET_KEY",
+        "DB_USER",
+        "DB_PASSWORD",
+        "DB_HOST",
+        "DB_PORT",
+        "DB_NAME",
+        "REDIS_URL",
+        "AWS_ACCESS_KEY_ID",
+        "AWS_SECRET_ACCESS_KEY",
+        "S3_BUCKET_NAME",
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET",
+        "OPENAI_API_KEY",
+        "STRIPE_SECRET_KEY",
+        "STRIPE_WEBHOOK_SECRET",
+        "FRONTEND_URL"
+      ],
+      "port": 8000,
+      "healthCheckPath": "/health"
+    },
+    "celery-worker": {
+      "type": "worker",
+      "runtime": "docker",
+      "buildContext": "./backend",
+      "command": "celery -A app.infrastructure.worker.celery_app worker --loglevel=info --concurrency=2"
+    },
+    "database": {
+      "type": "managed",
+      "engine": "postgresql",
+      "version": "15"
+    },
+    "redis": {
+      "type": "managed",
+      "engine": "redis",
+      "version": "7"
+    }
+  }
+}

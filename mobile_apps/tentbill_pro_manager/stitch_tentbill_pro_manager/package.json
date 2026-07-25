@@ -1,0 +1,14 @@
+{
+    "name": "voltflow-pro",
+    "version": "1.0.0",
+    "description": "VoltFlow Pro — Premium Tent Electricity Bill Manager",
+    "scripts": {
+        "dev": "npx -y serve@latest . -l 3000 --no-clipboard",
+        "start": "npx -y serve@latest . -l 3000 --no-clipboard"
+    },
+    "dependencies": {
+        "@capacitor/android": "^8.3.0",
+        "@capacitor/cli": "^8.3.0",
+        "@capacitor/core": "^8.3.0"
+    }
+}

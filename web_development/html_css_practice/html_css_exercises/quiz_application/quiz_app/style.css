@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    background-image: url(https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9e54fcef-c565-4039-9963-cf31a5e41081/dbdhwev-0a59192d-7e98-4ec7-8af5-fe600a42c807.gif?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiJcL2ZcLzllNTRmY2VmLWM1NjUtNDAzOS05OTYzLWNmMzFhNWU0MTA4MVwvZGJkaHdldi0wYTU5MTkyZC03ZTk4LTRlYzctOGFmNS1mZTYwMGE0MmM4MDcuZ2lmIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.ucHwUdReAU6fIJCVsn8D27q8PschklCPMc0oDL17P-I);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    height: 650px;
+    border-radius: 25px;
+    padding: 20px;
+    background-image: url(qiz.png);
+    box-shadow: 20px 20px 30px 0px rgba(84, 166, 184, 0.7);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+h1 {
+    font-size: 2.5rem;
+    text-align: center;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.hlogo {
+    height: 140px;
+    border-radius: 70px;
+    justify-content: right;
+    align-items: right;
+}
+.logo{
+    border-radius: 100%;
+    justify-content: right;
+    position: relative;
+    align-items: right;
+    display: flex;
+}
+.navbar {
+    display: flex;
+    justify-content: space-between;
+}
+
+.hnav-link {
+    display: flex;
+    justify-content: space-between;
+}
+
+ul, li {
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    list-style: none;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: white;
+    font-size: 1rem;
+    position: relative;
+}
+
+.nav-link:hover::after {
+    content: '';
+    display: block;
+    height: 2px;
+    background-color: #3498db;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -5px;
+    transition: width 0.3s;
+    width: 100%;
+}
+
+.nav-btn {
+    background-color: rgb(98 62 158);
+    width: 90px;
+
+    border-radius: 20px;
+    padding: 4px;
+    transition: 0.3s;
+    text-align: center;
+}
+
+.nav-btn:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+.Login-form {
+    display: flex;
+    justify-content: space-evenly;
+    align-content: left;
+    padding: 20px;
+    margin: 20px;
+    width: 60%  ;
+    display: inline-block;
+}
+
+.form-container {
+    flex-basis: 50%;
+    padding-top: 11rem;
+}
+
+.form {
+    padding: 20px 20px;
+    
+}
+
+input[type=text], input[type=password], select {
+    width: 40%;
+    padding: 12px 20px;
+    margin: 1rem 0;
+    border: 1px solid black;
+    border-radius: 4px;
+}
+
+.btn-submit {
+    
+width: 20%;
+height: 2rem;
+background-color: #753690a3;
+color: white;
+}
+
+.btn-sumit:hover {
+    background-color: #27ae60;
+    transform: translateY(-2px);
+}
+
+.form-img {
+    display: flex;
+    width: 350px;
+    justify-content: space-around;
+    border-radius: 20px;
+}
+
+@media (max-width: 768px) {
+    .Login-form {
+        flex-direction: column;
+    }
+
+    .form-img {
+        margin-top: 20px;
+        width: 100%;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        align-items: top;
+        padding-bottom: 9rem;
+    }
+
+    .nav-link {
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+}
+
+.heading {
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 40s ease, transform 20s ease;
+}
+
+.heading.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Button hover shadow effect */
+button {
+    transition: box-shadow 0.3s ease;
+}
+
+button:hover {
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+}
+/* .form-input{
+    width: 40%;
+} */

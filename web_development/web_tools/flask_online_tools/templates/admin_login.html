@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Admin Login - Tool 1{% endblock %}
+{% block description %}Login to the Tool 1 demo admin panel.{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Admin</span>
+    <h1>Admin Login</h1>
+    <p class="lead">Demo password is <strong>admin123</strong>. Replace this with real authentication before production.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <form class="panel main-stack" method="post">
+      <div class="field-group">
+        <label for="password">Password</label>
+        <input class="field" id="password" name="password" type="password" required>
+      </div>
+      <button class="btn primary" type="submit">Login</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

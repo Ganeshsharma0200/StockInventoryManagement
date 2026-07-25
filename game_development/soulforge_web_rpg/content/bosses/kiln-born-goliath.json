@@ -1,0 +1,9 @@
+{
+  "schema": "kilnheart.boss.v1",
+  "id": "ashTitan",
+  "name": "Kiln-Born Goliath",
+  "speed": 78,
+  "health": 850,
+  "damage": 28,
+  "radius": 82
+}

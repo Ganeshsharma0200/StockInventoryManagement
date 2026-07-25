@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | VoltFlow Pro</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-surface": "#191c1d",
+                        "tertiary-fixed-dim": "#ffb695",
+                        "on-primary-fixed": "#0f0069",
+                        "on-background": "#191c1d",
+                        "on-tertiary-fixed": "#351000",
+                        "on-primary-fixed-variant": "#3323cc",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#005321",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "on-secondary-fixed": "#002109",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#dad7ff",
+                        "primary-fixed": "#e2dfff",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-fixed": "#6bff8f",
+                        "on-tertiary-container": "#ffd2be",
+                        "secondary-container": "#6bff8f",
+                        "primary-container": "#4f46e5",
+                        "primary-fixed-dim": "#c3c0ff",
+                        "on-secondary-container": "#007432",
+                        "tertiary-container": "#a44100",
+                        "on-surface-variant": "#464555",
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c7c4d8",
+                        "secondary": "#006e2f",
+                        "surface-tint": "#4d44e3",
+                        "background": "#f8f9fa",
+                        "primary": "#3525cd",
+                        "inverse-on-surface": "#f0f1f2",
+                        "inverse-primary": "#c3c0ff",
+                        "surface-bright": "#f8f9fa",
+                        "surface-container-high": "#e7e8e9",
+                        "tertiary-fixed": "#ffdbcc",
+                        "surface": "#f8f9fa",
+                        "outline": "#777587",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary": "#7e3000",
+                        "inverse-surface": "#2e3132",
+                        "secondary-fixed-dim": "#4ae176"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .editorial-shadow {
+            box-shadow: 0 24px 48px -12px rgba(25, 28, 29, 0.06);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body text-on-surface min-h-screen flex flex-col md:flex-row overflow-hidden">
+<!-- Left Narrative Column (Hero Visuals) -->
+<section class="hidden md:flex md:w-1/2 lg:w-3/5 bg-primary relative items-center justify-center p-12 overflow-hidden">
+<!-- Abstract Energy Background -->
+<div class="absolute inset-0 z-0 opacity-40 mix-blend-overlay">
+<img class="w-full h-full object-cover" data-alt="Abstract visualization of flowing blue energy lines and glowing geometric nodes on a deep indigo background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7JwCffPOUbdIHBcags5rF8lBJE4DvvfrbSFgRdr69BlYk4Gts_oLZYt8GB-fHVy9FyghBtTH1egUwjF329Gqr65HUSooq3vhCtX8g_-gJ6117bn2uiJ0Mvd4813bY3wqK-iNZg_2EmmAQT1fIGiceFvw8BCViYujj5ugG_3M9l5K5Gh9CE3Da1vsZjhpvW77I02JPx23oGjppY3swOa3ALQyCh7RGF9VIG0Q0WddJ0gDbgEFaWw0C-CHVRKrRbLNto4-PerlAfsc"/>
+</div>
+<!-- Floating Stats Glass Card -->
+<div class="relative z-10 glass-panel p-8 rounded-xl editorial-shadow max-w-md">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-fixed" data-icon="bolt">bolt</span>
+</div>
+<div>
+<p class="font-label text-xs uppercase tracking-widest text-on-surface-variant">Live System Status</p>
+<p class="font-headline text-lg font-bold text-on-surface">Efficiency Optimized</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-3/4 rounded-full"></div>
+</div>
+<div class="flex justify-between items-end">
+<span class="font-label text-sm text-on-surface-variant">Current Flow Rate</span>
+<span class="font-headline text-2xl font-extrabold text-primary">84.2 kW</span>
+</div>
+</div>
+</div>
+<!-- Ambient Branding Overlay -->
+<div class="absolute bottom-12 left-12 z-10">
+<h1 class="font-headline text-4xl lg:text-6xl font-extrabold text-on-primary tracking-tighter leading-none mb-4">
+                VoltFlow Pro
+            </h1>
+<p class="text-primary-fixed text-lg max-w-xs font-medium">
+                The Luminous Ledger for next-generation energy management.
+            </p>
+</div>
+</section>
+<!-- Right Login Column (Form) -->
+<main class="w-full md:w-1/2 lg:w-2/5 flex flex-col justify-center px-6 py-12 sm:px-12 lg:px-20 bg-surface relative">
+<!-- Mobile Logo (Suppress on Desktop) -->
+<div class="md:hidden flex items-center gap-2 mb-12">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="electric_bolt" style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+</div>
+<span class="font-headline font-extrabold text-2xl tracking-tighter text-primary">VoltFlow Pro</span>
+</div>
+<header class="mb-10">
+<h2 class="font-headline text-3xl font-extrabold text-on-surface tracking-tight mb-2">
+                Tent Electricity Manager
+            </h2>
+<p class="text-on-surface-variant text-base">
+                Access your real-time consumption dashboard.
+            </p>
+</header>
+<form action="#" class="space-y-6">
+<!-- Email Input -->
+<div class="space-y-2">
+<label class="block font-label text-sm font-semibold text-on-surface-variant uppercase tracking-wider" for="email">
+                    Email Address
+                </label>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline group-focus-within:text-primary" data-icon="mail">mail</span>
+</div>
+<input class="block w-full pl-12 pr-4 py-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all text-on-surface placeholder:text-outline/50" id="email" name="email" placeholder="name@company.com" required="" type="email"/>
+</div>
+</div>
+<!-- Password Input -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="block font-label text-sm font-semibold text-on-surface-variant uppercase tracking-wider" for="password">
+                        Password
+                    </label>
+<a class="text-primary font-semibold text-sm hover:underline" href="#">Forgot Password?</a>
+</div>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-outline group-focus-within:text-primary" data-icon="lock">lock</span>
+</div>
+<input class="block w-full pl-12 pr-12 py-4 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary focus:bg-surface-container-lowest transition-all text-on-surface placeholder:text-outline/50" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<div class="absolute inset-y-0 right-0 pr-4 flex items-center">
+<button class="text-outline hover:text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Remember Me -->
+<div class="flex items-center">
+<input class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary bg-surface-container-low" id="remember" name="remember" type="checkbox"/>
+<label class="ml-3 text-sm font-medium text-on-surface-variant" for="remember">Remember this device</label>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary py-4 rounded-full font-headline font-bold text-lg editorial-shadow hover:opacity-90 active:scale-[0.98] transition-all flex items-center justify-center gap-2 group" type="submit">
+                Login
+                <span class="material-symbols-outlined transition-transform group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+<!-- Social/SSO Divider -->
+<div class="relative my-10">
+<div aria-hidden="true" class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant opacity-30"></div>
+</div>
+<div class="relative flex justify-center text-sm font-label uppercase tracking-widest">
+<span class="bg-surface px-4 text-on-surface-variant">Enterprise Sign In</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 py-3 border-none bg-surface-container-low hover:bg-surface-container-high rounded-xl transition-colors font-semibold text-on-surface">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="hub">hub</span>
+                SSO
+            </button>
+<button class="flex items-center justify-center gap-3 py-3 border-none bg-surface-container-low hover:bg-surface-container-high rounded-xl transition-colors font-semibold text-on-surface">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="key">key</span>
+                Passkey
+            </button>
+</div>
+<footer class="mt-auto pt-12 text-center">
+<p class="text-on-surface-variant text-sm font-medium">
+                New to VoltFlow? 
+                <a class="text-secondary font-bold hover:underline ml-1" href="#">Contact Administrator</a>
+</p>
+</footer>
+</main>
+<!-- Abstract Gradient Blobs for Depth -->
+<div class="fixed top-0 right-0 -z-10 w-[500px] h-[500px] bg-primary-fixed-dim rounded-full blur-[120px] opacity-20 pointer-events-none translate-x-1/2 -translate-y-1/2"></div>
+<div class="fixed bottom-0 left-0 -z-10 w-[400px] h-[400px] bg-secondary-fixed-dim rounded-full blur-[100px] opacity-10 pointer-events-none -translate-x-1/2 translate-y-1/2"></div>
+</body></html>

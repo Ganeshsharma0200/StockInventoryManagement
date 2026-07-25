@@ -1,0 +1,18 @@
+#main {
+    color: blue;
+    background-color: chartreuse;
+}
+.main {
+    color: blue;
+    background-color: yellow;
+}
+p {
+    color: violet;
+}
+a {
+    color: red;
+    font-style: italic;
+}
+img {
+    background-image: url(goku.jpg);
+}

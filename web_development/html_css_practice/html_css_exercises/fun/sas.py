@@ -1,0 +1,5 @@
+n=int(input("enter"))
+sentence=input()
+words= sentence.split()
+tinyword=min(words)
+print(tinyword)

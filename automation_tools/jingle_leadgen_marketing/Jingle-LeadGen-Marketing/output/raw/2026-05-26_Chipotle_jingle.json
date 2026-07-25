@@ -1,0 +1,30 @@
+{
+  "options": [
+    {
+      "name": "Energetic & Catchy",
+      "hook": "Fresh ingredients, bold taste, Chipotle!",
+      "voice": "Male Voice",
+      "why": "A confident, upbeat male voice conveys energy and a bold flavor profile."
+    },
+    {
+      "name": "Emotional & Trust-building",
+      "hook": "Real food, made right, for you.",
+      "voice": "Female Voice",
+      "why": "A warm, inviting female voice builds trust and highlights wholesome goodness."
+    },
+    {
+      "name": "Rhythmic & Fun",
+      "hook": "Build it, love it, Chipotle it!",
+      "voice": "Female Voice",
+      "why": "A playful, rhythmic female voice makes the customization process sound fun and easy."
+    }
+  ],
+  "selected_option": "Energetic & Catchy",
+  "voice_type": "Male Voice",
+  "vocal_style": "Upbeat and confident",
+  "instrumental_genre_cues": "Upbeat acoustic guitar with a driving beat, perhaps a hint of Latin percussion.",
+  "final_lyrics": "Craving something fresh, something bold?\nChipotle's story, to be told!\nBurrito, bowl, or taco bright,\nChipotle makes your meal just right!\nReal food, real flavor, day and night,\nChipotle, oh what a delight!",
+  "outro": "Chipotle!",
+  "best_10_15_second_trim_section": "Craving something fresh, something bold? Chipotle's story, to be told! Burrito, bowl, or taco bright, Chipotle makes your meal just right!",
+  "music_generation_prompt": "Create an upbeat and energetic jingle with a catchy acoustic guitar riff and a steady, driving beat. The music should feel fresh and exciting, with a subtle Latin percussion influence. It needs to be easily singable and leave a positive, memorable impression."
+}

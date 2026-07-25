@@ -1,0 +1,12 @@
+{
+  "windowWidth": 1280,
+  "windowHeight": 720,
+  "targetFPS": 60,
+  "useRealAvatar": false,
+  "cameraFov": 45,
+  "avatarScale": 1,
+  "characterPath": "assets/character.glb",
+  "voicePath": "assets/voice.wav",
+  "showGrid": true,
+  "desktopMode": false
+}

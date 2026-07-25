@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.env
+.env.*
+npm-debug.log*
+.frontend-dev.pid
+.meeting-server.pid
+.ai-server.pid
+test-artifacts/
+meeting-server/data/
+uploads/
+outputs/
+ai-server/.venv/
+ai-server/tmp/
+ai-server/outputs/

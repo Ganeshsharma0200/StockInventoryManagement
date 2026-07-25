@@ -1,0 +1,20 @@
+{
+  "imap_host": "imap.gmail.com",
+  "imap_port": 993,
+  "email": "ganeshsharma01200@gmail.com",
+  "password": "wvtq grqk yipg lnry",
+  "mailbox": "INBOX",
+  "crc_sender_domain": "rkgit.edu.in",
+  "search_subject_keywords": [
+    "Recruitment",
+    "Drive",
+    "Internship",
+    "Application",
+    "CRC"
+  ],
+  "download_folder": "fetched_emails",
+  "log_file": "fetcher.log",
+  "sheet_id": "1MGVfOEQb0-Iz80QyfLpX7UIwAyEtXltimt8hWvJT2O4",
+  "openrouter_api_key": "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",
+  "llm_provider": "openrouter"
+}

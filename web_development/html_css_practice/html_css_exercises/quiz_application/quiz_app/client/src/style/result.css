@@ -1,0 +1,110 @@
+/* General Styles */
+body {
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+    background: #f9f9f9;
+    border-radius: 10px;
+    background: linear-gradient(to right, #9d23ad, #b99dc3, #6709f4);
+    /* Adjust colors as needed */
+    height: 100vh;
+    width: 100%;
+}
+
+.Container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.title {
+    font-size: 4.5rem;
+    margin-bottom: 20px;
+    color: #f9d423;
+    text-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Result Section */
+.result {
+    background-color: #f7f7f7;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.flex-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.flex {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin: 10px 0;
+    padding: 0 20px;
+}
+
+.bold {
+    font-weight: bold;
+    color: #0043fc;
+}
+
+/* Button Styles */
+.start {
+    margin-top: 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #f6e424;
+    color: #282c34;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #4ea8d8;
+}
+
+/* Table Styles */
+table {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+thead {
+    background-color: rgb(150, 11, 249);
+    color: white;
+    font-weight: bold;
+}
+
+td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+tbody tr:nth-child(odd) td {
+    background-color: #eade3b;
+}
+
+tbody tr:nth-child(even) td {
+    background-color: #2920cb;
+}
+
+tbody tr:hover td {
+    background-color: #fefe03;
+    color: rgb(0, 89, 255);
+}

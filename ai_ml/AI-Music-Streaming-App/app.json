@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "ai-music-app",
+    "slug": "ai-music-app",
+    "version": "1.0.0",
+    "description": "AI Music Streaming Application",
+    "sdkVersion": "49.0.0",
+    "platforms": [],
+    "android": {
+      "package": "com.anonymous.aimusicapp"
+    }
+  }
+}

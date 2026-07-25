@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tool 1 – Best Web Tools</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(180deg, #020617, #020617);
+      color: #fff;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      margin-bottom: 20px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar li {
+      padding: 12px 10px;
+      margin-bottom: 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .sidebar li:hover {
+      background: #1e293b;
+    }
+
+    /* Main layout */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: #ffffff;
+      padding: 16px 24px;
+      font-size: 20px;
+      font-weight: 600;
+      border-bottom: 1px solid #e5e7eb;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    /* Main content */
+    main {
+      flex: 1;
+      padding: 24px;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px 16px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-weight: 500;
+    }
+
+    .card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    /* Pagination */
+    .pagination {
+      margin-top: 32px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .pagination button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      background: #020617;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .pagination button:disabled {
+      background: #cbd5f5;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    /* Footer */
+    footer {
+      background: #ffffff;
+      border-top: 1px solid #e5e7eb;
+      text-align: center;
+      padding: 14px;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    /* Tablet */
+    @media (max-width: 1200px) {
+      .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        display: none;
+      }
+
+      header {
+        text-align: center;
+      }
+
+      main {
+        padding: 16px;
+      }
+
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+    }
+
+    /* Small Mobile */
+    @media (max-width: 420px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>All Tools</h2>
+    <ul>
+      <li>Word Counter</li>
+      <li>Character Counter</li>
+      <li>Grammar Checker</li>
+      <li>Paraphrasing Tool</li>
+      <li>Case Converter</li>
+      <li>Plagiarism Checker</li>
+    </ul>
+  </aside>
+
+  <!-- Main Section -->
+  <div class="main-wrapper">
+    <header>Tool 1 – Best Web Tools</header>
+
+    <main>
+      <div id="cardGrid" class="card-grid"></div>
+
+      <div class="pagination">
+        <button id="prevBtn">Previous</button>
+        <button id="nextBtn">Next</button>
+      </div>
+    </main>
+
+    <footer>© 2025 Tool 1 | Free Online Web Tools</footer>
+  </div>
+
+  <script>
+    const tools = [
+      'Word Counter','Character Counter','Grammar Checker','Paraphrasing Tool','Case Converter','Plagiarism Checker',
+      'Text Analyzer','Sentence Counter','Keyword Density','Readability Checker','Lorem Ipsum Generator'
+    ];
+
+    const itemsPerPage = 10;
+    let currentPage = 1;
+
+    const cardGrid = document.getElementById('cardGrid');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    function renderCards() {
+      cardGrid.innerHTML = '';
+      const start = (currentPage - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+
+      tools.slice(start, end).forEach(tool => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerText = tool;
+        cardGrid.appendChild(div);
+      });
+
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = end >= tools.length;
+    }
+
+    prevBtn.onclick = () => {
+      currentPage--;
+      renderCards();
+    };
+
+    nextBtn.onclick = () => {
+      currentPage++;
+      renderCards();
+    };
+
+    renderCards();
+  </script>
+</body>
+</html>

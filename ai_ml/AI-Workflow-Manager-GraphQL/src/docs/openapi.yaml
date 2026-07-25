@@ -1,0 +1,35 @@
+openapi: 3.0.0
+info:
+  title: AI Workflow Manager API
+  version: 1.0.0
+  description: Complete API documentation for AI Workflow Manager
+
+servers:
+  - url: http://localhost:3000/api/v1
+    description: Development server
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+
+paths:
+  /workflows:
+    get:
+      summary: Get all workflows
+      security:
+        - BearerAuth: []
+      responses:
+        200:
+          description: List of workflows
+    post:
+      summary: Create new workflow
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Workflow'

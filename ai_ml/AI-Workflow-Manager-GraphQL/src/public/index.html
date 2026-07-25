@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Workflow Manager</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="styles/main.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-100">
+    <div id="app" class="flex">
+        <!-- Sidebar -->
+        <div class="w-64 bg-gray-800 min-h-screen text-white p-4">
+            <div class="mb-8">
+                <img src="/logo.png" alt="Logo" class="h-8 mb-4">
+                <div class="text-sm text-gray-400">AI Workflow Manager</div>
+            </div>
+            
+            <nav>
+                <a href="#" class="flex items-center p-2 hover:bg-gray-700 rounded mb-2" :class="{ 'bg-gray-700': currentView === 'dashboard' }" @click="currentView = 'dashboard'">
+                    <span class="mr-2">📊</span> Dashboard
+                </a>
+                <a href="#" class="flex items-center p-2 hover:bg-gray-700 rounded mb-2" :class="{ 'bg-gray-700': currentView === 'workflows' }" @click="currentView = 'workflows'">
+                    <span class="mr-2">⚡</span> Workflows
+                </a>
+                <a href="#" class="flex items-center p-2 hover:bg-gray-700 rounded mb-2" :class="{ 'bg-gray-700': currentView === 'models' }" @click="currentView = 'models'">
+                    <span class="mr-2">🤖</span> Models
+                </a>
+                <a href="#" class="flex items-center p-2 hover:bg-gray-700 rounded mb-2" :class="{ 'bg-gray-700': currentView === 'analytics' }" @click="currentView = 'analytics'">
+                    <span class="mr-2">📈</span> Analytics
+                </a>
+            </nav>
+
+            <div class="mt-8">
+                <div class="text-sm text-gray-400 mb-2">Model Status</div>
+                <div v-for="model in aiModels" :key="model.id" class="flex items-center justify-between mb-2">
+                    <span class="text-sm">{{ model.name }}</span>
+                    <span :class="model.status === 'active' ? 'text-green-500' : 'text-red-500'">●</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 p-8">
+            <!-- Dashboard View -->
+            <div v-if="currentView === 'dashboard'" class="grid grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-lg font-semibold mb-4">Model Usage</h3>
+                    <canvas ref="modelUsageChart"></canvas>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-lg font-semibold mb-4">Success Rate</h3>
+                    <div class="flex items-center justify-center">
+                        <div class="relative h-32 w-32">
+                            <svg class="transform -rotate-90" viewBox="0 0 100 100">
+                                <circle class="text-gray-200 stroke-current" stroke-width="10" cx="50" cy="50" r="40" fill="transparent"/>
+                                <circle class="text-blue-600 progress-ring stroke-current" stroke-width="10" cx="50" cy="50" r="40" fill="transparent" 
+                                        :style="{ strokeDasharray: `${2 * Math.PI * 40}`, strokeDashoffset: `${(1 - analytics.successRate / 100) * 2 * Math.PI * 40}` }"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-2xl font-bold">{{ analytics.successRate }}%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="text-lg font-semibold mb-4">Recent Activity</h3>
+                    <div v-for="activity in recentActivities" :key="activity.id" class="flex items-center mb-3">
+                        <span :class="activity.status === 'success' ? 'text-green-500' : 'text-red-500'" class="mr-2">●</span>
+                        <div>
+                            <div class="text-sm font-medium">{{ activity.description }}</div>
+                            <div class="text-xs text-gray-500">{{ activity.timestamp }}</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Views -->
+            <div v-else-if="currentView === 'workflows'" class="workflow-builder">
+                <div v-for="(step, index) in workflow" :key="index" class="mb-4">
+                    <div class="flex items-start">
+                        <div class="flex-grow">
+                            <select v-model="step.modelId" class="mr-2">
+                                <option value="openai">OpenAI</option>
+                                <option value="deepseek">DeepSeek</option>
+                                <option value="gemini">Gemini</option>
+                            </select>
+                            <select v-model="step.operation" class="mr-2">
+                                <option value="text">Text</option>
+                                <option value="image">Image</option>
+                                <option value="video">Video</option>
+                            </select>
+                            <input v-model="step.prompt" placeholder="Enter prompt" class="mr-2">
+                            <button @click="removeStep(index)" class="bg-red-500 text-white px-2 py-1 rounded">Remove</button>
+                        </div>
+                        <button @click="toggleComment(index)" class="ml-2 text-gray-500">
+                            <span v-if="!step.comment">📝</span>
+                            <span v-else class="text-blue-500">📝</span>
+                        </button>
+                    </div>
+                    <div v-if="step.showComment" class="mt-2">
+                        <textarea v-model="step.comment" 
+                                class="w-full p-2 border rounded"
+                                placeholder="Add notes about this step..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between mt-4">
+                    <div>
+                        <button @click="addStep" class="bg-blue-500 text-white px-4 py-2 rounded">Add Step</button>
+                        <button @click="executeWorkflow" class="bg-green-500 text-white px-4 py-2 rounded ml-2">Execute</button>
+                    </div>
+                    <div>
+                        <button @click="saveWorkflow" class="bg-yellow-500 text-white px-4 py-2 rounded">Save</button>
+                        <button @click="loadWorkflow" class="bg-indigo-500 text-white px-4 py-2 rounded ml-2">Load</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp } = Vue;
+        
+        // Session management
+        const SESSION_TIMEOUT = 30 * 60 * 1000; // 30 minutes
+        let sessionTimer;
+
+        const resetSessionTimer = () => {
+            if (sessionTimer) clearTimeout(sessionTimer);
+            sessionTimer = setTimeout(() => {
+                app.logout();
+            }, SESSION_TIMEOUT);
+        };
+
+        // Track user activity
+        document.addEventListener('mousemove', resetSessionTimer);
+        document.addEventListener('keypress', resetSessionTimer);
+
+        // Add demo user
+        const DEMO_USER = {
+            username: 'admin',
+            password: 'admin',
+            token: 'demo-token'
+        };
+
+        const templates = {
+            'image-gen': [
+                { id: '1', modelId: 'openai', operation: 'text', prompt: 'Describe an image of:' },
+                { id: '2', modelId: 'openai', operation: 'image', prompt: '' }
+            ],
+            'text-completion': [
+                { id: '1', modelId: 'openai', operation: 'text', prompt: '' }
+            ],
+            'mixed-chain': [
+                { id: '1', modelId: 'deepseek', operation: 'text', prompt: '' },
+                { id: '2', modelId: 'gemini', operation: 'text', prompt: '' }
+            ]
+        };
+
+        createApp({
+            data() {
+                return {
+                    workflow: [],
+                    results: null,
+                    selectedTemplate: '',
+                    auth: {
+                        username: '',
+                        password: '',
+                        token: localStorage.getItem('authToken')
+                    },
+                    authError: null,
+                    isProcessing: false,
+                    currentStep: 0,
+                    totalSteps: 0,
+                    progress: 0,
+                    validationErrors: [],
+                    retryCount: 0,
+                    maxRetries: 3,
+                    userProfile: {
+                        name: '',
+                        avatar: null
+                    },
+                    showProfileMenu: false,
+                    workflowHistory: [],
+                    showHistory: false,
+                    sharedUsers: '',
+                    activeCollaborators: [],
+                    rateLimit: {
+                        remaining: 100,
+                        limit: 100,
+                        resetTime: null
+                    },
+                    wsConnection: null,
+                    currentVersion: 1,
+                    totalVersions: 1,
+                    versionHistory: [],
+                    showAnalytics: false,
+                    showMarketplace: false,
+                    analytics: {
+                        avgRuntime: 0,
+                        successRate: 0,
+                        totalRuns: 0
+                    },
+                    marketplaceTemplates: [],
+                    searchQuery: '',
+                    filterModel: '',
+                    schedules: [],
+                    showScheduler: false,
+                    showTesting: false,
+                    testResults: null,
+                    showDocumentation: false,
+                    generatedDocs: '',
+                    aiTemplates: [],
+                    aiModels: [],
+                    showAddModel: false,
+                    chatInput: '',
+                    chatHistory: [],
+                    activeAgents: [],
+                    modelRegistry: {
+                        models: [],
+                        endpoints: {
+                            openai: 'https://api.openai.com/v1',
+                            deepseek: 'https://api.deepseek.ai/v1',
+                            gemini: 'https://generativelanguage.googleapis.com/v1'
+                        }
+                    },
+                    chatModels: {
+                        available: ['gpt-4', 'deepseek-chat', 'gemini-pro'],
+                        selected: 'gpt-4'
+                    },
+                    agentSystem: {
+                        agents: [],
+                        tasks: [],
+                        collaborations: []
+                    },
+                    currentView: 'dashboard',
+                    recentActivities: [],
+                    modelUsageChart: null,
+                    analyticsInterval: null
+                }
+            },
+            computed: {
+                isAuthenticated() {
+                    return !!this.auth.token;
+                },
+                filteredWorkflow() {
+                    return this.workflow.filter(step => {
+                        return (
+                            step.prompt.toLowerCase().includes(this.searchQuery.toLowerCase()) &&
+                            (!this.filterModel || step.modelId === this.filterModel)
+                        );
+                    });
+                }
+            },
+            methods: {
+                addStep() {
+                    this.workflow.push({
+                        id: Date.now().toString(),
+                        modelId: 'openai',
+                        operation: 'text',
+                        prompt: ''
+                    });
+                    this.addVersion();
+                },
+                removeStep(index) {
+                    this.workflow.splice(index, 1);
+                    this.addVersion();
+                },
+                async login() {
+                    if (this.auth.username === DEMO_USER.username && 
+                        this.auth.password === DEMO_USER.password) {
+                        this.auth.token = DEMO_USER.token;
+                        localStorage.setItem('authToken', DEMO_USER.token);
+                        this.authError = null;
+                        resetSessionTimer();
+                        return;
+                    }
+                    try {
+                        const response = await fetch('/api/auth/login', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                username: this.auth.username,
+                                password: this.auth.password
+                            })
+                        });
+                        const data = await response.json();
+                        if (data.token) {
+                            this.auth.token = data.token;
+                            localStorage.setItem('authToken', data.token);
+                            this.authError = null;
+                            resetSessionTimer();
+                        }
+                    } catch (error) {
+                        this.authError = 'Login failed';
+                    }
+                },
+                logout() {
+                    clearTimeout(sessionTimer);
+                    this.auth.token = null;
+                    localStorage.removeItem('authToken');
+                    this.wsConnection?.close();
+                },
+                validateWorkflow() {
+                    this.validationErrors = [];
+                    this.workflow.forEach((step, index) => {
+                        if (!step.prompt.trim()) {
+                            this.validationErrors.push(`Step ${index + 1}: Prompt is required`);
+                        }
+                        if (step.operation === 'image' && step.modelId === 'deepseek') {
+                            this.validationErrors.push(`Step ${index + 1}: DeepSeek doesn't support image generation`);
+                        }
+                    });
+                    return this.validationErrors.length === 0;
+                },
+                async executeWorkflow() {
+                    if (!this.validateWorkflow()) return;
+
+                    this.isProcessing = true;
+                    this.currentStep = 0;
+                    this.totalSteps = this.workflow.length;
+                    this.retryCount = 0;
+
+                    try {
+                        for (let i = 0; i < this.workflow.length; i++) {
+                            this.currentStep = i + 1;
+                            this.progress = (this.currentStep / this.totalSteps) * 100;
+                            
+                            await this.executeStep(this.workflow[i]);
+                        }
+                    } catch (error) {
+                        console.error('Workflow error:', error);
+                    } finally {
+                        this.isProcessing = false;
+                    }
+                },
+                async executeStep(step, attempt = 0) {
+                    try {
+                        const response = await fetch('/api/workflow/execute-step', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${this.auth.token}`
+                            },
+                            body: JSON.stringify({ step })
+                        });
+                        
+                        if (!response.ok && attempt < this.maxRetries) {
+                            await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+                            return this.executeStep(step, attempt + 1);
+                        }
+                        
+                        return await response.json();
+                    } catch (error) {
+                        if (attempt < this.maxRetries) {
+                            await new Promise(resolve => setTimeout(resolve, 1000 * (attempt + 1)));
+                            return this.executeStep(step, attempt + 1);
+                        }
+                        throw error;
+                    }
+                },
+                loadTemplate() {
+                    if (this.selectedTemplate && templates[this.selectedTemplate]) {
+                        this.workflow = JSON.parse(JSON.stringify(templates[this.selectedTemplate]));
+                        this.addVersion();
+                    }
+                },
+                saveAsTemplate() {
+                    const name = prompt('Enter template name:');
+                    if (name) {
+                        templates[name] = JSON.parse(JSON.stringify(this.workflow));
+                        alert('Template saved!');
+                    }
+                },
+                saveWorkflow() {
+                    localStorage.setItem('savedWorkflow', JSON.stringify(this.workflow));
+                    alert('Workflow saved!');
+                },
+                loadWorkflow() {
+                    const saved = localStorage.getItem('savedWorkflow');
+                    if (saved) {
+                        this.workflow = JSON.parse(saved);
+                        this.addVersion();
+                    }
+                },
+                isImage(result) {
+                    return typeof result === 'string' && result.startsWith('/9j/');
+                },
+                isVideo(result) {
+                    return typeof result === 'string' && result.startsWith('AAAAIGZ0');
+                },
+                async saveProfile() {
+                    await fetch('/api/user/profile', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${this.auth.token}`
+                        },
+                        body: JSON.stringify(this.userProfile)
+                    });
+                    this.showProfileMenu = false;
+                },
+                async updateAvatar(event) {
+                    const file = event.target.files[0];
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        this.userProfile.avatar = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                },
+                async shareWorkflow() {
+                    const users = this.sharedUsers.split(',').map(u => u.trim());
+                    await fetch('/api/workflow/share', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${this.auth.token}`
+                        },
+                        body: JSON.stringify({
+                            workflow: this.workflow,
+                            users
+                        })
+                    });
+                    this.sharedUsers = '';
+                },
+                async loadHistoricalRun(run) {
+                    const response = await fetch(`/api/workflow/history/${run.id}`);
+                    const data = await response.json();
+                    this.workflow = data.workflow;
+                    this.results = data.results;
+                    this.addVersion();
+                },
+                initializeWebSocket() {
+                    this.wsConnection = new WebSocket(`ws://${location.host}/ws`);
+                    this.wsConnection.onmessage = (event) => {
+                        const data = JSON.parse(event.data);
+                        if (data.type === 'collaborator_update') {
+                            this.activeCollaborators = data.users;
+                        } else if (data.type === 'workflow_update') {
+                            this.workflow = data.workflow;
+                            this.addVersion();
+                        }
+                    };
+                },
+                toggleComment(index) {
+                    if (!this.workflow[index].comment) this.workflow[index].comment = '';
+                    this.workflow[index].showComment = !this.workflow[index].showComment;
+                },
+                async exportWorkflow() {
+                    const data = JSON.stringify({
+                        workflow: this.workflow,
+                        comments: this.workflow.map(step => step.comment),
+                        metadata: {
+                            created: new Date(),
+                            version: this.currentVersion
+                        }
+                    });
+                    const blob = new Blob([data], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'workflow.json';
+                    a.click();
+                },
+                async importWorkflow(event) {
+                    const file = event.target.files[0];
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const data = JSON.parse(e.target.result);
+                        this.workflow = data.workflow;
+                        this.addVersion();
+                    };
+                    reader.readAsText(file);
+                },
+                addVersion() {
+                    this.versionHistory.splice(this.currentVersion);
+                    this.versionHistory.push(JSON.stringify(this.workflow));
+                    this.currentVersion++;
+                    this.totalVersions = this.currentVersion;
+                },
+                undoChange() {
+                    if (this.currentVersion > 1) {
+                        this.currentVersion--;
+                        this.workflow = JSON.parse(this.versionHistory[this.currentVersion - 1]);
+                    }
+                },
+                redoChange() {
+                    if (this.currentVersion < this.totalVersions) {
+                        this.currentVersion++;
+                        this.workflow = JSON.parse(this.versionHistory[this.currentVersion - 1]);
+                    }
+                },
+                async fetchMarketplaceTemplates() {
+                    const response = await fetch('/api/marketplace/templates');
+                    this.marketplaceTemplates = await response.json();
+                },
+                async useMarketplaceTemplate(template) {
+                    const response = await fetch(`/api/marketplace/templates/${template.id}`);
+                    const data = await response.json();
+                    this.workflow = data.workflow;
+                    this.addVersion();
+                },
+                async updateAnalytics() {
+                    const response = await fetch('/api/workflow/analytics');
+                    this.analytics = await response.json();
+                },
+                async scheduleWorkflow() {
+                    const schedule = {
+                        workflow: this.workflow,
+                        frequency: 'daily',
+                        nextRun: new Date().toISOString()
+                    };
+                    await fetch('/api/workflow/schedule', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${this.auth.token}`
+                        },
+                        body: JSON.stringify(schedule)
+                    });
+                    this.schedules.push(schedule);
+                },
+                async testWorkflow() {
+                    this.testResults = await fetch('/api/workflow/test', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${this.auth.token}`
+                        },
+                        body: JSON.stringify({ workflow: this.workflow })
+                    }).then(r => r.json());
+                },
+                generateDocumentation() {
+                    this.generatedDocs = this.workflow.map((step, index) => `
+                        ## Step ${index + 1}: ${step.operation} using ${step.modelId}
+                        - Prompt: ${step.prompt}
+                        ${step.comment ? `- Notes: ${step.comment}` : ''}
+                    `).join('\n');
+                },
+                async generateTemplateFromAnalytics() {
+                    const response = await fetch('/api/analytics/suggest-template', {
+                        headers: { 'Authorization': `Bearer ${this.auth.token}` }
+                    });
+                    const template = await response.json();
+                    this.aiTemplates.push(template);
+                },
+                async loadAIModels() {
+                    const response = await fetch('/api/models');
+                    this.aiModels = await response.json();
+                },
+                async sendChatMessage() {
+                    if (!this.chatInput.trim()) return;
+
+                    const message = {
+                        content: this.chatInput,
+                        model: this.chatModels.selected,
+                        timestamp: new Date(),
+                        metadata: {
+                            workflow: this.workflow,
+                            user: this.auth.username
+                        }
+                    };
+
+                    try {
+                        const response = await fetch('/api/chat/send', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${this.auth.token}`
+                            },
+                            body: JSON.stringify(message)
+                        });
+
+                        const result = await response.json();
+                        this.chatHistory.push({
+                            ...message,
+                            response: result.response
+                        });
+
+                        this.chatInput = '';
+                    } catch (error) {
+                        console.error('Chat error:', error);
+                    }
+                },
+                async assignTask(agent) {
+                    const task = {
+                        workflowId: this.workflow[0].id,
+                        agentId: agent.id,
+                        type: 'analysis'
+                    };
+
+                    await fetch('/api/agents/assign', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${this.auth.token}`
+                        },
+                        body: JSON.stringify(task)
+                    });
+
+                    agent.status = 'working';
+                },
+                async removeAgent(agent) {
+                    await fetch(`/api/agents/${agent.id}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Authorization': `Bearer ${this.auth.token}`
+                        }
+                    });
+
+                    this.activeAgents = this.activeAgents.filter(a => a.id !== agent.id);
+                },
+                async registerModel(model) {
+                    try {
+                        const response = await fetch('/api/models/register', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${this.auth.token}`
+                            },
+                            body: JSON.stringify({
+                                name: model.name,
+                                endpoint: model.endpoint,
+                                apiKey: model.apiKey,
+                                type: model.type
+                            })
+                        });
+                        
+                        if (response.ok) {
+                            this.loadAIModels();
+                        }
+                    } catch (error) {
+                        console.error('Failed to register model:', error);
+                    }
+                },
+                async createAgent(config) {
+                    try {
+                        const response = await fetch('/api/agents/create', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': `Bearer ${this.auth.token}`
+                            },
+                            body: JSON.stringify({
+                                name: config.name,
+                                type: config.type,
+                                capabilities: config.capabilities,
+                                models: config.models
+                            })
+                        });
+
+                        if (response.ok) {
+                            const agent = await response.json();
+                            this.agentSystem.agents.push(agent);
+                        }
+                    } catch (error) {
+                        console.error('Failed to create agent:', error);
+                    }
+                },
+                initializeCharts() {
+                    const ctx = this.$refs.modelUsageChart.getContext('2d');
+                    const gradientFill = ctx.createLinearGradient(0, 0, 0, 400);
+                    gradientFill.addColorStop(0, 'rgba(59, 130, 246, 0.2)');
+                    gradientFill.addColorStop(1, 'rgba(59, 130, 246, 0)');
+
+                    this.modelUsageChart = new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: [],
+                            datasets: [{
+                                label: 'Model Usage',
+                                data: [],
+                                borderColor: 'rgb(59, 130, 246)',
+                                backgroundColor: gradientFill,
+                                fill: true,
+                                tension: 0.4,
+                                pointRadius: 0,
+                                pointHitRadius: 20,
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            animation: {
+                                duration: 750,
+                                easing: 'easeInOutQuart'
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    grid: { display: false }
+                                },
+                                x: {
+                                    grid: { display: false }
+                                }
+                            },
+                            plugins: {
+                                legend: { display: false },
+                                tooltip: {
+                                    mode: 'index',
+                                    intersect: false
+                                }
+                            }
+                        }
+                    });
+
+                    // Start real-time updates
+                    this.startAnalyticsUpdates();
+                },
+
+                startAnalyticsUpdates() {
+                    this.analyticsInterval = setInterval(() => {
+                        this.updateChartData();
+                    }, 2000);
+                },
+
+                async updateChartData() {
+                    try {
+                        const response = await fetch('/api/analytics/metrics');
+                        const data = await response.json();
+                        
+                        const chart = this.modelUsageChart;
+                        if (chart.data.labels.length > 20) {
+                            chart.data.labels.shift();
+                            chart.data.datasets[0].data.shift();
+                        }
+
+                        chart.data.labels.push(new Date().toLocaleTimeString());
+                        chart.data.datasets[0].data.push(data.currentUsage);
+                        chart.update('quiet');
+                    } catch (error) {
+                        console.error('Failed to update chart:', error);
+                    }
+                }
+            },
+            beforeUnmount() {
+                clearInterval(this.analyticsInterval);
+            },
+            mounted() {
+                this.initializeWebSocket();
+                this.versionHistory.push(JSON.stringify(this.workflow));
+                this.fetchMarketplaceTemplates();
+                this.updateAnalytics();
+                this.loadAIModels();
+                if (this.auth.token) {
+                    resetSessionTimer();
+                }
+                this.initializeCharts();
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

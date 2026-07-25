@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VoltFlow Pro - Customer Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#191c1d",
+                    "tertiary-fixed-dim": "#ffb695",
+                    "on-primary-fixed": "#0f0069",
+                    "on-background": "#191c1d",
+                    "on-tertiary-fixed": "#351000",
+                    "on-primary-fixed-variant": "#3323cc",
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#005321",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f3f4f5",
+                    "on-secondary-fixed": "#002109",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#dad7ff",
+                    "primary-fixed": "#e2dfff",
+                    "surface-container-highest": "#e1e3e4",
+                    "secondary-fixed": "#6bff8f",
+                    "on-tertiary-container": "#ffd2be",
+                    "secondary-container": "#6bff8f",
+                    "primary-container": "#4f46e5",
+                    "primary-fixed-dim": "#c3c0ff",
+                    "on-secondary-container": "#007432",
+                    "tertiary-container": "#a44100",
+                    "on-surface-variant": "#464555",
+                    "on-secondary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "error": "#ba1a1a",
+                    "outline-variant": "#c7c4d8",
+                    "secondary": "#006e2f",
+                    "surface-tint": "#4d44e3",
+                    "background": "#f8f9fa",
+                    "primary": "#3525cd",
+                    "inverse-on-surface": "#f0f1f2",
+                    "inverse-primary": "#c3c0ff",
+                    "surface-bright": "#f8f9fa",
+                    "surface-container-high": "#e7e8e9",
+                    "tertiary-fixed": "#ffdbcc",
+                    "surface": "#f8f9fa",
+                    "outline": "#777587",
+                    "surface-dim": "#d9dadb",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e1e3e4",
+                    "tertiary": "#7e3000",
+                    "inverse-surface": "#2e3132",
+                    "secondary-fixed-dim": "#4ae176"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-indigo-700 dark:text-indigo-400 active:scale-95 transition-transform cursor-pointer">menu</span>
+<h1 class="font-manrope font-extrabold text-xl tracking-tighter text-indigo-700 dark:text-indigo-400">VoltFlow Pro</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/10">
+<img alt="User Profile" data-alt="professional headshot of a facility manager in a soft lit office setting, neutral background, high resolution" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0XRcAp3Ty_CQW56-EVzQktNLROi8uwN79PDYu-E5U03tmDatSvzPCKsCMRbvDF3sRn3G5RgEZNz6nZXICig7UBB8pBLtNPJAQboUY-rc7nvZ-kjvAmHCwm4mDmRSBisBSf-9tVhq-634WnVu19et0y5bsiF6-pBsP2mxrdiAgQGBs5EOaPfkmNweM-4frVbraJOZlYWvwiwN4jafpw1LATZOghlUzyItXnQI-_z5mmHavs50gZwBLkXr1fl_e2tGohIkUyEJAa_I"/>
+</div>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-6xl mx-auto">
+<!-- Editorial Header Section -->
+<section class="mb-10">
+<div class="flex justify-between items-end">
+<div>
+<p class="font-label text-on-surface-variant uppercase tracking-[0.2em] text-xs mb-2">Management Console</p>
+<h2 class="font-headline font-extrabold text-4xl text-on-surface tracking-tight">Active Users</h2>
+</div>
+<button class="hidden md:flex items-center gap-2 bg-gradient-to-r from-primary to-primary-container text-on-primary px-6 py-3 rounded-full font-semibold shadow-[0_4px_24px_rgba(53,37,205,0.2)] active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+<span>Add Customer</span>
+</button>
+</div>
+</section>
+<!-- Search & Filter Area (Tonal Layering) -->
+<div class="bg-surface-container-low rounded-xl p-4 mb-8 flex flex-col md:flex-row gap-4 items-center">
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg pl-12 pr-4 py-3 focus:ring-2 focus:ring-primary/20 text-on-surface placeholder:text-outline-variant" placeholder="Search by name or tent..." type="text"/>
+</div>
+<div class="flex gap-2 w-full md:w-auto overflow-x-auto pb-2 md:pb-0">
+<button class="bg-surface-container-lowest px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap text-on-surface-variant border border-outline-variant/10">Filter: All Sectors</button>
+<button class="bg-surface-container-lowest px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap text-on-surface-variant border border-outline-variant/10">Sort: Tent No.</button>
+</div>
+</div>
+<!-- The Fluid Ledger (Table) -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low">
+<th class="px-6 py-4 font-label text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Name</th>
+<th class="px-6 py-4 font-label text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Phone</th>
+<th class="px-6 py-4 font-label text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Tent No.</th>
+<th class="px-6 py-4 font-label text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">Prev Reading</th>
+<th class="px-6 py-4 font-label text-[11px] font-bold uppercase tracking-wider text-on-surface-variant text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">JS</div>
+<span class="font-headline font-bold text-on-surface">Julianne Smith</span>
+</div>
+</td>
+<td class="px-6 py-5 font-body text-on-surface-variant text-sm">+1 (555) 012-3456</td>
+<td class="px-6 py-5">
+<span class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-md font-mono text-sm font-bold">A-24</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-1">
+<span class="font-headline font-bold text-lg text-on-surface">1,402</span>
+<span class="text-[10px] text-outline font-bold uppercase">kWh</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg text-primary transition-colors active:scale-90">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container rounded-lg text-error transition-colors active:scale-90">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-low/20 hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary font-bold text-sm">MR</div>
+<span class="font-headline font-bold text-on-surface">Marcus Rivera</span>
+</div>
+</td>
+<td class="px-6 py-5 font-body text-on-surface-variant text-sm">+1 (555) 987-6543</td>
+<td class="px-6 py-5">
+<span class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-md font-mono text-sm font-bold">B-09</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-1">
+<span class="font-headline font-bold text-lg text-on-surface">2,810</span>
+<span class="text-[10px] text-outline font-bold uppercase">kWh</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg text-primary transition-colors active:scale-90">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container rounded-lg text-error transition-colors active:scale-90">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/10 flex items-center justify-center text-tertiary-container font-bold text-sm">EK</div>
+<span class="font-headline font-bold text-on-surface">Elena Kovic</span>
+</div>
+</td>
+<td class="px-6 py-5 font-body text-on-surface-variant text-sm">+1 (555) 246-8101</td>
+<td class="px-6 py-5">
+<span class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-md font-mono text-sm font-bold">A-12</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-1">
+<span class="font-headline font-bold text-lg text-on-surface">943</span>
+<span class="text-[10px] text-outline font-bold uppercase">kWh</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg text-primary transition-colors active:scale-90">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container rounded-lg text-error transition-colors active:scale-90">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-low/20 hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-on-primary-fixed-variant/10 flex items-center justify-center text-on-primary-fixed-variant font-bold text-sm">TH</div>
+<span class="font-headline font-bold text-on-surface">Thomas H.</span>
+</div>
+</td>
+<td class="px-6 py-5 font-body text-on-surface-variant text-sm">+1 (555) 777-8899</td>
+<td class="px-6 py-5">
+<span class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-md font-mono text-sm font-bold">C-31</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-1">
+<span class="font-headline font-bold text-lg text-on-surface">4,215</span>
+<span class="text-[10px] text-outline font-bold uppercase">kWh</span>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 hover:bg-surface-container rounded-lg text-primary transition-colors active:scale-90">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 hover:bg-error-container rounded-lg text-error transition-colors active:scale-90">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination -->
+<div class="p-6 flex items-center justify-between border-t border-surface-container">
+<p class="text-xs font-label text-outline">Showing 4 of 128 users</p>
+<div class="flex gap-2">
+<button class="p-2 rounded-lg bg-surface-container-low text-on-surface-variant disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container text-on-surface active:scale-95 transition-transform">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating Action Button (Mobile Only) -->
+<button class="md:hidden fixed right-6 bottom-24 w-14 h-14 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-full shadow-xl flex items-center justify-center active:scale-90 transition-all z-[60]">
+<span class="material-symbols-outlined text-[28px]">person_add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pt-2 pb-6 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl z-50 rounded-t-3xl shadow-[0_-4px_24px_rgba(0,0,0,0.04)]">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 hover:text-indigo-500 dark:hover:text-indigo-300 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-inter text-[11px] font-semibold tracking-wide uppercase mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 hover:text-indigo-500 dark:hover:text-indigo-300 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">bolt</span>
+<span class="font-inter text-[11px] font-semibold tracking-wide uppercase mt-1">Usage</span>
+</a>
+<a class="flex flex-col items-center justify-center text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl px-3 py-1 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-inter text-[11px] font-semibold tracking-wide uppercase mt-1">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 hover:text-indigo-500 dark:hover:text-indigo-300 active:scale-90 transition-all duration-200" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="font-inter text-[11px] font-semibold tracking-wide uppercase mt-1">Messages</span>
+</a>
+</nav>
+</body></html>

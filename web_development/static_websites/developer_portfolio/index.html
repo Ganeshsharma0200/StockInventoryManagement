@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goku Kumar Portfolio</title>
+
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
+</head>
+
+<body>
+
+<!-- Theme Personalization Menu -->
+<div class="theme-menu">
+<button id="themeMenuBtn" class="theme-menu-btn" aria-label="Theme menu">
+  <i class="fas fa-palette"></i>
+</button>
+<div class="theme-options">
+  <button data-theme="dark-mode" class="theme-option"><i class="fas fa-moon"></i> Cyberpunk</button>
+  <button data-theme="matrix-mode" class="theme-option"><i class="fas fa-laptop"></i> Matrix</button>
+  <button data-theme="glass-mode" class="theme-option"><i class="fas fa-gem"></i> Glass</button>
+  <button data-theme="minimal-mode" class="theme-option"><i class="fas fa-minimize-2"></i> Minimal</button>
+</div>
+</div>
+
+<!-- Voice Intro Button -->
+<button id="voiceBtn" class="voice-intro-btn" aria-label="Voice introduction">
+<i class="fas fa-microphone-alt"></i>
+</button>
+
+<!-- Visitor Counter -->
+<div class="visitor-counter">
+<div class="counter-item">
+  <div class="counter-number" id="visitorCount">0</div>
+  <p>Visitors</p>
+</div>
+<div class="counter-item">
+  <div class="counter-number" id="countryCount">0</div>
+  <p>Countries</p>
+</div>
+</div>
+
+<!-- Scroll Progress Bar -->
+<div class="scroll-progress"></div>
+
+<!-- Animated Loader -->
+<div id="loader" class="loader-container">
+<div class="loader-box">
+<div class="loader-progress">
+  <div class="progress-bar"></div>
+</div>
+<p class="loader-text">Loading Portfolio...</p>
+<div class="loader-messages">
+  <span class="message">Initializing Experience...</span>
+  <span class="message">Rendering 3D Environment...</span>
+  <span class="message">Loading Projects...</span>
+</div>
+</div>
+</div>
+
+<div id="bg"></div>
+
+<div class="cursor"></div>
+<div class="cursor2"></div>
+
+<!-- Scrolling Pixel Character -->
+<div class="pixel-character">
+<canvas id="pixelCanvas"></canvas>
+</div>
+
+<header>
+<div class="header-content">
+<h1>Ganesh sharma
+</h1>
+<p>BTech Student | Full Stack Developer</p>
+
+<nav>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#education">Education</a>
+<a href="#projects">Projects</a>
+
+<a href="#contact">Contact</a>
+</nav>
+
+<a href="#" class="resume-btn magnetic-btn" data-magnetic>
+  <i class="fas fa-download"></i> Download Resume
+</a>
+</div>
+</header>
+
+<section id="about">
+<h2>About Me</h2>
+<p>I build AI tools, automation systems and full stack web apps.</p>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+
+<div class="skills-container">
+<div class="skill-ring">
+<svg viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="54" class="progress-circle" style="--progress: 90;"></circle>
+</svg>
+<p>Python</p>
+<span>90%</span>
+</div>
+
+<div class="skill-ring">
+<svg viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="54" class="progress-circle" style="--progress: 85;"></circle>
+</svg>
+<p>JavaScript</p>
+<span>85%</span>
+</div>
+
+<div class="skill-ring">
+<svg viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="54" class="progress-circle" style="--progress: 80;"></circle>
+</svg>
+<p>React</p>
+<span>80%</span>
+</div>
+
+<div class="skill-ring">
+<svg viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="54" class="progress-circle" style="--progress: 75;"></circle>
+</svg>
+<p>Node.js</p>
+<span>75%</span>
+</div>
+
+<div class="skill-ring">
+<svg viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="54" class="progress-circle" style="--progress: 88;"></circle>
+</svg>
+<p>MongoDB</p>
+<span>88%</span>
+</div>
+</div>
+
+</section>
+
+<section id="activity">
+<h2>Coding Activity</h2>
+
+<div class="activity-container">
+<div class="activity-card">
+  <h3><i class="fas fa-code-branch"></i> Commits This Year</h3>
+  <div class="activity-number" id="commitsCount">256</div>
+</div>
+
+<div class="activity-card">
+  <h3><i class="fas fa-code"></i> Top Languages</h3>
+  <div id="topLanguages" class="languages-list">
+    <div class="language"><span>Python</span> <span>40%</span></div>
+    <div class="language"><span>JavaScript</span> <span>35%</span></div>
+    <div class="language"><span>SQL</span> <span>15%</span></div>
+  </div>
+</div>
+
+<div class="activity-card">
+  <h3><i class="fas fa-chart-line"></i> Contribution Graph</h3>
+  <div id="contributionGraph" class="contribution-grid"></div>
+</div>
+</div>
+
+</section>
+
+<section id="education">
+<h2>Education</h2>
+
+<div class="timeline">
+<div class="timeline-item">
+<div class="timeline-marker"></div>
+<div class="timeline-content">
+  <h3>BTech Computer Science</h3>
+  <p class="timeline-date">2022 - 2026</p>
+  <p>Advanced Full Stack Development, AI Integration, Cloud Computing</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-marker"></div>
+<div class="timeline-content">
+  <h3>Intermediate (12th)</h3>
+  <p class="timeline-date">2020 - 2022</p>
+  <p>Science Stream | CGPA: 8.5</p>
+</div>
+</div>
+
+<div class="timeline-item">
+<div class="timeline-marker"></div>
+<div class="timeline-content">
+  <h3>High School (10th)</h3>
+  <p class="timeline-date">2018 - 2020</p>
+  <p>CGPA: 8.2</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+
+<!-- Smart Project Filter -->
+<div class="project-filters">
+<button class="filter-btn active" data-filter="all">All Projects</button>
+<button class="filter-btn" data-filter="web">Web Apps</button>
+<button class="filter-btn" data-filter="ai">AI Tools</button>
+<button class="filter-btn" data-filter="automation">Automation</button>
+<button class="filter-btn" data-filter="games">Games</button>
+</div>
+
+<div class="projects-container">
+<div class="card" data-tilt data-category="web">
+<div class="card-glow"></div>
+<div class="video-preview">
+  <video src="https://via.placeholder.com/300x200" muted></video>
+  <div class="play-button"><i class="fas fa-play"></i></div>
+</div>
+<h3>E-commerce Website</h3>
+<p>Amazon style full stack website with payment integration</p>
+<div class="project-stats">
+  <span><i class="fas fa-code"></i> 12,000+ LOC</span>
+  <span><i class="fas fa-calendar"></i> 3 months</span>
+</div>
+<div class="tech-stack">
+  <span><i class="fab fa-react"></i> React</span>
+  <span><i class="fab fa-node"></i> Node.js</span>
+  <span><i class="fas fa-database"></i> MongoDB</span>
+</div>
+<div class="card-actions">
+  <a href="#" class="card-link magnetic-btn" data-magnetic data-demo="1"><i class="fas fa-eye"></i> View Demo</a>
+  <a href="#" class="card-link magnetic-btn" data-magnetic><i class="fab fa-github"></i> GitHub</a>
+</div>
+</div>
+
+<div class="card" data-tilt data-category="ai">
+<div class="card-glow"></div>
+<div class="video-preview">
+  <video src="https://via.placeholder.com/300x200" muted></video>
+  <div class="play-button"><i class="fas fa-play"></i></div>
+</div>
+<h3>Crypto Trading Assistant</h3>
+<p>AI powered trading helper with real-time analysis</p>
+<div class="project-stats">
+  <span><i class="fas fa-code"></i> 8,500+ LOC</span>
+  <span><i class="fas fa-calendar"></i> 2 months</span>
+</div>
+<div class="tech-stack">
+  <span><i class="fab fa-python"></i> Python</span>
+  <span><i class="fas fa-brain"></i> TensorFlow</span>
+  <span><i class="fas fa-plug"></i> API</span>
+</div>
+<div class="card-actions">
+  <a href="#" class="card-link magnetic-btn" data-magnetic data-demo="2"><i class="fas fa-eye"></i> View Demo</a>
+  <a href="#" class="card-link magnetic-btn" data-magnetic><i class="fab fa-github"></i> GitHub</a>
+</div>
+</div>
+
+<div class="card" data-tilt data-category="automation">
+<div class="card-glow"></div>
+<div class="video-preview">
+  <video src="https://via.placeholder.com/300x200" muted></video>
+  <div class="play-button"><i class="fas fa-play"></i></div>
+</div>
+<h3>AI Automation System</h3>
+<p>Smart workflow automation tool for businesses</p>
+<div class="project-stats">
+  <span><i class="fas fa-code"></i> 10,200+ LOC</span>
+  <span><i class="fas fa-calendar"></i> 4 months</span>
+</div>
+<div class="tech-stack">
+  <span><i class="fab fa-js"></i> JavaScript</span>
+  <span><i class="fas fa-robot"></i> FastAPI</span>
+  <span><i class="fas fa-cogs"></i> Automation</span>
+</div>
+<div class="card-actions">
+  <a href="#" class="card-link magnetic-btn" data-magnetic data-demo="3"><i class="fas fa-eye"></i> View Demo</a>
+  <a href="#" class="card-link magnetic-btn" data-magnetic><i class="fab fa-github"></i> GitHub</a>
+</div>
+</div>
+</div>
+
+</section>
+
+<!-- Demo Modal -->
+<div id="demoModal" class="demo-modal">
+<div class="demo-content">
+  <button class="close-modal">&times;</button>
+  <div class="demo-gallery">
+    <img id="demoImage" class="demo-image" src="" alt="Project Demo">
+    <div class="demo-nav">
+      <button class="prev-demo"><i class="fas fa-chevron-left"></i></button>
+      <button class="next-demo"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+  <div class="demo-info">
+    <h3 id="demoTitle">Project Title</h3>
+    <p id="demoDesc">Project Description</p>
+    <div id="demoTech" class="demo-tech"></div>
+    <div class="demo-buttons">
+      <a href="#" class="btn-primary"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+      <a href="#" class="btn-secondary"><i class="fas fa-github"></i> View Code</a>
+    </div>
+  </div>
+</div>
+</div>
+
+<section id="contact">
+<h2>Contact</h2>
+
+<div class="contact-wrapper">
+<div class="contact-info">
+<p><i class="fas fa-envelope"></i> Email: yourmail@gmail.com</p>
+<p><i class="fab fa-github"></i> GitHub: github.com/username</p>
+<p><i class="fab fa-linkedin"></i> LinkedIn: linkedin.com/in/username</p>
+</div>
+
+<!-- Contact Form with Email -->
+<form id="contactForm" class="contact-form">
+<div class="form-group">
+  <input type="text" id="contactName" placeholder="Your Name" required>
+</div>
+<div class="form-group">
+  <input type="email" id="contactEmail" placeholder="Your Email" required>
+</div>
+<div class="form-group">
+  <textarea id="contactMessage" placeholder="Your Message" rows="5" required></textarea>
+</div>
+<button type="submit" class="submit-btn magnetic-btn" data-magnetic>Send Message</button>
+<p id="formMessage" class="form-message"></p>
+</form>
+</div>
+
+</section>
+
+<!-- Coding Profiles Section -->
+<section id="coding-profiles">
+<h2>Coding Profiles & Stats</h2>
+
+<div class="profiles-grid">
+  <!-- GitHub Profile -->
+  <div class="profile-card github-card">
+    <div class="profile-header">
+      <i class="fab fa-github"></i>
+      <h3>GitHub</h3>
+    </div>
+    <div id="githubStats" class="profile-stats">
+      <p class="loading"><i class="fas fa-spinner fa-spin"></i> Loading GitHub data...</p>
+    </div>
+  </div>
+
+
+</div>
+
+<!-- GitHub Repositories -->
+<div id="githubRepos" class="repos-container">
+  <h3><i class="fab fa-github"></i> Top Repositories</h3>
+  <div id="reposGrid" class="repos-grid">
+    <p class="loading"><i class="fas fa-spinner fa-spin"></i> Loading repositories...</p>
+  </div>
+</div>
+</section>
+
+<!-- AI Chat Assistant -->
+<div id="chatBot" class="chatbot">
+<div class="chatbot-header">
+  <h3><i class="fas fa-comments"></i> Portfolio Assistant</h3>
+  <button id="closeChatBtn" class="close-chat"><i class="fas fa-times"></i></button>
+</div>
+<div id="chatMessages" class="chat-messages"></div>
+<div class="chat-input-wrapper">
+  <input type="text" id="chatInput" placeholder="Ask me anything...">
+  <button id="sendChatBtn"><i class="fas fa-paper-plane"></i></button>
+</div>
+</div>
+
+<button id="chatToggleBtn" class="chat-toggle-btn">
+<i class="fas fa-comments"></i>
+</button>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

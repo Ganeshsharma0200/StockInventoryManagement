@@ -1,0 +1,7 @@
+{
+  "schema": "kilnheart.event.v1",
+  "id": "soulStorm",
+  "name": "Lumen Storm",
+  "duration": 45,
+  "effect": { "xpMultiplier": 2 }
+}

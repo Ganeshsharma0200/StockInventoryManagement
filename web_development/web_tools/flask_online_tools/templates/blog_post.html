@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} - Tool 1{% endblock %}
+{% block description %}{{ post.description }}{% endblock %}
+{% block keywords %}{{ post.title }}, free online tools, student guide, Tool 1{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="{{ url_for('home') }}">Home</a><span>/</span><a href="{{ url_for('blog_index') }}">Blog</a><span>/</span><span>{{ post.title }}</span></div>
+    <span class="eyebrow">Guide</span>
+    <h1>{{ post.title }}</h1>
+    <p class="lead">{{ post.description }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container tool-layout">
+    <article class="main-stack">
+      <div class="ad-box">Advertisement placeholder - blog top</div>
+      {% for heading, body in post.sections %}
+        <section class="panel">
+          <h2>{{ heading }}</h2>
+          <p>{{ body }}</p>
+        </section>
+      {% endfor %}
+      <div class="ad-box">Advertisement placeholder - blog in-content</div>
+      <section class="panel">
+        <h2>Quick FAQ</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Is this guide free?</h3>
+            <p>Yes, all guides and tools on Tool 1 are free to use.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Can I use the related tool without login?</h3>
+            <p>Yes, the tool opens directly in the browser without user signup.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+    <aside class="side-stack">
+      {% if tool %}
+        <section class="panel">
+          <h2>Use Related Tool</h2>
+          <p class="muted">{{ tool.description }}</p>
+          <a class="btn primary" href="{{ url_for('tool_page', slug=tool.slug) }}">Open {{ tool.name }}</a>
+        </section>
+      {% endif %}
+      <section class="panel">
+        <h2>Related tools</h2>
+        <div class="related-list">
+          {% for item in related %}
+            <a href="{{ url_for('tool_page', slug=item.slug) }}"><span>{{ item.name }}</span><span>{{ item.icon }}</span></a>
+          {% else %}
+            <a href="{{ url_for('home') }}#tools"><span>Browse all tools</span><span>T1</span></a>
+          {% endfor %}
+        </div>
+      </section>
+    </aside>
+  </div>
+</section>
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": post.title,
+  "description": post.description,
+  "url": url_for("blog_detail", slug=post.slug, _external=True),
+  "author": {"@type": "Organization", "name": site_name},
+  "publisher": {"@type": "Organization", "name": site_name}
+} | tojson }}
+</script>
+{% endblock %}

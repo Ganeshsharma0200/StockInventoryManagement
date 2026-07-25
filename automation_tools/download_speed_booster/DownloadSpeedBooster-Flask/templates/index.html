@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<script src="{{ url_for('static', filename='js/download_management.js') }}" defer></script>
+{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="fas fa-tasks"></i> Download Queue</h5>
+                <div class="btn-group">
+                    <button class="btn btn-sm btn-outline-secondary" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" id="clearCompletedBtn">
+                        <i class="fas fa-trash"></i> Clear Completed
+                    </button>
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" id="downloadsTable">
+                        <thead>
+                            <tr>
+                                <th scope="col" width="5%">#</th>
+                                <th scope="col" width="30%">File</th>
+                                <th scope="col" width="15%">Status</th>
+                                <th scope="col" width="20%">Progress</th>
+                                <th scope="col" width="15%">Speed</th>
+                                <th scope="col" width="15%">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="downloadsTableBody">
+                            {% for download in downloads %}
+                            <tr data-download-id="{{ download.id }}">
+                                <td>{{ download.id }}</td>
+                                <td>
+                                    <div class="download-filename text-truncate" title="{{ download.filename }}">
+                                        {{ download.filename }}
+                                    </div>
+                                    <small class="text-muted">{{ download.url }}</small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-{{ 
+                                        'success' if download.status == 'completed' else
+                                        'primary' if download.status == 'active' else
+                                        'warning' if download.status == 'pending' else
+                                        'secondary' if download.status == 'paused' else
+                                        'danger'
+                                    }}">
+                                        {{ download.status.capitalize() }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="progress download-progress" role="progressbar" aria-label="Download Progress" aria-valuenow="{{ download.progress }}" aria-valuemin="0" aria-valuemax="100">
+                                        <div class="progress-bar progress-bar-striped {{ 'progress-bar-animated' if download.status == 'active' else '' }}" style="width: {{ download.progress }}%"></div>
+                                    </div>
+                                    <small class="download-info">
+                                        <span class="download-size">
+                                            {% if download.downloaded_size > 0 and download.total_size > 0 %}
+                                                {{ (download.downloaded_size / (1024*1024))|round(2) }} MB / {{ (download.total_size / (1024*1024))|round(2) }} MB
+                                            {% else %}
+                                                -- / --
+                                            {% endif %}
+                                        </span>
+                                        {% if download.eta and download.status == 'active' %}
+                                            <span class="download-eta ms-2">ETA: {{ download.eta }}</span>
+                                        {% endif %}
+                                    </small>
+                                </td>
+                                <td class="download-speed">
+                                    {{ download.speed if download.speed else '0 KB/s' }}
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        {% if download.status == 'active' %}
+                                            <button class="btn btn-sm btn-warning btn-pause" data-download-id="{{ download.id }}">
+                                                <i class="fas fa-pause"></i>
+                                            </button>
+                                        {% elif download.status in ['paused', 'error'] %}
+                                            <button class="btn btn-sm btn-primary btn-resume" data-download-id="{{ download.id }}">
+                                                <i class="fas fa-play"></i>
+                                            </button>
+                                        {% endif %}
+                                        
+                                        {% if download.status != 'completed' %}
+                                            <button class="btn btn-sm btn-danger btn-cancel" data-download-id="{{ download.id }}">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        {% endif %}
+                                        
+                                        <button class="btn btn-sm btn-info btn-info" data-download-id="{{ download.id }}" data-bs-toggle="tooltip" title="More Info">
+                                            <i class="fas fa-info-circle"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center py-4">
+                                    <div class="empty-state">
+                                        <i class="fas fa-download fa-3x mb-3 text-muted"></i>
+                                        <h5>No Downloads Yet</h5>
+                                        <p class="text-muted">Click the "New Download" button to add your first download</p>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="d-flex justify-content-between">
+                    <span>
+                        <i class="fas fa-info-circle"></i>
+                        Active: <span id="activeCount">{{ downloads|selectattr('status', 'equalto', 'active')|list|length }}</span>
+                    </span>
+                    <span>
+                        <i class="fas fa-pause-circle"></i>
+                        Paused: <span id="pausedCount">{{ downloads|selectattr('status', 'equalto', 'paused')|list|length }}</span>
+                    </span>
+                    <span>
+                        <i class="fas fa-check-circle"></i>
+                        Completed: <span id="completedCount">{{ downloads|selectattr('status', 'equalto', 'completed')|list|length }}</span>
+                    </span>
+                    <span>
+                        <i class="fas fa-exclamation-circle"></i>
+                        Failed: <span id="failedCount">{{ downloads|selectattr('status', 'equalto', 'error')|list|length }}</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Download Info Modal -->
+<div class="modal fade" id="downloadInfoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Download Information</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3" id="downloadInfoContent">
+                    <!-- Content will be dynamically populated -->
+                    <div class="spinner-border spinner-border-sm" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        initDownloadManager();
+        
+        // Initialize tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+        
+        // Refresh button handler
+        document.getElementById('refreshBtn').addEventListener('click', function() {
+            updateDownloadsList();
+        });
+        
+        // Set up auto-refresh (every 3 seconds)
+        setInterval(updateDownloadsList, 3000);
+    });
+</script>
+{% endblock %}

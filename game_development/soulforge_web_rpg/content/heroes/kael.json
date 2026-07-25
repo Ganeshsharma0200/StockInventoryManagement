@@ -1,0 +1,9 @@
+{
+  "schema": "kilnheart.hero.v1",
+  "id": "kael",
+  "name": "Kael, Last Soulsmith",
+  "description": "Balanced oath-bearer with stronger weapon damage.",
+  "startingWeapon": "emberShard",
+  "trait": { "damageBonus": 0.1 },
+  "unlock": { "type": "default" }
+}
